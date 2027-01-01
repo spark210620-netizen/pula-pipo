@@ -34,7 +34,7 @@ const GR=1400,JUMP=680,CARGA=8;
 const G={modo:'menu',t:0,cam:0,zoom:2.5,ps:[],pe:[],en:[],it:[],co:[],tiros:[],fx:[],chefe:null,tx:0,x:0,y:0,vx:0,vy:0,top:0,ink:0,jet:0,sq:0,giro:0,noite:0,r:{},treme:0};
 const alt=()=>Math.max(0,Math.round(-G.top/10));
 let rd=R;
-const novaR=()=>({per:0,ini:0,hab:0,mola:0,voo:0,chefe:0,bau:0});
+const novaR=()=>({per:0,ini:0,hab:0,mola:0,voo:0,chefe:0,bau:0,mosca:0});
 
 /* O mapa nasce de uma sequência sorteada; no desafio do dia, a mesma para todo mundo */
 function gera(){
@@ -69,7 +69,7 @@ function novo(dia,tst){
   volta();G.tst=tst||null;G.atv=false;
   acc=0;rd=dia?sem(hoje()):R;
   Object.assign(G,{modo:'jogo',dia:!!dia,cam:Math.max(G.cam,-H*.8),t:0,x:0,y:-30,vx:0,vy:-JUMP,tx:0,top:0,ink:0,jet:0,ps:[{x:0,y:0,w:9999,tipo:'chao',sq:0}],pe:[],en:[],it:[],fx:[],gy:-20,ue:-300-rd()*700,ui:-300,np:0,ub:-1300-rd()*900,tiros:[],uk:0,nc:0,co:[],chefe:null,uc:-1500,chuva:0,pis:0,giro:0,morto:0,moved:0,noite:0,
-    casco:0,esc:0,ima:0,mola5:0,plana:0,morde:0,voo:0,zip:null,zips:0,inv:0,cont:0,seq:0,seqT:0,zona:0,recOk:0,bateu:0,treme:0,r:novaR(),usou:0,alvo:dia||tst?null:S.al,rec0:dia?(S.dia.d==hoje()?S.dia.best:0):S.best});
+    casco:0,esc:0,ima:0,mola5:0,plana:0,morde:0,voo:0,zip:null,zips:0,inv:0,cont:0,seq:0,seqT:0,zona:0,recOk:0,bateu:0,na:0,treme:0,r:novaR(),usou:0,alvo:dia||tst?null:S.al,rec0:dia?(S.dia.d==hoje()?S.dia.best:0):S.best});
   G.ink=up('carga');gera();telas('hud');$('dica').textContent='Arraste o dedo para os lados';$('dica').style.opacity=S.viu>2?0:1;$('ink').querySelector('b').textContent=CHARS[S.ch].hab;hudInk();hudPer();Som.clima('mar');Som.abafa(0);
 }
 const puff=(x,y,n,c,v=120,gr=0,l=1)=>{if(G.fx.length>220)return;for(let i=0;i<n;i++){const a=R()*TAU;G.fx.push({x,y,vx:Math.cos(a)*v*R(),vy:Math.sin(a)*v*R(),r:2+R()*5,l,c,gr})}};
@@ -154,7 +154,9 @@ function passo(d){
   const y0=G.y0??G.y;if(!G.zip)G.y+=G.vy*d;
   if(G.vy>0&&!G.morto&&!G.zip)for(const p of G.ps){
     if(p.fora||p.cai||Math.abs(G.x-p.x)>p.w/2+(G.plana>0?34:16)||y0+26>p.y+3||G.y+26<p.y)continue;
-    G.y=p.y-26;G.sq=1;p.sq=1;G.pis=0;if(p.fragil){p.cai=.01;Som.fx('racha');puff(p.x,p.y+12,8,'#b98a5a',110,500)}
+    G.y=p.y-26;G.sq=1;p.sq=1;G.pis=0;
+    if(p.tipo!='chao'){if(Math.abs(G.x-p.x)<7){G.na++;G.r.mosca++;Som.fx('mosca',G.na);G.fx.push({x:p.x,y:p.y-4,vx:0,vy:0,r:9,l:.5,an:1,c:'#fff2a8'});if(G.na%5==0){voa(G.x,G.y-44,G.na+' no meio! +3','#ffe27a');pegaPerola(p,3)}else if(G.na>1)voa(G.x,G.y-44,'No meio x'+G.na,'#fff2a8')}else G.na=0}
+    if(p.fragil){p.cai=.01;Som.fx('racha');puff(p.x,p.y+12,8,'#b98a5a',110,500)}
     if(p.mola){G.vy=-JUMP*1.55;G.r.mola++;Som.fx('mola');puff(p.x,p.y-10,10,'#ff8fc0',170);vibra(15)}
     else if(G.mola5>0){G.mola5--;G.vy=-JUMP*1.45;Som.fx('mola');puff(p.x,p.y,12,'#c8ff8a',170)}
     else{G.vy=-JUMP*(G.plana>0?1.18:1);Som.fx('pulo',S.ch);if(p.y<MAR)puff(G.x,p.y,3,'#ffffffcc',60);else puff(G.x,p.y,3,'#ffe9b0',60)}
@@ -256,7 +258,7 @@ function pinta(){
   G.co.forEach(coluna);G.ps.forEach(plata);
   for(const q of G.pe){if(q.fora)continue;const x=W/2+q.x,y=q.y-G.cam+Math.sin(G.t*3+q.f)*3;if(y>-12&&y<H+12)g.drawImage(perolaS(0),x-12,y-12,24,24)}
   G.it.forEach(item);G.en.forEach(inimigo);if(G.chefe)chefe(G.chefe);for(const q of G.tiros){const X=W/2+q.x,Y=q.y-G.cam,c=['#fff','#eef4ff','#b58bff','#ff8a3c'][q.k];disc(g,X,Y,15,c+'55');disc(g,X,Y,9,c,'#3a1a08',2);disc(g,X-3,Y-3,2.6,'#fff')}
-  for(const f of G.fx){g.globalAlpha=clamp(f.l,0,1)*.9;if(f.s){g.font='400 22px "Lilita One",sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#07265c';g.strokeText(f.s,W/2+f.x,f.y-G.cam);g.fillStyle=f.c;g.fillText(f.s,W/2+f.x,f.y-G.cam)}else if(f.f)forma(f.f,W/2+f.x,f.y-G.cam,f.r,f.c);else disc(g,W/2+f.x,f.y-G.cam,f.r*(1.4-Math.min(1,f.l)*.4),f.c)}g.globalAlpha=1;
+  for(const f of G.fx){g.globalAlpha=clamp(f.l,0,1)*.9;if(f.s){g.font='400 22px "Lilita One",sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#07265c';g.strokeText(f.s,W/2+f.x,f.y-G.cam);g.fillStyle=f.c;g.fillText(f.s,W/2+f.x,f.y-G.cam)}else if(f.an){g.strokeStyle=f.c;g.lineWidth=3;g.beginPath();g.ellipse(W/2+f.x,f.y-G.cam,f.r+(.5-f.l)*90,(f.r+(.5-f.l)*90)*.3,0,0,TAU);g.stroke()}else if(f.f)forma(f.f,W/2+f.x,f.y-G.cam,f.r,f.c);else disc(g,W/2+f.x,f.y-G.cam,f.r*(1.4-Math.min(1,f.l)*.4),f.c)}g.globalAlpha=1;
   if(!menu)tempo();
   const q=G.sq,z=G.zoom,X=W/2+G.x,Y=(menu?-34*z:G.y)-G.cam+(menu?6-Math.sin(clamp(G.mj||0,0,1)*Math.PI)*26*z:0),pl=menu?1+Math.sin(G.t*2.6)*.02:1;
   if(G.zip){const a=G.zip,k=clamp(a.t/.13,0,1),bx=W/2+a.p.x,by=a.p.y-G.cam+6,sy=Y-8;g.strokeStyle='#d83a5e';g.lineCap='round';g.lineWidth=8;g.beginPath();g.moveTo(X,sy);g.lineTo(mix(X,bx,k),mix(sy,by,k));g.stroke();g.strokeStyle='#ff7d96';g.lineWidth=5;g.stroke();disc(g,mix(X,bx,k),mix(sy,by,k),7,'#ff7d96','#d83a5e',1.5)}
@@ -383,6 +385,7 @@ function pAjuda(){
     li(icone(x=>item({x,y:33,f:0,k:'bau'})),'Baú','Fica nos cantos. Guarda pérolas, escudo ou habilidade cheia.'),
     ...DICAS.map(([k,t,s])=>li(icone(x=>item({x,y:33,f:0,k})),t,s)),
     li(icone(x=>{g.translate(0,10);plata({x,y:20,w:58,tipo:'fixa',v:0,sq:0,fragil:1})}),'Plataforma rachada','Aguenta só um pulo.'),
+    li(icone(x=>{g.translate(0,10);plata({x,y:20,w:58,tipo:'fixa',v:0,sq:0});g.strokeStyle='#ffb020';g.lineWidth=3;g.beginPath();g.ellipse(33,14,12,4,0,0,TAU);g.stroke()}),'No meio','Cinco pousos seguidos no centro rendem 3 pérolas.'),
     li(icone(x=>inimigo({x,y:33,k:0,f:0})),'Inimigos','Pule em cima deles. Pancada de lado ou por baixo derruba você.'));
   u.append(li(icone(x=>{g.scale(.4,.4);chefe({x:x+49.5,y:100,k:0,hp:3,d:1,dor:0})}),'Chefões','Pule três vezes em cima. A cada golpe ficam mais rápidos.'),li(icone(x=>inimigo({x,y:33,k:6,f:.2-G.t})),'Nuvem de raio','Quando piscar, saia de baixo dela.'));
   u.append(li(icone(x=>inimigo({x,y:28,k:4,f:0})),'Água-viva','Pisada, ela joga você bem mais alto.'));

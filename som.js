@@ -56,6 +56,7 @@ const Som=(()=>{
     bolha:t=>{nota(fx,500,t,.1,'sine',.2,1500);chia(fx,t,.05,.08,4000)},
     mola:t=>{nota(fx,220,t,.34,'triangle',.28,1050);nota(fx,330,t+.05,.3,'sine',.15,1500)},
     perola:(t,n=0)=>{const q=[0,2,4,7,9,12,14,16][Math.min(n,7)];nota(fx,hz(81+q),t,.1,'triangle',.16);nota(fx,hz(88+q),t+.05,.16,'sine',.13)},
+    mosca:(t,n=1)=>{const q=[0,2,4,7,9][(n-1)%5]+12*Math.min(1,Math.floor((n-1)/5));nota(fx,hz(69+q),t,.14,'sine',.2);if(n%5==0)[0,4,7].forEach((z,i)=>nota(fx,hz(81+z),t+.06+i*.05,.25,'triangle',.16))},
     pisa:t=>{nota(fx,480,t,.16,'square',.07,120);chia(fx,t,.1,.2,900)},
     dor:t=>{nota(fx,380,t,.5,'sawtooth',.13,65);chia(fx,t,.25,.25,500)},
     cai:t=>nota(fx,620,t,.7,'triangle',.18,90),

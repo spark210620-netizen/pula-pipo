@@ -56,6 +56,7 @@ const MISSOES=[
   {id:'hab',k:'hab',de:'tot',m:[2,10,25,60],t:n=>`Use a habilidade ${n} vezes`},
   {id:'mol',k:'mola',de:'tot',m:[5,20,50,120],t:n=>`Quique em ${n} molas`},
   {id:'voo',k:'voo',de:'tot',m:[1,5,15,40],t:n=>n>1?`Voe ${n} vezes`:'Pegue uma carona voadora'},
+  {id:'mos',k:'mosca',de:'tot',m:[10,40,120,300],t:n=>`Caia bem no meio de ${n} plataformas`},
   {id:'jog',k:'jogos',de:'tot',m:[3,10,30,80],t:n=>`Jogue ${n} partidas`},
   {id:'che',k:'chefe',de:'tot',m:[1,5,15,40],t:n=>n>1?`Vença ${n} chefões`:'Vença um chefão'},
   {id:'dia',k:'dias',de:'tot',m:[1,3,7,15],t:n=>n>1?`Vença ${n} desafios do dia`:'Vença um desafio do dia'}
