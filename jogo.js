@@ -83,7 +83,7 @@ function novo(dia,tst){
   Object.assign(G,{modo:'jogo',mapa:mapaDe(),dia:!!dia,cam:Math.max(G.cam,-H*.8),t:0,x:0,y:-30,vx:0,vy:-JUMP,tx:0,top:0,ink:0,jet:0,ps:[{x:0,y:0,w:9999,tipo:'chao',sq:0}],pe:[],en:[],it:[],fx:[],gy:-20,ue:-300-rd()*700,ui:-300,np:0,ub:-1300-rd()*900,tiros:[],uk:0,nc:0,co:[],chefe:null,uc:-1500,chuva:0,pis:0,giro:0,morto:0,moved:0,noite:0,
     casco:0,esc:0,ima:0,mola5:0,plana:0,morde:0,voo:0,zip:null,zips:0,inv:0,cont:0,seq:0,seqT:0,zona:0,recOk:0,bateu:0,na:0,sub:0,treino:0,fogo:0,fogoT:2,vento:0,treme:0,r:novaR(),usou:0,alvo:dia||tst?null:S.al,rec0:dia?(S.dia.d==hoje()?S.dia.best:0):S.best});
   if(dia||tst)G.fy=-1e12;else marca(0);
-  G.ink=up('carga');gera();telas('hud');$('dica').textContent='Arraste o dedo para os lados';$('dica').style.opacity=S.viu>2?0:1;$('ink').querySelector('b').textContent=CHARS[S.ch].hab;hudInk();hudPer();climaZ();Som.abafa(0);
+  G.ink=Math.round(up('carga')*CARGA/4);gera();telas('hud');$('dica').textContent='Arraste o dedo para os lados';$('dica').style.opacity=S.viu>2?0:1;$('ink').querySelector('b').textContent=CHARS[S.ch].hab;hudInk();hudPer();climaZ();Som.abafa(0);
 }
 const puff=(x,y,n,c,v=120,gr=0,l=1)=>{if(G.fx.length>220)return;for(let i=0;i<n;i++){const a=R()*TAU;G.fx.push({x,y,vx:Math.cos(a)*v*R(),vy:Math.sin(a)*v*R(),r:2+R()*5,l,c,gr})}};
 const voa=(x,y,s,c='#fff')=>G.fx.push({x,y,vx:0,vy:-70,r:0,l:1.1,s,c});
@@ -373,7 +373,7 @@ function pRastro(){
 }
 function pMelhora(){
   const l=el('ul','miss');for(const k in MELHORA){const m=MELHORA[k],v=nivel(k),max=v>=4,li=el('li',max?'ok':''),tx=el('div'),pt=el('div','pts'),b=el('button','comprar',max?'Máximo':CUSTO[v]+' pérolas');
-    for(let i=0;i<4;i++)pt.append(el('i',i<v?'on':''));tx.append(el('strong','',m.n),el('small','',max?m.t(v):'Próximo nível: '+m.t(v+1).toLowerCase()),pt);b.disabled=max;b.setAttribute('aria-label',m.n+': '+b.textContent);
+    for(let i=0;i<4;i++)pt.append(el('i',i<v?'on':''));tx.append(el('strong','',m.n),el('small','','Agora: '+m.t(v).toLowerCase()),pt);if(!max)tx.insertBefore(el('small','prox','Próximo: '+m.t(v+1).toLowerCase()),pt);b.disabled=max;b.setAttribute('aria-label',m.n+': '+b.textContent);
     b.onclick=()=>{const c=CUSTO[v];if(S.per<c){Som.fx('nega');$('pM').textContent='Faltam '+(c-S.per)+' pérolas para '+m.n.toLowerCase()+'.';return}S.per-=c;S.up[k]=v+1;save();Som.fx('compra');$('pM').textContent='';pMelhora()};li.append(tx,b);l.append(li)}
   painel('Lojinha',abas(2),el('p','leg','As melhorias valem para todos os personagens, menos no desafio do dia.'),l);
 }
@@ -514,7 +514,12 @@ $('uX').onclick=()=>{if(deOnde=='menu'&&$('painel').hidden)menu();else{$('unl').
 $('code').onclick=()=>abre();$('bAc').onclick=pAcess;$('bMi').onclick=pMissoes;$('bCo').onclick=pColecao;$('pX').onclick=()=>{$('pM').textContent='';menu()};
 $('bMa').onclick=pMapa;$('bAj').onclick=pAjuda;$('pres').onclick=presente;
 $('play').onclick=()=>novo(0);$('again').onclick=()=>G.treino?treina(G.treino):novo(G.dia);$('dia').onclick=()=>novo(1);
-$('volta').onclick=menu;$('sair').onclick=menu;$('chS').onclick=continua;$('chN').onclick=fim;
+$('volta').onclick=menu;
+/* sair ou reiniciar no meio guarda as pérolas já juntadas e o recorde */
+const larga=()=>{const a=alt();if(!G.treino&&(G.r.per||a>S.best)){const q=[S.ch,S.cor];S.per+=G.r.per;G.r.per=0;S.best=Math.max(S.best,a);if(!G.tst)S.rc[S.ch]=Math.max(S.rc[S.ch]||0,a);if(G.tst)[S.ch,S.cor]=G.tst.de;save();[S.ch,S.cor]=q}};
+$('sair').onclick=()=>{larga();menu()};
+$('rei').onclick=()=>{larga();last=performance.now();const t=G.tst;G.tst=null;G.treino?treina(G.treino):novo(G.dia,t)};
+$('chS').onclick=continua;$('chN').onclick=fim;
 const pausa=()=>{if(G.modo=='jogo'){G.modo='pausa';Som.abafa(1);telas('hud','pausa')}};
 $('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo='jogo';Som.abafa(0);telas('hud')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-liga]');if(!b)return;const k=b.dataset.liga;S[k]=!S[k];save();Som.liga(S.mus,S.som);botoesSom();Som.fx('toque')});

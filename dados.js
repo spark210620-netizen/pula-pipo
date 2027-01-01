@@ -66,7 +66,7 @@ const MELHORA={
   ima:{n:'Ímã duradouro',t:v=>`Dura ${9+v*2} segundos`},
   voo:{n:'Carona longa',t:v=>v?`Voa ${v*15}% mais longe`:'Voa a distância normal'},
   ouro:{n:'Pérola dourada',t:v=>`Vale ${5+v*3} pérolas`},
-  carga:{n:'Largada carregada',t:v=>`Começa com ${v} de carga na habilidade`}
+  carga:{n:'Largada carregada',t:v=>v>3?'Começa com a habilidade pronta':v?`Começa com o botão ${v*25}% cheio`:'Começa com o botão vazio'}
 };
 /* chefões: altura em metros, desenho e nome; depois do último, um a cada 700 m */
 const CHEFES=[[170,0,'Rei Baiacu'],[490,1,'Gaivotão'],[860,2,'Morcegão'],[1450,3,'Pedregulho']];
