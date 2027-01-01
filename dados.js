@@ -83,6 +83,9 @@ const DIARIAS=[
   {k:'jogos',m:[3,5,7],t:n=>`Jogue ${n} partidas hoje`},{k:'metros',m:[600,1000,1500],t:n=>`Suba ${n} m somando as partidas de hoje`},
   {k:'bau',m:[1,2,3],t:n=>n>1?`Abra ${n} baús hoje`:'Abra um baú hoje'}
 ];
+/* nível do personagem: metros somados jogando com ele */
+const XP=[0,1500,5000,12000,25000];
+const EFEITO={pipo:n=>`Jato ${n*9}% mais longo`,caco:n=>`Casco aguenta ${1+(n>1)+(n>3)} vezes`,leco:n=>`${5+n} pulos altos`,lili:n=>`Dura ${10+n} segundos`,joca:n=>`Dura ${10+n} segundos`,zeca:n=>`${3+Math.floor(n/2)} linguadas seguidas`};
 const CUSTO=[150,400,900,1800];
 const DICAS=[['escudo','Escudo','Aguenta uma pancada.'],['ima','Ímã','Puxa as pérolas por 9 segundos.'],['voo','Carona','Você sobe voando por um instante.'],['ouro','Pérola dourada','Vale 5 pérolas.']];
 const PREMIO=[10,15,25,40,60,100];

@@ -97,6 +97,16 @@ function plata(p){
   if(p.mola)g.drawImage(molaS(),x-22,y-22+p.sq*10,44,30*(1-p.sq*.4));
 }
 /* ---- inimigos ---- */
+/* 0 = calma, até 1 = aviso, acima de 1 = raio ligado */
+function raio(e){const q=mod(G.t+e.f,3.2);return q<1.9?0:q<2.6?(q-1.9)/.7:2}
+/* chuva fraca na superfície e vaga-lumes à noite */
+function tempo(){
+  const h=-(G.cam+H/2),ch=clamp((h-2300)/300,0,1)*clamp((3700-h)/300,0,1)*clamp(Math.sin(G.t*.22+1)*3,0,1);
+  if(ch>0){g.globalAlpha=ch*.55;g.strokeStyle='#e6f4ff';g.lineWidth=1.6;g.beginPath();for(let i=0;i<46;i++){const x=mod(i*97.3-G.t*60,W+40)-20,y=mod(i*61.7+G.t*(620+i%5*50)-G.cam*.5,H+40)-20;g.moveTo(x,y);g.lineTo(x-3,y+15)}g.stroke();g.globalAlpha=1}
+  const v=clamp((h-5000)/500,0,1)*clamp((8600-h)/500,0,1);
+  if(v>0)for(let i=0;i<14;i++){const x=mod(i*83+Math.sin(G.t*.5+i)*40,W),y=mod(i*117+Math.sin(G.t*.4+i*2)*30-G.cam*.45,H+40)-20,b=(Math.sin(G.t*2.3+i*1.7)+1)/2;g.globalAlpha=v*b*.35;disc(g,x,y,7,'#e8ff8a');g.globalAlpha=v*b;disc(g,x,y,2.2,'#fbffd0')}
+  g.globalAlpha=1;
+}
 function inimigo(e){
   if(e.fora)return;const x=W/2+(e.px??e.x),y=(e.py??e.y)-G.cam;if(y<-50||y>H+50)return;
   g.save();g.translate(x,y);const f=Math.sin(G.t*9+e.f);
@@ -107,6 +117,9 @@ function inimigo(e){
   else if(e.k==4){ // água-viva
     const p=1+Math.sin(G.t*4+e.f)*.1;g.lineCap='round';for(let i=-2;i<3;i++){g.strokeStyle=i%2?'#ff9fe0':'#d66bff';g.lineWidth=3;g.beginPath();g.moveTo(i*7,6);g.quadraticCurveTo(i*7+Math.sin(G.t*5+i+e.f)*7,17,i*6,30+Math.sin(G.t*4+i)*3);g.stroke()}
     g.scale(p,2-p);const q=g.createRadialGradient(-6,-10,2,0,-2,26);q.addColorStop(0,'#ffe3fb');q.addColorStop(.5,'#f08bea');q.addColorStop(1,'#9a3fc4');g.beginPath();g.moveTo(-22,7);g.bezierCurveTo(-24,-28,24,-28,22,7);g.quadraticCurveTo(16,12,11,7);g.quadraticCurveTo(5,12,0,7);g.quadraticCurveTo(-5,12,-11,7);g.quadraticCurveTo(-16,12,-22,7);g.fillStyle=q;g.fill();g.strokeStyle='#6a1f92';g.lineWidth=1.4;g.stroke();bravo(7,-5,4.6)}
+  else if(e.k==6){ // nuvem de tempestade: avisa piscando e solta o raio
+    const c=raio(e);if(c>1){g.save();g.shadowColor='#fff27a';g.shadowBlur=12;g.strokeStyle='#fff9c4';g.lineWidth=5;g.lineJoin='round';g.beginPath();g.moveTo(0,12);for(let i=1;i<7;i++)g.lineTo(i==6?0:Math.sin(i*9+Math.floor(G.t*24))*11,12+i*25);g.stroke();g.restore()}
+    const av=c>0&&c<=1&&Math.sin(G.t*40)>0;for(const[x,y,r]of[[-20,2,13],[20,2,13],[-9,-8,16],[10,-9,15],[0,4,17]])disc(g,x,y,r+1.5,'#232a45');for(const[x,y,r]of[[-20,2,13],[20,2,13],[-9,-8,16],[10,-9,15],[0,4,17]])disc(g,x,y,r,av?'#ffe96b':'#5b6690');bravo(8,-2,5)}
   else if(e.k==5){ // cometa
     const a=Math.atan2(e.v,e.d*e.v*.55),q=g.createLinearGradient(0,0,-Math.cos(a)*80,-Math.sin(a)*80);q.addColorStop(0,'#ffe9a0');q.addColorStop(.4,'#ff8a3caa');q.addColorStop(1,'#ff4f5d00');const nx=-Math.sin(a)*15,ny=Math.cos(a)*15;poli(g,[[nx,ny],[-nx,-ny],[-Math.cos(a)*84,-Math.sin(a)*84]],q);
     const r=g.createRadialGradient(-5,-5,2,0,0,18);r.addColorStop(0,'#fff8cf');r.addColorStop(.6,'#ffb53c');r.addColorStop(1,'#d9480f');disc(g,0,0,17,r,'#8c2a05',1.3);bravo(6.5,-3,4.6)}

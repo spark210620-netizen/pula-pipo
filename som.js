@@ -79,6 +79,7 @@ const Som=(()=>{
     vento:t=>chia(fx,t,.4,.16,700,'bandpass',2400),
     bau:t=>{nota(fx,140,t,.15,'square',.08,260);[0,4,7,11,14].forEach((q,i)=>nota(fx,hz(74+q),t+.12+i*.06,.3,'triangle',.18))},
     tiro:t=>nota(fx,760,t,.16,'triangle',.14,240),
+    raio:t=>{chia(fx,t,.3,.3,3500,'bandpass',500);nota(fx,90,t,.3,'sawtooth',.1,45)},
     racha:t=>[0,1,2].forEach(i=>nota(fx,150-i*30,t+i*.05,.07,'square',.06)),
     compra:t=>[0,5,9,12].forEach((q,i)=>nota(fx,hz(76+q),t+i*.06,.22,'triangle',.18)),
     pronto:t=>{nota(fx,hz(79),t,.12,'triangle',.16);nota(fx,hz(86),t+.1,.25,'triangle',.16)}

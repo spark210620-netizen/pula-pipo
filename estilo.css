@@ -154,3 +154,5 @@ ol{margin:0;padding:0;list-style:none}
 #fala{left:58%;top:40%}
 .abas{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:1fr}.abas button{font-size:14px;padding:4px}
 .sub{font-size:20px}
+#xp{background:#e6f1ff;border-radius:14px;padding:8px 12px;text-align:left}#xp strong,#xp small{display:block}#xp small{font-size:13px}#xp small:empty{display:none}#xp .barra i{background:#0b5cf0}
+#xp.sobe{background:#ffd257}
