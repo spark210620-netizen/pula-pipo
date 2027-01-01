@@ -20,6 +20,7 @@
   <button id="pres" aria-label="Pegar o presente do dia" hidden><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7.5 4S11 3 12 7c1-4 4-5 4.5-3S15 7 12 7"/></svg></button>
   <button id="inst" hidden>Instalar</button>
   <button id="mudo"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <div id="volH" hidden><label class="vol"><span>Volume</span><input type="range" min="0" max="100" step="5" data-vol><b></b></label><button class="alt" id="volM"></button></div>
   <button id="evH"><canvas width="96" height="96"></canvas><strong></strong><small></small></button>
   <div id="meio"></div>
   <section id="quem" aria-label="Seu personagem">
@@ -65,6 +66,7 @@
 </div>
 
 <div class="ov" id="pausa" hidden><div class="card"><h2>Pausado</h2><button class="go" id="cont">Continuar</button>
+  <label class="vol"><span>Volume</span><input type="range" min="0" max="100" step="5" data-vol><b></b></label>
   <div class="par"><button class="alt liga" data-liga="mus"><span></span></button><button class="alt liga" data-liga="som"><span></span></button><button class="alt liga" data-liga="vib"><span></span></button><button class="alt liga" data-liga="fan"><span></span></button></div>
   <button class="alt liga" data-sen="1"></button>
   <button class="alt" id="rei">Reiniciar</button>

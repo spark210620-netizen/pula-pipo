@@ -7,7 +7,7 @@ const hoje=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)
 
 /* ---------- Dados salvos no aparelho ---------- */
 const KEY='pula-pipo-1';
-let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0},up:{},top:[],ras:null,rass:[],md:{d:0,v:{},ok:[]},xp:{},al:null,sen:1,mapa:-1,fig:[],vib:true,fan:true,tut:0,ev:{id:'',n:0},jg:{trav:0,voa:0}};
+let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0},up:{},top:[],ras:null,rass:[],md:{d:0,v:{},ok:[]},xp:{},al:null,sen:1,mapa:-1,fig:[],vib:true,fan:true,tut:0,vol:.6,ev:{id:'',n:0},jg:{trav:0,voa:0}};
 /* desafio de amigo: o link traz só a altura e o personagem, sempre conferidos */
 const alvoOk=a=>a&&Number.isInteger(a.m)&&a.m>=10&&a.m<1e5&&Object.hasOwn(CHARS,a.ch)?{m:a.m,ch:a.ch}:null;
 const SEN=[1.1,1.5,2.1],SENT=['suave','normal','rápido'];
@@ -21,7 +21,7 @@ function leFan(){try{const f=JSON.parse(localStorage.getItem(KF));FAN=f&&existe(
 function guardaFan(m){if(G.dia||G.tst||G.treino||m<30||FAN&&m<=FAN.m||!G.gp||G.gp.length<8)return;FAN={m,ch:S.ch,cor:S.cor,p:G.gp.slice()};try{localStorage.setItem(KF,JSON.stringify(FAN))}catch{}}
 function load(o){
   if(o&&Array.isArray(o.open)){const n=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
-    S={...S,...o,jg:Object.fromEntries(Object.keys(JOGOS).map(k=>[k,n(o.jg?.[k])])),vib:o.vib!==false,fan:o.fan!==false,tut:o.tut?1:0,ev:o.ev&&typeof o.ev.id=='string'?{id:o.ev.id.slice(0,24),n:n(o.ev.n)}:S.ev,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},up:{...o.up},xp:{...o.xp},al:alvoOk(o.al),sen:[0,1,2].includes(o.sen)?o.sen:1,mapa:Number.isInteger(o.mapa)&&MAPAS[o.mapa]?o.mapa:-1,fig:[...new Set(Array.isArray(o.fig)?o.fig:[])].filter(a=>FIGS.some(f=>f.id===a)),rass:(Array.isArray(o.rass)?o.rass:[]).filter(a=>Object.hasOwn(RASTRO,a)),md:o.md&&o.md.v&&Array.isArray(o.md.ok)?{d:o.md.d,v:{...o.md.v},ok:[...o.md.ok]}:S.md,top:(Array.isArray(o.top)?o.top:[]).filter(q=>q&&Number.isFinite(q.m)&&existe(q.c,q.k)).slice(0,5),pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
+    S={...S,...o,jg:Object.fromEntries(Object.keys(JOGOS).map(k=>[k,n(o.jg?.[k])])),vib:o.vib!==false,fan:o.fan!==false,tut:o.tut?1:0,vol:typeof o.vol=='number'&&o.vol>=0&&o.vol<=1?o.vol:.6,ev:o.ev&&typeof o.ev.id=='string'?{id:o.ev.id.slice(0,24),n:n(o.ev.n)}:S.ev,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},up:{...o.up},xp:{...o.xp},al:alvoOk(o.al),sen:[0,1,2].includes(o.sen)?o.sen:1,mapa:Number.isInteger(o.mapa)&&MAPAS[o.mapa]?o.mapa:-1,fig:[...new Set(Array.isArray(o.fig)?o.fig:[])].filter(a=>FIGS.some(f=>f.id===a)),rass:(Array.isArray(o.rass)?o.rass:[]).filter(a=>Object.hasOwn(RASTRO,a)),md:o.md&&o.md.v&&Array.isArray(o.md.ok)?{d:o.md.d,v:{...o.md.v},ok:[...o.md.ok]}:S.md,top:(Array.isArray(o.top)?o.top:[]).filter(q=>q&&Number.isFinite(q.m)&&existe(q.c,q.k)).slice(0,5),pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
   S.open=[...new Set(['pipo-azul',...S.open])].filter(x=>{if(typeof x!='string')return false;const i=x.indexOf('-');return existe(x.slice(0,i),x.slice(i+1))});
   if(!existe(S.ch,S.cor)||!has(S.ch,S.cor)){S.ch='pipo';S.cor='azul'}
   for(const x of S.open)if(x!='pipo-azul')brinde(x.slice(0,x.indexOf('-')));
@@ -390,7 +390,11 @@ const fundoCor=v=>v.termo?`linear-gradient(135deg,${v.c} 50%,${v.termo} 50%)`:v.
 const totalCores=Object.values(CHARS).reduce((a,c)=>a+Object.keys(c.cores).length,0);
 const SENB=()=>{for(const b of document.querySelectorAll('[data-sen]'))b.textContent='Controle: '+SENT[S.sen]};
 document.addEventListener('click',e=>{if(e.target.closest('[data-sen]')){S.sen=(S.sen+1)%3;save();SENB();Som.fx('toque')}});
-function botoesSom(){{const m=!S.mus&&!S.som,b=$('mudo');b.classList.toggle('sem',m);b.setAttribute('aria-label',m?'Ligar o som':'Desligar o som');b.title=m?'Ligar o som':'Desligar o som'}SENB();for(const b of document.querySelectorAll('[data-liga]')){const k=b.dataset.liga;b.setAttribute('aria-pressed',S[k]);const[n,f]=LIGA[k];b.querySelector('span').textContent=n+' '+(S[k]?'':'des')+f}}
+const semSom=()=>!S.mus&&!S.som||!S.vol;
+/* liga de volta do jeito que estava, seja só a música, só os efeitos ou os dois */
+function religa(){if(!S.mus&&!S.som){const a=Array.isArray(S.sm)&&(S.sm[0]||S.sm[1])?S.sm:[true,true];S.mus=!!a[0];S.som=!!a[1]}}
+const aplicaSom=()=>{Som.vol(S.vol);Som.liga(S.mus&&!(ehMini(J.id)&&G.modo!='hub'&&JOGOS[J.id].semMusica),S.som);botoesSom()};
+function botoesSom(){{const m=semSom(),b=$('mudo'),p=Math.round(S.vol*100);b.classList.toggle('sem',m);b.title='Volume';b.setAttribute('aria-label','Volume: '+(m?'desligado':p+'%'));$('volM').textContent=m?'Ligar o som':'Desligar o som';for(const r of document.querySelectorAll('[data-vol]')){const v=m?0:p;r.value=v;r.style.setProperty('--v',v+'%');r.nextElementSibling.textContent=v+'%'}}SENB();for(const b of document.querySelectorAll('[data-liga]')){const k=b.dataset.liga;b.setAttribute('aria-pressed',S[k]);const[n,f]=LIGA[k];b.querySelector('span').textContent=n+' '+(S[k]?'':'des')+f}}
 /* o iPhone não deixa páginas vibrarem: lá o botão nem aparece */
 const LIGA={mus:['Música','ligada'],som:['Efeitos','ligados'],vib:['Vibração','ligada'],fan:['Fantasma','ligado']};
 if(!navigator.vibrate)document.querySelectorAll('[data-liga=vib]').forEach(b=>b.remove());
@@ -595,8 +599,11 @@ $('chS').onclick=continua;$('chN').onclick=fim;
 const pausa=()=>{if(G.modo=='jogo'||ehMini(G.modo)){G.antes=ehMini(G.modo)?G.modo:null;G.modo='pausa';Som.abafa(1);telas('hud','pausa')}};
 $('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo=G.antes||'jogo';Som.abafa(0);telas('hud')};
 /* um toque cala música e efeitos; o próximo devolve como estava */
-$('mudo').onclick=()=>{if(S.mus||S.som){S.sm=[S.mus,S.som];S.mus=S.som=false}else{const a=Array.isArray(S.sm)&&(S.sm[0]||S.sm[1])?S.sm:[true,true];S.mus=!!a[0];S.som=!!a[1]}save();Som.liga(S.mus,S.som);botoesSom();Som.fx('toque')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-liga]');if(!b)return;const k=b.dataset.liga;S[k]=!S[k];save();Som.liga(S.mus,S.som);botoesSom();Som.fx('toque');if(k=='vib')vibra(30);if(k=='fan'&&G.modo=='pausa'&&!G.antes&&!G.treino&&!G.dia&&!G.tst){G.fan=S.fan?FAN:null;pinta()}});
+$('mudo').onclick=()=>{$('volH').hidden=!$('volH').hidden;Som.fx('toque')};
+$('volM').onclick=()=>{if(semSom()){religa();if(!S.vol)S.vol=.5}else{S.sm=[S.mus,S.som];S.mus=S.som=false}save();aplicaSom();Som.fx('toque')};
+for(const r of document.querySelectorAll('[data-vol]')){r.oninput=()=>{S.vol=r.value/100;if(S.vol)religa();aplicaSom()};r.onchange=()=>{save();Som.fx('perola',3)}}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#volH,#mudo'))$('volH').hidden=true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-liga]');if(!b)return;const k=b.dataset.liga;S[k]=!S[k];if((k=='mus'||k=='som')&&S[k]&&!S.vol)S.vol=.5;save();aplicaSom();Som.fx('toque');if(k=='vib')vibra(30);if(k=='fan'&&G.modo=='pausa'&&!G.antes&&!G.treino&&!G.dia&&!G.tst){G.fan=S.fan?FAN:null;pinta()}});
 $('ink').onpointerdown=e=>{e.preventDefault();habilidade()};
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&(G.modo=='hub'||G.modo=='menu')&&!/evento=/.test(location.search)&&eventoDe(new Date())?.id!=EVENTO?.id)return location.reload(); // virou a data com o jogo aberto
@@ -627,7 +634,7 @@ function start(d){
   let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
   leFan();load(o||d?.S);
   if(EVENTO&&S.evV!=idEv()){S.evV=idEv();S.mapa=4;save()} // evento novo: já começa nele; depois a pessoa troca no Mapa se quiser
-  Som.liga(S.mus,S.som);botoesSom();size();G.cam=-H*.5;G.casa='hub';menu();doLink();requestAnimationFrame(quadro);
+  Som.vol(S.vol);Som.liga(S.mus,S.som);botoesSom();size();G.cam=-H*.5;G.casa='hub';menu();doLink();requestAnimationFrame(quadro);
   document.fonts?.ready.then(()=>{if(G.modo=='menu')size()});
 }
 window.jogo={G,S:()=>S,novo,habilidade};

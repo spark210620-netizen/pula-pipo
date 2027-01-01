@@ -1,12 +1,12 @@
 /* Música e efeitos feitos na hora com Web Audio, sem arquivos */
 const Som=(()=>{
-  let ac,mst,mus,fx,ruido,tm,prox=0,passo=0,clima='mar',ligM=true,ligS=true,toca=false,abafa;
+  let ac,mst,mus,fx,ruido,tm,prox=0,passo=0,clima='mar',ligM=true,ligS=true,toca=false,abafa,geral,volume=.36;
   const hz=n=>440*2**((n-69)/12);
   function abre(){
     if(ac){if(ac.state!='running')ac.resume().catch(()=>{});return}
     try{
       ac=new(window.AudioContext||window.webkitAudioContext)();
-      const c=ac.createDynamicsCompressor();mst=ac.createGain();mst.gain.value=.9;mst.connect(c).connect(ac.destination);
+      const c=ac.createDynamicsCompressor();mst=ac.createGain();mst.gain.value=.9;geral=ac.createGain();geral.gain.value=volume;mst.connect(c).connect(geral).connect(ac.destination);
       abafa=ac.createBiquadFilter();abafa.type='lowpass';abafa.frequency.value=9000;
       mus=ac.createGain();mus.gain.value=ligM?.34:0;mus.connect(abafa).connect(mst);fx=ac.createGain();fx.gain.value=ligS?.9:0;fx.connect(mst);
       ruido=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
@@ -99,6 +99,8 @@ const Som=(()=>{
     toca(){abre();if(!toca){toca=true;tm=setInterval(agenda,60)}},
     dorme(v){if(!ac)return;v?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})},
     abafa(v){if(ac)abafa.frequency.setTargetAtTime(v?700:9000,ac.currentTime,.12)},
+    /* o ouvido percebe o volume em curva, por isso o quadrado */
+    vol(v){volume=v*v;if(ac)geral.gain.setTargetAtTime(volume,ac.currentTime,.03)},
     liga(m,s){ligM=m;ligS=s;if(ac){mus.gain.setTargetAtTime(m?.34:0,ac.currentTime,.05);fx.gain.setTargetAtTime(s?.9:0,ac.currentTime,.02)}},
-    estado:()=>({ac:ac?.state,passo,clima})};
+    estado:()=>({vol:ac?+geral.gain.value.toFixed(3):volume,ac:ac?.state,passo,clima})};
 })();
