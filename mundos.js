@@ -25,8 +25,12 @@ const MUNDOS=[
   {m:10000,n:'Fim do universo',ceu:['#12041f','#5a1236'],clima:'espaco'}
 ];
 for(const w of MUNDOS)ZONAS.push([w.m,w.n,w.clima]);
+/* regra própria de cada mundo, mostrada na chegada */
+const REGRA={doce:'Chão macio: pulos mais altos',neon:'Plataformas que piscam',cristal:'Cair no meio dá um superpulo',lava:'Cuidado com as bolas de fogo',cogu:'Cogumelos jogam bem alto',gelo:'Tudo escorrega',ouro:'Pérolas valem o dobro',fabrica:'Molas superfortes',concha:'A queda é mais lenta',tumba:'Plataformas que somem de longe',papel:'O vento empurra',arco:'Pérolas caem do céu',sonho:'Gravidade leve'};
 const mundoEm=h=>{let r=null;for(const w of MUNDOS)if(h>=w.m*10)r=w;return r};
 const peleP=y=>G.mapa&&y>-3800?MAPAS[G.mapa].pl:y<-15000?mundoEm(-y).pl:null;
+/* plataforma neon apagada: dá para ver a sombra dela, mas não para pisar */
+const apagada=p=>p.v==0&&p.tipo=='fixa'&&!p.mola&&p.y<-15000&&mod(G.t+p.f,3.4)>2.5&&mundoEm(-p.y).pl=='neon';
 const peleE=(k,y)=>G.mapa&&(k==0||k==4)?MAPAS[G.mapa].e[k==0?0:1]:k==3&&y<-15000?mundoEm(-y).e:null;
 
 /* ---- plataformas ---- */
