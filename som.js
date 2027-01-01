@@ -32,6 +32,12 @@ const Som=(()=>{
   CL.chefe={bpm:146,ac:[[45,m],[45,m],[41,M],[43,D]],mel:['9.99C.B.','9.99E.C.','9.97.9C.','B.B8B...'],mel2:['C.CCE.D.','C.CCG.E.','C.C9.CE.','D.DBD...'],lead:'square',v:.07,perc:1.3};
   CL.nebula={bpm:100,ac:[[50,m],[46,M],[53,M],[48,D]],mel:['9...5.2.','....5.7.','9...C.9.','7.......'],mel2:['E...C.9.','D...A...','C...9.5.','7...4...'],lead:'sine',v:.22,perc:.6};
   CL.mar.mel2=['C.B.9.7.','4.7.9...','5.9.C.9.','7.B.D...'];CL.ceu.mel2=['9.C.F.E.','D...B.7.','7.9.B.G.','E.C.9...'];CL.noite.mel2=['C...B.9.','7...4...','7.4.0.4.','B...7...'];CL.espaco.mel2=['E.EC9.C.','B.7B.D..','C.C9.5.9','B...G...'];
+  CL.pantano={bpm:98,ac:[[45,m],[50,m],[43,D],[45,m]],mel:['9.C.9.7.','5.9.7.5.','7.B.9.7.','9...4...'],mel2:['4.7.9.C.','E.C.9.5.','7.5.2.5.','4.7.9...'],lead:'triangle',v:.2,perc:.9};
+  CL.floresta={bpm:112,ac:[[43,M],[48,M],[50,D],[43,M]],mel:['7.B.E.B.','C.G.E.C.','E.C.9.6.','7...B...'],mel2:['E.B.7.B.','G.E.C.E.','9.C.E.C.','B.7.7...'],lead:'triangle',v:.19,perc:.8};
+  CL.gelo={bpm:90,ac:[[52,m],[48,M],[43,M],[50,D]],mel:['B...E.B.','C...G.E.','B...7...','9.C.9...'],mel2:['G...E...','E.C.7...','E.B.7.B.','C...9...'],lead:'sine',v:.24,perc:.3};
+  CL.doce={bpm:132,ac:[[48,M],[53,M],[50,m],[55,D]],mel:['7.7.C.E.','C.9.5.9.','E.C.9.5.','7.B.D...'],mel2:['G.E.C.E.','C.C.9.C.','9.C.E.9.','B.D.7...'],lead:'square',v:.07,perc:1};
+  CL.neon={bpm:128,ac:[[45,m],[41,M],[48,M],[43,M]],mel:['9.99C.9.','9.C.E.C.','7.77C.E.','E.D.B...'],mel2:['G.GGE.C.','C.9.5.9.','E.C.7.C.','B.BBD...'],lead:'square',v:.07,perc:1.4};
+  CL.lava={bpm:138,ac:[[40,m],[40,m],[43,M],[47,D]],mel:['4.44B.7.','4.47B.E.','7.B.E.B.','B.9.6...'],mel2:['E.EGE.B.','G.E.B.7.','E.B.7.B.','6.9.B...'],lead:'square',v:.07,perc:1.4};
   const tom=c=>'0123456789ABCDEFG'.indexOf(c);
   function agenda(){
     if(!ac||ac.state!='running')return;

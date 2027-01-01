@@ -158,3 +158,16 @@ ol{margin:0;padding:0;list-style:none}
 #xp.sobe{background:#ffd257}
 .tres{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.tres button{padding-left:4px;padding-right:4px}
 .conv.alvo{display:block;background:#d9fbe6;color:#0c5a33;border-radius:12px;padding:6px 10px}
+nav{grid-template-columns:repeat(5,1fr);gap:2px}
+.mapas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lugar,.casa{background:#e6f1ff;border-radius:16px;padding:6px 6px 9px;text-align:center;line-height:1.25}
+.casa{width:100%;padding:10px}
+.lugar canvas,.trecho canvas{width:100%;height:auto;border-radius:11px;display:block}
+.lugar strong,.lugar small,.casa strong,.casa small,.trecho strong,.trecho small{display:block;font-size:14px}
+.lugar strong{margin-top:5px}
+.lugar small,.casa small,.trecho small{font-size:13px;color:#07409c}
+.lugar[aria-pressed=true],.casa[aria-pressed=true]{background:#bfe0ff;box-shadow:inset 0 0 0 3px #0b5cf0}
+.viagem{display:flex;flex-direction:column;gap:8px}
+.trecho{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;background:#e6f1ff;border-radius:16px;padding:6px;text-align:left}
+.trecho>span{display:grid;place-items:center;height:70px;border-radius:11px;background:#07265c;color:#7fb2ff;font:400 34px "Lilita One",sans-serif}
+.seg strong{color:#4a5876}

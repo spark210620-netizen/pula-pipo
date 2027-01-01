@@ -47,7 +47,7 @@ const ACESS={
   fone:{n:'Fone de ouvido',p:1000},astro:{n:'Capacete espacial',p:1500},coroa:{n:'Coroa',p:2500}
 };
 /* Alturas em metros */
-const ZONAS=[[0,'Recife'],[200,'Superfície'],[380,'Pôr do sol'],[520,'Noite estrelada'],[900,'Espaço'],[1500,'Galáxia'],[2200,'Nebulosa'],[3000,'Fim do universo']];
+const ZONAS=[[0,'Recife'],[200,'Superfície'],[380,'Pôr do sol'],[520,'Noite estrelada'],[900,'Espaço'],[1200,'Galáxia']];
 /* de: 'vez' = numa partida só, 'tot' = somando todas */
 const MISSOES=[
   {id:'alt',k:'m',de:'vez',m:[100,200,350,520,900,1500],t:n=>`Suba ${n} m numa partida`},
