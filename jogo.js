@@ -9,11 +9,12 @@ const hoje=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)
 const KEY='pula-pipo-1';
 let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0}};
 const has=(c,k)=>S.open.includes(c+'-'+k), hasCh=c=>S.open.some(o=>o.startsWith(c+'-'));
+const existe=(c,k)=>Object.hasOwn(CHARS,c)&&Object.hasOwn(CHARS[c].cores,k);
 function load(o){
   if(o&&Array.isArray(o.open)){const n=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
-    S={...S,...o,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>ACESS[a]),best:n(o.best),per:n(o.per)}}
-  S.open=[...new Set(['pipo-azul',...S.open])].filter(x=>{const i=x.indexOf('-');return CHARS[x.slice(0,i)]?.cores[x.slice(i+1)]});
-  if(!CHARS[S.ch]?.cores[S.cor]||!has(S.ch,S.cor)){S.ch='pipo';S.cor='azul'}
+    S={...S,...o,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
+  S.open=[...new Set(['pipo-azul',...S.open])].filter(x=>{if(typeof x!='string')return false;const i=x.indexOf('-');return existe(x.slice(0,i),x.slice(i+1))});
+  if(!existe(S.ch,S.cor)||!has(S.ch,S.cor)){S.ch='pipo';S.cor='azul'}
   if(!S.acs.includes(S.ac))S.ac=null;
 }
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -385,7 +386,7 @@ cv.addEventListener('pointermove',e=>{if(px===null||e.pointerId!=pid||G.modo!='j
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(e.pointerId==pid)px=null});
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;keys[e.key]=1;if(G.modo=='jogo'&&(e.key==' '||e.key=='ArrowUp')){e.preventDefault();habilidade()}if(e.key=='Escape')G.modo=='pausa'?$('cont').click():pausa()});
 addEventListener('keyup',e=>keys[e.key]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
-addEventListener('resize',size);
+addEventListener('resize',()=>{size();if(getComputedStyle($('gira')).display!='none')pausa()});
 
 /* um link terminado em #caco-vermelho libera na hora: é o que o QR Code ou a tag NFC vai abrir */
 const doLink=()=>{if(G.modo=='jogo'||G.modo=='pausa')return;let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}const r=h&&libera(h);if(r){menu();deOnde='menu';festa(r)}};
