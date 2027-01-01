@@ -59,4 +59,5 @@ const MISSOES=[
   {id:'jog',k:'jogos',de:'tot',m:[3,10,30,80],t:n=>`Jogue ${n} partidas`},
   {id:'dia',k:'dias',de:'tot',m:[1,3,7,15],t:n=>n>1?`Vença ${n} desafios do dia`:'Vença um desafio do dia'}
 ];
+const DICAS=[['escudo','Escudo','Aguenta uma pancada.'],['ima','Ímã','Puxa as pérolas por 9 segundos.'],['voo','Carona','Você sobe voando por um instante.'],['ouro','Pérola dourada','Vale 10 pérolas.']];
 const PREMIO=[20,35,60,100,150,250];

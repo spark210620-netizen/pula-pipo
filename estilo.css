@@ -23,7 +23,10 @@ button{border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
 #rec{font-weight:800;text-shadow:0 1px 3px #0646b0}
 .saldo,.hp{display:flex;align-items:center;gap:6px;background:#07265ccc;color:#fff;border-radius:99px;padding:5px 12px 5px 7px;font-weight:800}
 .saldo{position:absolute;top:14px;left:12px}
-#inst{position:absolute;top:10px;right:12px;background:#fff;color:#07409c;font-weight:800;border-radius:99px;padding:6px 14px}
+#bAj{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;background:#07265ccc;color:#fff;font:400 24px/1 "Lilita One",sans-serif}
+#pres{position:absolute;top:58px;left:12px;display:flex;align-items:center;gap:6px;background:#ffd257;color:#5a2c00;font-weight:800;font-size:14px;border-radius:50%;width:48px;height:48px;padding:0;justify-content:center;animation:pul .8s infinite alternate}
+#pres svg{width:28px;height:28px;fill:none;stroke:#b3300a;stroke-width:2.2;stroke-linejoin:round}
+#inst{position:absolute;top:60px;right:12px;font-size:14px;background:#fff;color:#07409c;font-weight:800;border-radius:99px;padding:6px 14px}
 .sheet{background:#fff;border-radius:26px 26px 0 0;padding:14px 16px 12px;width:100%;max-width:520px;margin:0 auto;display:grid;gap:10px}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .who h2{font-size:26px}
@@ -125,3 +128,10 @@ form button{background:#0b5cf0;color:#fff;font-weight:800;border-radius:14px;pad
 #ink.at i{background:#2b6e3f}
 #gira{display:none;position:fixed;inset:0;place-items:center;background:#0a58b4;color:#fff;font:400 26px "Lilita One",sans-serif;text-align:center;z-index:9}
 @media(orientation:landscape) and (max-height:480px) and (pointer:coarse){#gira{display:grid}}
+.ajuda{display:grid;gap:8px}
+.ajuda li{display:flex;gap:12px;align-items:center;background:#8fd0f5;border-radius:16px;padding:6px 12px 6px 6px}
+.ajuda canvas{flex:none;width:60px;height:60px}
+.ajuda strong,.ajuda small{display:block}.ajuda small{font-size:14px;line-height:1.3}
+.col .rc{font-weight:800;color:#07409c}
+@media(prefers-reduced-motion:reduce){#pres{animation:none}}
+@media(max-width:340px){#inst{display:none}}

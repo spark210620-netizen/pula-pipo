@@ -69,6 +69,7 @@ const Som=(()=>{
     libera:t=>{[0,4,7,12,16,19,24].forEach((q,i)=>nota(fx,hz(67+q),t+i*.07,.5,'triangle',.17));chia(fx,t+.45,.7,.1,9000,'highpass')},
     toque:t=>nota(fx,660,t,.06,'sine',.12,880),
     nega:t=>{nota(fx,220,t,.12,'square',.06);nota(fx,175,t+.12,.18,'square',.06)},
+    racha:t=>[0,1,2].forEach(i=>nota(fx,150-i*30,t+i*.05,.07,'square',.06)),
     compra:t=>[0,5,9,12].forEach((q,i)=>nota(fx,hz(76+q),t+i*.06,.22,'triangle',.18)),
     pronto:t=>{nota(fx,hz(79),t,.12,'triangle',.16);nota(fx,hz(86),t+.1,.25,'triangle',.16)}
   };
