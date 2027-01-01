@@ -11,7 +11,7 @@ function iniciaJ(id){
   Object.assign(J,{id,rec0:S.jg[id]||0,pts:0,per:0,morto:0,ini:0,guardou:0});
   JOGOS[id].ini();Som.liga(S.mus&&!JOGOS[id].semMusica,S.som);
   telas('hud');$('hud').classList.add('mini');$('m').textContent='0';$('hp').textContent='0';placar(0,J.rec0);
-  $('mao').hidden=true;$('zona').classList.remove('vai');$('dica').textContent=fino?JOGOS[id].df:JOGOS[id].d;$('dica').style.opacity=1;$('dica').style.top=id=='ritmo'?'44%':'';
+  $('mao').hidden=true;$('zona').classList.remove('vai');$('dica').textContent=fino?JOGOS[id].df:JOGOS[id].d;$('dica').style.opacity=1;$('dica').style.top=id=='ritmo'?'44%':id=='come'?'31%':'';$('zona').style.top=id=='come'?'29%':'';
   Som.clima(EVENTO?EVENTO.clima:JOGOS[id].clima);Som.abafa(0);
 }
 /* guarda pérolas e recorde uma vez só, no fim ou ao sair no meio */

@@ -85,7 +85,7 @@ function treina(i){
   $('mao').hidden=true;Object.assign(G,{fy:-1e12,treino:i,fan:null,tutor:null,uv:-1e12,tIni:m,alvo:null,rec0:0,zona:i,nc,x:0,tx:0,y:y-30,y0:y-30,top:y-30,cam:y-H*.75,gy:y-20,ps:[{x:0,y,w:200,tipo:'fixa',x0:0,f:0,v:1,vv:1,sq:0}],pe:[],en:[],it:[],co:[],ue:y-500,ui:y-300,ub:y-1300,uk:y,uc:y-1e9});
   G.ink=CARGA;gera();hudInk();climaZ();aviso('Treino: '+nomeZ(i),REGRA[mundoEm(m*10)?.pl]||'Não vale recorde nem pérolas');
 }
-function novo(dia,tst){
+function novo(dia,tst){$('zona').style.top='';
   G.antes=null;$('hud').classList.remove('mini');
   volta();G.tst=tst||null;G.atv=false;
   acc=0;rd=dia?sem(hoje()):R;
