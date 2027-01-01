@@ -114,6 +114,7 @@ const ART={
 };
 /* répteis: vistos de cima, escalando */
 const reptil=q=>(g,k,t,o)=>{
+  if(o.topo){q.cabeca(g,k,o,t);return}
   const p=o.p,w=Math.sin(t*5)*.09;
   const c=o.corre,A=c?c.ag:0,Yc=i=>mix(-7+i*7,11+i*4,A);
   const r=c?arm(g,0,18+A*5,.58-A*.34+Math.sin(c.f)*.16,-.13+Math.sin(c.f-1)*.05,q.rabo,q.rg||8.4,5.6,k,0,.5):arm(g,0,18,Math.PI/2+w*2,w*1.6+(o.wave?.15:.06*Math.sin(t*3)),q.rabo,q.rg||8.4,6,k,0,.5);
@@ -186,7 +187,7 @@ const VEST={
 };
 const NOSOLHOS={oculos:1,mergulho:1,astro:1};
 function veste(g,ch,ac,o){
-  const f=VEST[ac],e=ENC[ch];if(!f)return;
+  const f=VEST[ac],e=o.topo&&ENCT[ch]||ENC[ch];if(!f)return;
   g.save();if(!NOSOLHOS[ac]&&!(ac=='fone'&&e.f)){const q=e.t;g.translate(q[0],q[1]);if(e.i)g.rotate(Math.PI);g.scale(q[2],q[2])}else if(e.i&&(ac=='oculos'||ac=='mergulho')){g.translate(0,2*e.o[1]);g.scale(1,-1)}f(g,o,e);g.restore();
 }
 /* ---------- nadando deitado, de lado, com a cabeça para a direita ----------
@@ -237,6 +238,14 @@ function vesteNado(g,ch,ac,o){
   else if(NOSOLHOS[ac]){g.translate(e.o[0],0);f(g,o,{o:e.o.slice(1)})}
   else{const q=e.t;g.translate(q[0],q[1]);g.rotate(q[3]);g.scale(q[2],q[2]);f(g,o,e)}g.restore();
 }
+/* ---------- visto de cima, apontando para cima: só a cabeça (o corpo é a corrente de gomos do Estica, Lili!) ---------- */
+const ENCT={pipo:{i:1,t:[0,-10,.9],o:[10.5,-33,8.4],c:[0,-22,31,31],f:[25,-24]},caco:{i:1,t:[0,-12,.9],o:[11,-38,7.8],c:[0,-22,38,32],f:[31,-20]},zeca:{i:1,t:[0,-12,.86],o:[14,-31,8],c:[0,-23,32,28],f:[24,-20]}};
+const TOPO={
+  pipo(g,k,t,o){oval(g,0,-22,26,25,volume(g,0,-20,26,25,k),k.d);g.globalAlpha=.3;oval(g,-12,-9,3,4.4,k.h,0,.5);oval(g,-4,-4,2,3,k.h);oval(g,11,-8,2.4,3.6,k.h,0,-.4);g.globalAlpha=1;for(const s of[-1,1]){disc(g,s*10.5,-33,10.4,volume(g,s*10.5,-33,11,11,k,k.l),k.d,.8);eye(g,s*10.5,-33.5,8.4,k,o)}},
+  caco(g,k,t,o){for(const s of[-1,1]){const e=arm(g,s*24,-24,s>0?-.75:Math.PI+.75,s*-.16,4,4.8,5.6,k,0);g.save();g.translate(e[0],e[1]-3);g.scale(s,1);garra(g,k,0,0,.1,.12+.16*Math.max(0,Math.sin(t*4+s)),.95);g.restore();seg(g,s*11,-33,4.5,0,k.c,k.m)}
+    oval(g,0,-18,32,20,volume(g,0,-18,32,20,k),k.d);g.globalAlpha=.4;g.strokeStyle=k.d;g.lineWidth=1.4;g.beginPath();g.arc(0,-30,20,.5,Math.PI-.5);g.stroke();g.globalAlpha=1;for(const s of[-1,1])eye(g,s*11,-38,7.8,k,o)},
+  zeca(g,k,t,o){oval(g,0,-22,25,19,volume(g,0,-20,25,20,k),k.d);g.beginPath();g.moveTo(-15,-38);g.quadraticCurveTo(0,-46,15,-38);g.strokeStyle=k.d;g.lineWidth=2;g.stroke();for(const s of[-1,1]){disc(g,s*14,-30,10,volume(g,s*14,-30,10,10,k,k.l),k.d,.9);eye(g,s*14,-31,8,k,o);disc(g,s*3,-38.5,.9,k.d)}}
+};
 /* desenha um personagem completo */
 function boneco(g,ch,cor,x,y,s,t,o){
   const col=CHARS[ch].cores[cor],n=o.noite||0;
@@ -245,7 +254,8 @@ function boneco(g,ch,cor,x,y,s,t,o){
   if(o.rot)g.rotate(o.rot);
   g.scale(o.sx||1,o.sy||1);g.lineCap=g.lineJoin='round';
   const k=tons(col.brilha&&n?{...col,c:mixc(col.c,col.brilha,n*.7)}:col,o.quente??(.5+.5*Math.sin(t*1.5)));
-  if(o.nado&&NADO[ch]){NADO[ch](g,k,t,o);if(o.ac)vesteNado(g,ch,o.ac,o)}
+  if(o.topo&&TOPO[ch]){TOPO[ch](g,k,t,o);if(o.ac)veste(g,ch,o.ac,o)}
+  else if(o.nado&&NADO[ch]){NADO[ch](g,k,t,o);if(o.ac)vesteNado(g,ch,o.ac,o)}
   else{if(o.nado){g.rotate(Math.PI/2);o={...o,lx:o.ly||0,ly:-(o.lx||0)}}ART[ch](g,k,t,o);if(o.ac){if(o.corre)g.translate(0,DESCE[ch]*o.corre.ag);veste(g,ch,o.ac,o)}}g.restore();
 }
 function retrato(cv,ch,cor,s=1,ac){

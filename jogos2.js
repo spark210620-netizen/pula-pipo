@@ -104,22 +104,45 @@ come:{n:'Cresce, Joca!',r:'Coma os menores',u:'bocada',us:'bocadas',d:'Arraste p
   demo(){Object.assign(J,{px:0,py:0,r:46,zo:1,nv:5,era:1,ev:1,et:-9,ang:.12,vira:1,lado:1,nhac:0,aro:0,sumiu:0,os:[{x:-136,y:-66,i:1,r:24,a:0,c:1},{x:108,y:80,i:4,r:25,a:.2,c:3},{x:-112,y:86,i:3,r:25,a:.2,c:5},{x:128,y:-62,i:9,r:58,a:3.1,c:0}]})}},
 
 /* ---------- fila de filhotes ---------- */
-cobra:{n:'Junta, Lili!',r:'Uma fila que só cresce',u:'amigo',us:'amigos',d:'Deslize para virar. Junte a turma sem bater!',df:'Use as setas para virar',clima:'floresta',ch:['lili','verde'],
-  ini(){const C=J.demo?50:PW/11,y0=topo()+6,L=fl((H-y0-16)/C);Object.assign(J,{C,y0,L,cp:[[5,fl(L*.6)],[5,fl(L*.6)+1],[5,fl(L*.6)+2]],quem:[umBicho(),umBicho()],d:[0,-1],fl:[],k:0,com:null,pr:null,tp:5});this.poe()},
-  livre(){for(let i=0;i<300;i++){const p=[fl(R()*11),fl(R()*J.L)];if(!J.cp.some(c=>c[0]==p[0]&&c[1]==p[1])&&!(J.com&&J.com.p[0]==p[0]&&J.com.p[1]==p[1]))return p}return null},
-  poe(){J.com=null;const p=this.livre();if(p)J.com={p,q:umBicho()}},
-  dir(dx,dy){const u=J.fl[J.fl.length-1]||J.d;if(J.fl.length<2&&(dx!=-u[0]||dy!=-u[1])&&(dx!=u[0]||dy!=u[1])){J.fl.push([dx,dy]);Som.fx('toque')}},
-  passo(d){if(!J.ini||J.morto)return;if(!J.pr&&(J.tp-=d)<0){const p=this.livre();if(p)J.pr={p,t:7,...premio()}}else if(J.pr&&(J.pr.t-=d)<0){J.pr=null;J.tp=5}
-    J.k+=d/mix(.23,.11,Math.min(1,J.pts/45));if(J.k<1)return;J.k-=1;if(J.fl.length)J.d=J.fl.shift();const[a,b]=J.cp[0],n=[a+J.d[0],b+J.d[1]],come=J.com&&J.com.p[0]==n[0]&&J.com.p[1]==n[1];
-    if(n[0]<0||n[0]>10||n[1]<0||n[1]>=J.L||J.cp.some((c,i)=>(come||i<J.cp.length-1)&&c[0]==n[0]&&c[1]==n[1])){J.k=0;puff(this.X(a),this.Y(b),12,'#fff',180);return morreJ('dor')}
-    J.cp.unshift(n);if(come){J.quem.push(J.com.q);pontoJ(J.pts+1);Som.fx('item');vibra(14);puff(this.X(n[0]),this.Y(n[1]),10,'#ffe27a',140);this.poe()}else J.cp.pop();
-    if(J.pr&&J.pr.p[0]==n[0]&&J.pr.p[1]==n[1]){pegaPr(this.X(n[0]),this.Y(n[1]),J.pr);J.pr=null;J.tp=5}},
-  X(c){return(c-5)*J.C},Y(r){return J.y0+(r+.5)*J.C},
-  pinta(){const C=J.C,E=M_(),A=EVENTO?GRA[0]:'#8fd866',B=EVENTO?GRA[1]:'#7ccc54';g.fillStyle=EVENTO?esc(GRA[1],.45):'#2f7a46';g.fillRect(0,0,W,H);
-    for(let r=0;r<J.L;r++)for(let c=0;c<11;c++){g.fillStyle=(r+c)%2?A:B;g.fillRect(E+(c-5.5)*C,J.y0+r*C,C+.5,C+.5)}g.strokeStyle='#4a2c12';g.lineWidth=7;g.strokeRect(E-5.5*C,J.y0,11*C,J.L*C);g.strokeStyle='#d9a05c';g.lineWidth=3.5;g.strokeRect(E-5.5*C,J.y0,11*C,J.L*C);
-    const z=C/122;if(J.com){const x=this.X(J.com.p[0]),y=this.Y(J.com.p[1]);disc(g,E+x,y,C*.62+Math.sin(G.t*5)*2,'#ffffff77');fig(...J.com.q,x,y-Math.abs(Math.sin(G.t*4))*3,z)}if(J.pr&&(J.pr.t>2||G.t*6%2<1.3))pintaPr(this.X(J.pr.p[0]),this.Y(J.pr.p[1]),J.pr);
-    for(let i=J.cp.length-1;i>=0;i--){const a=J.cp[i],b=J.cp[i-1]||[a[0]+J.d[0],a[1]+J.d[1]],k=J.morto?0:J.k,x=this.X(mix(a[0],b[0],k)),y=this.Y(mix(a[1],b[1],k));oval(g,E+x,y+C*.38,C*.34,C*.1,'#0003');if(i)fig(...J.quem[i-1],x,y,z);else eu(x,y-2,z*1.25,{lx:J.d[0],ly:J.d[1],tonto:J.morto})}},
-  demo(){Object.assign(J,{cp:[[6,2],[5,2],[4,2],[3,2],[3,3],[3,4],[4,4]],quem:[['pipo','azul'],['caco','vermelho'],['zeca','verde'],['pipo','laranja'],['joca','verde'],['caco','laranja']].map(([a,b])=>[a,CHARS[a].cores[b]?b:Object.keys(CHARS[a].cores)[0]]),d:[1,0],com:{p:[8,2],q:['caco','vermelho']},k:0})}},
+cobra:{n:'Estica, Lili!',r:'Coma e estique o rabo',u:'ração',us:'rações',d:'Deslize para virar. Coma para esticar o rabo!',df:'Use as setas para virar',clima:'floresta',ch:['lili','verde'],
+  /* sem casinhas: q guarda as esquinas do caminho, da cabeça (q[0]) para trás; ele vira no ponto exato do toque */
+  ini(){const y0=topo()+8,y1=H-14,x1=PW/2-7,y=mix(y0,y1,.62);Object.assign(J,{x1,y0,y1,q:[[0,y],[0,y+900]],d:[0,-1],fl:[],len:105,alvo:105,ult:99,giro:0,anda:0,bate:0,bo:[],com:[],pr:null,tp:5,nc:0});this.poe();this.poe()},
+  lugar(){for(let i=0;i<200;i++){const x=(R()*2-1)*(J.x1-26),y=mix(J.y0+26,J.y1-26,R());if(this.corpo(x,y,0)>34&&!J.com.some(c=>Math.hypot(c.x-x,c.y-y)<70)&&Math.hypot(J.q[0][0]-x,J.q[0][1]-y)>90)return{x,y}}return{x:(R()*2-1)*(J.x1-30),y:mix(J.y0+30,J.y1-30,R())}},
+  poe(){J.nc++;J.com.push({...this.lugar(),k:fl(R()*5),n:G.t,...(J.nc%8==0?{ouro:1}:0)})},
+  /* menor distância até o corpo, ignorando os primeiros 'pula' pixels atrás da cabeça */
+  corpo(x,y,pula=30){let s=0,m=1e9;for(let i=0;i<J.q.length-1&&s<J.len;i++){const[a,b]=J.q[i],[c,e]=J.q[i+1],l=Math.hypot(c-a,e-b)||1e-6,t0=(pula-s)/l,t1=(J.len-4-s)/l;s+=l;if(t0>1||t1<0)continue;const t=clamp(((x-a)*(c-a)+(y-b)*(e-b))/l/l,Math.max(0,t0),Math.min(1,t1));m=Math.min(m,Math.hypot(x-a-(c-a)*t,y-b-(e-b)*t))}return m},
+  bloqueio(x,y){return Math.abs(x)>J.x1-13||y<J.y0+13||y>J.y1-13||this.corpo(x,y)<13},
+  dir(dx,dy){const u=J.fl[J.fl.length-1]||J.d;if(J.morto||J.fl.length>1||dx==-u[0]&&dy==-u[1]||dx==u[0]&&dy==u[1])return;J.fl.push([dx,dy]);Som.fx('toque');this.vira()},
+  /* vira na hora; só a segunda curva seguida espera a largura do corpo, para dar meia-volta sem se morder */
+  vira(){if(!J.fl.length||J.ult<30)return;J.d=J.fl.shift();J.q.unshift([...J.q[0]]);J.ult=0;J.bate=0},
+  passo(d){if(!J.ini||J.morto)return;if(!J.pr&&(J.tp-=d)<0)J.pr={...this.lugar(),t:8,...premio()};else if(J.pr&&(J.pr.t-=d)<0){J.pr=null;J.tp=5}
+    const v=mix(150,285,Math.min(1,J.pts/60));let an=v*d;
+    while(an>0){this.vira();const p=Math.min(an,J.fl.length?Math.max(.5,30-J.ult):5,5);an-=p;const[a,b]=J.q[0],X=a+J.d[0]*p,Y=b+J.d[1]*p;
+      if(this.bloqueio(X,Y)){/* um instante de tolerância para virar em cima da hora */J.bate+=d;J.ult=Math.max(J.ult,30);if(J.bate>.15){puff(a,b,14,'#fff',180);return morreJ('dor')}break}
+      J.bate=0;J.q[0]=[X,Y];J.ult+=p;J.anda+=p}
+    let s=0;for(let i=1;i<J.q.length;i++){s+=Math.hypot(J.q[i][0]-J.q[i-1][0],J.q[i][1]-J.q[i-1][1]);if(s>J.len+80){J.q.length=i+1;break}}
+    const e=Math.atan2(J.d[0],-J.d[1])-J.giro;J.giro+=Math.atan2(Math.sin(e),Math.cos(e))*(1-Math.exp(-24*d));J.len=Math.min(J.alvo,J.len+70*d);J.bo=J.bo.map(b=>b+(v+330)*d).filter(b=>b<J.len);
+    const[x,y]=J.q[0];for(const c of J.com)if(Math.hypot(c.x-x,c.y-y)<27){c.fim=1;const n=c.ouro?3:1;J.alvo+=22*n;J.bo.push(0);pontoJ(J.pts+n);Som.fx(c.ouro?'zona':'item');vibra(14);puff(x,y,10,c.ouro?'#ffd257':'#ffe9b0',140);if(c.ouro)voa(x,y-26,'+3','#ffe27a')}
+    if(J.com.some(c=>c.fim)){J.com=J.com.filter(c=>!c.fim);while(J.com.length<2)this.poe()}
+    if(J.pr&&Math.hypot(J.pr.x-x,J.pr.y-y)<28){pegaPr(x,y,J.pr);J.pr=null;J.tp=5}},
+  racao(x,y,c){const s=1+Math.sin(G.t*5+c.k)*.06,n=c.ouro?'#ffd23e':['#e0a050','#c97a3e','#f08a5a','#d9904a','#b8683a'][c.k],e=esc(n,.5);g.save();g.translate(M_()+x,y);oval(g,0,12,12,3.5,'#0003');if(c.ouro)disc(g,0,0,19+Math.sin(G.t*6)*2,'#fff2a055');g.scale(s,s);g.rotate(-.25);g.lineJoin='round';
+    const q=[()=>{for(const[w,k]of[[1.8,e],[0,n]]){for(const[a,b]of[[-9,-4.5],[-9,4.5],[9,-4.5],[9,4.5]])disc(g,a,b,5.2+w,k);g.fillStyle=k;g.fillRect(-9,-4-w,18,8+w*2)}},()=>{disc(g,0,0,11,n,e,2);for(const[a,b]of[[-4,-3],[4,-4],[0,4],[-5,4],[5,3]])disc(g,a,b,1.7,e)},()=>{g.beginPath();g.moveTo(0,11);g.bezierCurveTo(-19,-2,-10,-14,0,-5);g.bezierCurveTo(10,-14,19,-2,0,11);g.fillStyle=n;g.fill();g.strokeStyle=e;g.lineWidth=2;g.stroke()},()=>{poli(g,[[-6,0],[-15,-7],[-15,7]],n,e,2);oval(g,2,0,11,7.5,n,e,0,2);disc(g,7,-2,1.5,e)},()=>{g.beginPath();for(let i=0;i<10;i++){const a=i/10*TAU-1.57,r=i%2?6.5:12.5;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fillStyle=n;g.fill();g.strokeStyle=e;g.lineWidth=2;g.stroke()}];q[c.k]();oval(g,-3,-5,3.4,1.5,'#ffffff88',null,-.4);g.restore()},
+  /* corrente de gomos, como no brinquedo: engorda onde a comida passa e afina no fim */
+  rabo(){const E=M_(),k=tons(CHARS[S.ch].cores[S.cor],.5+.5*Math.sin(G.t*1.5)),P=[];let i=0,s0=0;const at=s=>{for(;;){const[a,b]=J.q[i],[c,e]=J.q[i+1],l=Math.hypot(c-a,e-b);if(s-s0<=l||i>=J.q.length-2){const t=l?(s-s0)/l:0;return[a+(c-a)*t,b+(e-b)*t]}s0+=l;i++}};
+    for(let s=0;s<=J.len+16;s+=4)P.push(at(s));const pt=s=>{const n=s/4,w=Math.min(4,Math.floor(n));let x=0,y=0,c=0;const m=Math.round(n);for(let z=-w;z<=w;z++){const p=P[clamp(m+z,0,P.length-1)];x+=p[0];y+=p[1];c++}return[x/c,y/c]};
+    const gomos=[];for(let s=12;s<J.len;){const u=(J.len-s)/Math.min(J.len*.55,190),r=10.2*clamp(.34+u*.66,.34,1)*(s<52?1.1:1)*(1+.5*J.bo.reduce((m,b)=>Math.max(m,Math.exp(-(((s-b)/15)**2))),0));gomos.push([s,r]);s+=Math.max(4,r*.82)}
+    const V=gomos.map(([s,r])=>[...pt(s),r,s]);for(const[x,y,r]of V)oval(g,E+x+2,y+5,r*1.02,r*.9,'#07143c26');
+    /* patinhas ou tentáculos presos no corpo, andando */
+    const pares=S.ch=='pipo'?[14,24,34,44]:S.ch=='caco'?[13,22,31]:[18,50];for(const s of pares){const m=pt(s),f=pt(s-4>0?s-8:0),b=pt(s+8),an=Math.atan2(f[1]-b[1],f[0]-b[0]);for(const l of[-1,1]){g.save();g.translate(E+m[0],m[1]);g.scale(.72,.72);g.rotate(an);const w=Math.sin(J.anda*.11+s*.5+(l>0?0:Math.PI)),a=l*((S.ch=='pipo'?1.9:S.ch=='caco'?1.55:1.15)+w*.34),e=arm(g,0,l*9,a,S.ch=='pipo'?l*.14:l*-.12,S.ch=='pipo'?7:5,S.ch=='pipo'?6:4.8,S.ch=='pipo'?5.2:5.4,k,0,.5);if(pares.length==2)pezinho(g,k,e[0],e[1],e[3]-l*.4);g.restore()}}
+    for(let n=V.length-1;n>=0;n--){const[x,y,r,s]=V[n];seg(g,E+x,y,r,0,k.em(clamp(s/J.len,0,1)),k.m);if(r>5)disc(g,E+x,y,r*.3,k.v+'55')}},
+  pinta(){const E=M_(),A=EVENTO?GRA[0]:'#8fd866',B=EVENTO?GRA[1]:'#7ccc54',w=J.x1*2,h=J.y1-J.y0;g.fillStyle=EVENTO?esc(GRA[1],.45):'#2f7a46';g.fillRect(0,0,W,H);
+    g.save();g.beginPath();g.roundRect(E-J.x1,J.y0,w,h,16);g.clip();g.fillStyle=A;g.fillRect(E-J.x1,J.y0,w,h);g.fillStyle=mixc(A,B,.55);for(let y=0;y<h;y+=92)g.fillRect(E-J.x1,J.y0+y,w,46);
+    for(let i=0;i<34;i++){const x=E-J.x1+mod(i*97.3,w),y=J.y0+mod(i*151.7+i*i*7,h);if(i%4==0){for(const[a,b]of[[-3,0],[3,0],[0,-3],[0,3]])disc(g,x+a,y+b,2.4,i%8?'#ffffffaa':'#ffd9efaa');disc(g,x,y,1.8,'#ffd93b')}else{g.strokeStyle=esc(B,.16);g.lineWidth=2;g.beginPath();for(const a of[-5,0,5]){g.moveTo(x+a*.4,y);g.lineTo(x+a,y-7+Math.abs(a)*.4)}g.stroke()}}g.restore();
+    for(const[c,l]of[['#4a2c12',9],['#d9a05c',5]]){g.strokeStyle=c;g.lineWidth=l;g.beginPath();g.roundRect(E-J.x1,J.y0,w,h,16);g.stroke()}
+    for(const c of J.com)this.racao(c.x,c.y,c);if(J.pr&&(J.pr.t>2||G.t*6%2<1.3))pintaPr(J.pr.x,J.pr.y,J.pr);
+    this.rabo();const[x,y]=J.q[0],c=J.com.reduce((m,c)=>!m||Math.hypot(c.x-x,c.y-y)<Math.hypot(m.x-x,m.y-y)?c:m,null);let lx=0,ly=-.5;if(c&&!J.morto){const a=Math.atan2(c.y-y,c.x-x)-J.giro;lx=Math.cos(a)*.7;ly=Math.sin(a)*.7}
+    const fome=c&&Math.hypot(c.x-x,c.y-y)<70&&!J.morto?1:0;g.save();g.translate(E+x,y);g.rotate(J.giro+Math.sin(J.anda*.11)*.05);g.scale(1+(J.bo.some(b=>b<40)?.1:0)+fome*.04,1);boneco(g,S.ch,S.cor,0,18,.8,G.t,{topo:1,p:0,lx,ly,noite:0,morde:fome,ac:J.demo?null:S.ac,tonto:J.morto});g.restore()},
+  demo(){Object.assign(J,{x1:230,y0:-20,y1:330,q:[[92,84],[-96,84],[-96,166],[70,166],[70,232],[-150,232]],d:[1,0],giro:Math.PI/2,len:560,alvo:560,anda:0,bo:[190],com:[{x:146,y:84,k:0},{x:-10,y:36,k:2},{x:-150,y:120,k:3}],pr:null})}},
 
 /* ---------- pegar o que cai ---------- */
 pega:{n:'Pega, Caco!',r:'Encha a cesta',u:'item pego',us:'itens pegos',d:'Arraste para pegar tudo. Fuja das bombas!',df:'Leve o mouse ou use as setas',clima:'doce',ch:['caco','vermelho'],
@@ -205,7 +228,7 @@ Object.assign(JOGOS,novos);
 const jogoAtual=()=>novos[G.modo],pos=e=>[e.clientX/K-W/2,e.clientY/K];let p=null;
 cv.addEventListener('pointerdown',e=>{const m=jogoAtual();if(!m||J.morto)return;const[x,y]=pos(e);if(!p||!m.semMusica)p={id:e.pointerId,x,y,sx:x,sy:y};const era=J.ini;comecaJ();if(era||G.modo!='torre'&&G.modo!='ritmo')m.desce?.(x,y)});
 cv.addEventListener('pointermove',e=>{const m=jogoAtual();if(!m||J.morto)return;const[x,y]=pos(e);if(p&&e.pointerId==p.id){
-    if(m.dir){const dx=x-p.sx,dy=y-p.sy;if(Math.hypot(dx,dy)>24){p.sx=x;p.sy=y;const h=Math.abs(dx)>Math.abs(dy);if(!p.ja||p.ja!=(h?'h'+Math.sign(dx):'v'+Math.sign(dy))){p.ja=h?'h'+Math.sign(dx):'v'+Math.sign(dy);h?m.dir(Math.sign(dx),0):m.dir(0,Math.sign(dy))}}}
+    if(m.dir){const dx=x-p.sx,dy=y-p.sy;if(Math.hypot(dx,dy)>(G.modo=='cobra'?13:24)){p.sx=x;p.sy=y;const h=Math.abs(dx)>Math.abs(dy);if(!p.ja||p.ja!=(h?'h'+Math.sign(dx):'v'+Math.sign(dy))){p.ja=h?'h'+Math.sign(dx):'v'+Math.sign(dy);h?m.dir(Math.sign(dx),0):m.dir(0,Math.sign(dy))}}}
     else m.move?.(x,y,x-p.x,y-p.y);p.x=x;p.y=y}
   else if(e.pointerType=='mouse'&&J.ini)m.mouse?.(x,y)});
 const sobe=c=>e=>{if(!p||e.pointerId!=p.id)return;p=null;const m=jogoAtual();m&&(c?(m.cancela||m.solta):m.solta)?.call(m)};
