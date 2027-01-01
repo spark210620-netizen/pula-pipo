@@ -1,0 +1,62 @@
+/* Personagens, cores, acessórios, zonas e missões.
+   Cor nova = uma linha em "cores". c = corpo, c2 = degradê, v = ventosas/barriga,
+   brilha = cor que acende à noite, termo = segunda cor (muda durante a subida), metal = brilho metálico */
+const ML='https://produto.mercadolivre.com.br/MLB-';
+const CHARS={
+  pipo:{nome:'Pipo',art:'o',bicho:'polvo',hab:'Jato de tinta',habT:'Dispara para cima soltando tinta.',acao:'Jato!',
+    loja:ML+'7724751522-pipo-polvo-articulado-sensorial-19cm-brinquedo-boneco-caixa-azul-_JM',cores:{
+    azul:{n:'Azul',c:'#0f62ee'},
+    laranja:{n:'Laranja',c:'#ff7a1a'},
+    vermelho:{n:'Vermelho',c:'#e32d22'},
+    'verde-neon':{n:'Verde neon',c:'#5fe01f'},
+    'rosa-claro':{n:'Rosa claro',c:'#ff9fc4'},
+    dourado:{n:'Dourado',c:'#d9a026',metal:1},
+    amarelo:{n:'Amarelo',c:'#ffd21c'},
+    verde:{n:'Verde',c:'#17a457'},
+    'azul-safira':{n:'Azul safira',c:'#1b3fae'},
+    violeta:{n:'Violeta',c:'#5b2b91'},
+    ametista:{n:'Ametista',c:'#2b46d6',c2:'#7a2fc9',metal:1},
+    prata:{n:'Prata',c:'#9aa1ab',metal:1},
+    preto:{n:'Preto',c:'#2b2d33'},
+    marrom:{n:'Marrom',c:'#7a4a2a'},
+    'branco-laranja':{n:'Branco e laranja',c:'#f1f1ee',v:'#ff7a1a'},
+    termocolor:{n:'Termocolor roxo e azul',c:'#7a3bd6',termo:'#5bb4f0'},
+    'brilha-azul':{n:'Brilha no escuro azul',c:'#8fd4f5',brilha:'#38c6ff'},
+    'brilha-verde':{n:'Brilha no escuro verde',c:'#cdeeb0',brilha:'#7dff4a'}}},
+  caco:{nome:'Caco',art:'o',bicho:'caranguejo',hab:'Casco blindado',habT:'Aguenta uma pancada ou salva de uma queda.',acao:'Casco!',
+    loja:ML+'7752768086-caranguejo-siri-articulado-grande-23cm-decorativo-sensorial-vermelho-_JM',cores:{
+    vermelho:{n:'Vermelho',c:'#e8322a'},laranja:{n:'Laranja',c:'#ff8420'},'azul-safira':{n:'Azul safira',c:'#1f46c4'},rosa:{n:'Rosa',c:'#f27cc6'},
+    ametista:{n:'Ametista',c:'#3a35b8',c2:'#6a2a9e',metal:1},termocolor:{n:'Termocolor roxo e azul',c:'#7a3bd6',termo:'#5bb4f0'}}},
+  leco:{nome:'Leco',art:'o',bicho:'lagarto',hab:'Rabo-mola',habT:'Os próximos 5 pulos vão muito mais alto.',acao:'Mola!',
+    loja:ML+'5343068513-leco-o-lagarto-articulado-flexivel-42cm-grande-brinquedo-verde-_JM',cores:{
+    verde:{n:'Verde',c:'#17a45f'},'verde-neon':{n:'Verde neon',c:'#7be01f'},termocolor:{n:'Termocolor roxo e azul',c:'#7a55c9',termo:'#7cc4ee'}}},
+  lili:{nome:'Lili',art:'a',bicho:'lagartixa',hab:'Patas grudentas',habT:'Plana devagar e atrai pérolas por 10 segundos.',acao:'Gruda!',
+    loja:ML+'5325549791-lili-lagartixa-articulada-31cm-caixa-casinha-varias-cores-verde-_JM',cores:{
+    verde:{n:'Verde',c:'#1fb562'},rosa:{n:'Rosa',c:'#f58fd0'},vermelho:{n:'Vermelho',c:'#ea3330'},amarelo:{n:'Amarelo',c:'#ffd21c'},azul:{n:'Azul',c:'#1f6fe8'}}},
+  joca:{nome:'Joca',art:'o',bicho:'jacaré',hab:'Mordida',habT:'Come inimigos e ganha pérolas em dobro por 10 segundos.',acao:'Nhac!',
+    loja:ML+'7853978716-joca-o-jacare-articulado-28cm-flexivel-crocodilo-sem-caixa-_JM',cores:{
+    verde:{n:'Verde',c:'#12a552'}}},
+  zeca:{nome:'Zeca',art:'o',bicho:'sapo',hab:'Linguada',habT:'Estica a língua e se puxa para plataformas lá no alto.',acao:'Slurp!',
+    loja:ML+'7758325280-sapo-articulado-zeca-grande-brinquedo-flexivel-presente-verde-_JM',cores:{
+    verde:{n:'Verde',c:'#22a84c'},azul:{n:'Azul',c:'#1f7be8'},amarelo:{n:'Amarelo',c:'#ffd51f'},vermelho:{n:'Vermelho',c:'#e5352b'},rosa:{n:'Rosa',c:'#f58fc0'}}}
+};
+/* Acessórios: comprados só com pérolas ganhas jogando */
+const ACESS={
+  laco:{n:'Laço',p:40},festa:{n:'Chapéu de festa',p:60},bone:{n:'Boné',p:90},oculos:{n:'Óculos escuros',p:120},
+  flor:{n:'Flor',p:150},mergulho:{n:'Máscara de mergulho',p:200},pirata:{n:'Chapéu de pirata',p:280},
+  fone:{n:'Fone de ouvido',p:360},astro:{n:'Capacete espacial',p:500},coroa:{n:'Coroa',p:800}
+};
+/* Alturas em metros */
+const ZONAS=[[0,'Recife'],[200,'Superfície'],[380,'Pôr do sol'],[520,'Noite estrelada'],[900,'Espaço'],[1500,'Galáxia']];
+/* de: 'vez' = numa partida só, 'tot' = somando todas */
+const MISSOES=[
+  {id:'alt',k:'m',de:'vez',m:[100,200,350,520,900,1500],t:n=>`Suba ${n} m numa partida`},
+  {id:'per',k:'per',de:'vez',m:[15,30,60,100,160],t:n=>`Junte ${n} pérolas numa partida`},
+  {id:'ini',k:'ini',de:'tot',m:[3,10,25,60,120],t:n=>`Pule em ${n} inimigos`},
+  {id:'hab',k:'hab',de:'tot',m:[2,10,25,60],t:n=>`Use a habilidade ${n} vezes`},
+  {id:'mol',k:'mola',de:'tot',m:[5,20,50,120],t:n=>`Quique em ${n} molas`},
+  {id:'voo',k:'voo',de:'tot',m:[1,5,15,40],t:n=>n>1?`Voe ${n} vezes`:'Pegue uma carona voadora'},
+  {id:'jog',k:'jogos',de:'tot',m:[3,10,30,80],t:n=>`Jogue ${n} partidas`},
+  {id:'dia',k:'dias',de:'tot',m:[1,3,7,15],t:n=>n>1?`Vença ${n} desafios do dia`:'Vença um desafio do dia'}
+];
+const PREMIO=[20,35,60,100,150,250];

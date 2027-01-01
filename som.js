@@ -1,0 +1,83 @@
+/* Música e efeitos feitos na hora com Web Audio, sem arquivos */
+const Som=(()=>{
+  let ac,mst,mus,fx,ruido,tm,prox=0,passo=0,clima='mar',ligM=true,ligS=true,toca=false,abafa;
+  const hz=n=>440*2**((n-69)/12);
+  function abre(){
+    if(ac){if(ac.state!='running')ac.resume().catch(()=>{});return}
+    try{
+      ac=new(window.AudioContext||window.webkitAudioContext)();
+      const c=ac.createDynamicsCompressor();mst=ac.createGain();mst.gain.value=.9;mst.connect(c).connect(ac.destination);
+      abafa=ac.createBiquadFilter();abafa.type='lowpass';abafa.frequency.value=9000;
+      mus=ac.createGain();mus.gain.value=ligM?.34:0;mus.connect(abafa).connect(mst);fx=ac.createGain();fx.gain.value=ligS?.9:0;fx.connect(mst);
+      ruido=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      ac.resume().catch(()=>{});
+    }catch{ac=null}
+  }
+  function nota(dst,f,t,d,tipo,v,f2){
+    const o=ac.createOscillator(),q=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    q.gain.setValueAtTime(.0001,t);q.gain.linearRampToValueAtTime(v,t+.008);q.gain.exponentialRampToValueAtTime(.0008,t+d);
+    o.connect(q).connect(dst);o.start(t);o.stop(t+d+.03);
+  }
+  function chia(dst,t,d,v,f,tipo='bandpass',f2){
+    const s=ac.createBufferSource(),q=ac.createGain(),b=ac.createBiquadFilter();s.buffer=ruido;b.type=tipo;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);
+    q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b).connect(q).connect(dst);s.start(t,Math.random()*.5);s.stop(t+d);
+  }
+  /* cada clima: andamento, acordes (raiz + intervalos) e melodia de 4 compassos em colcheias; '.' = pausa */
+  const M=[0,4,7,11],m=[0,3,7,10],D=[0,4,7,10];
+  const CL={
+    mar:{bpm:106,ac:[[48,M],[45,m],[53,M],[55,D]],mel:['7..47.9.','7.4.2...','9..79.C.','B.9.7...'],lead:'triangle',v:.2,perc:.6},
+    ceu:{bpm:118,ac:[[53,M],[55,D],[52,m],[45,m]],mel:['C.9.C.E.','D.B.9.7.','B..9B.C.','9.7.4...'],lead:'triangle',v:.2,perc:1},
+    noite:{bpm:92,ac:[[45,m],[53,M],[48,M],[55,D]],mel:['4...7.9.','....9.7.','4...2.0.','2.......'],lead:'sine',v:.24,perc:.35},
+    espaco:{bpm:124,ac:[[45,m],[43,M],[53,M],[52,m]],mel:['9.9C.9E.','D.B.7.B.','C.C9.5C.','B.7.B...'],lead:'square',v:.075,perc:1.1}};
+  const tom=c=>'0123456789ABCDEF'.indexOf(c);
+  function agenda(){
+    if(!ac||ac.state!='running')return;
+    if(prox<ac.currentTime)prox=ac.currentTime+.06;
+    while(prox<ac.currentTime+.18){
+      const c=CL[clima],d=60/c.bpm/2,i=passo%32,b=i>>3,e=i&7,[r,tp]=c.ac[b],t=prox+(e&1?d*.12:0),volta=(passo>>5)%4;
+      if(ligM){
+        if(e==0||e==3||e==6)nota(mus,hz(r-12+(e==6?7:0)),t,d*1.7,'sine',.42);
+        nota(mus,hz(r+12+tp[[0,2,1,3,2,1,3,2][e]]),t,d*1.3,'triangle',.07);
+        if(e==0)for(const q of tp)nota(mus,hz(r+12+q),t,d*7,'sine',.045);
+        const q=tom(c.mel[b][e]);if(q>=0&&volta!=3)nota(mus,hz(72+q+(volta==2&&b>1&&e<4?0:0)),t,d*1.8,c.lead,c.v);
+        if(volta==3&&!(e&1))nota(mus,hz(84+tp[(e/2+b)%4]-12),t,d*2.2,'sine',.1);
+        if(c.perc){if(e==0||e==4)nota(mus,130,t,.13,'sine',.4*c.perc,45);if(e==2||e==6)chia(mus,t,.09,.13*c.perc,1900);chia(mus,t,.03,.05*c.perc,8500,'highpass')}
+      }
+      prox+=d;passo++;
+    }
+  }
+  const E={
+    pulo:(t,c)=>{const q={pipo:1,caco:1.25,leco:.9,lili:1.4,joca:.7,zeca:.8}[c]||1;nota(fx,290*q,t,.13,c=='zeca'||c=='joca'?'triangle':'sine',.2,560*q)},
+    bolha:t=>{nota(fx,500,t,.1,'sine',.2,1500);chia(fx,t,.05,.08,4000)},
+    mola:t=>{nota(fx,220,t,.34,'triangle',.28,1050);nota(fx,330,t+.05,.3,'sine',.15,1500)},
+    perola:(t,n=0)=>{const q=[0,2,4,7,9,12,14,16][Math.min(n,7)];nota(fx,hz(81+q),t,.1,'triangle',.16);nota(fx,hz(88+q),t+.05,.16,'sine',.13)},
+    pisa:t=>{nota(fx,480,t,.16,'square',.07,120);chia(fx,t,.1,.2,900)},
+    dor:t=>{nota(fx,380,t,.5,'sawtooth',.13,65);chia(fx,t,.25,.25,500)},
+    cai:t=>nota(fx,620,t,.7,'triangle',.18,90),
+    jato:t=>{chia(fx,t,.95,.4,500,'bandpass',2600);nota(fx,130,t,.8,'sawtooth',.1,620)},
+    casco:t=>{[0,4,7].forEach((q,i)=>nota(fx,hz(60+q),t+i*.05,.35,'triangle',.18))},
+    quebra:t=>{chia(fx,t,.3,.4,2500);nota(fx,900,t,.25,'triangle',.18,200)},
+    rabo:t=>{for(let i=0;i<4;i++)nota(fx,240+i*120,t+i*.06,.14,'triangle',.2,480+i*180)},
+    gruda:t=>{nota(fx,700,t,.2,'sine',.2,350);nota(fx,350,t+.15,.3,'sine',.2,900)},
+    morde:t=>{for(const a of[0,.11]){chia(fx,t+a,.05,.5,1500);nota(fx,190,t+a,.07,'square',.12,90)}},
+    lingua:t=>{nota(fx,200,t,.17,'sine',.28,1300);nota(fx,1300,t+.17,.16,'sine',.18,300)},
+    item:t=>[0,4,7,12].forEach((q,i)=>nota(fx,hz(72+q),t+i*.055,.18,'triangle',.18)),
+    voo:t=>{chia(fx,t,1.6,.3,400,'bandpass',3200);[0,7,12,16].forEach((q,i)=>nota(fx,hz(64+q),t+i*.09,.3,'triangle',.15))},
+    zona:t=>[0,7,12,16,19].forEach((q,i)=>nota(fx,hz(67+q),t+i*.09,.45,'triangle',.15)),
+    splash:t=>{chia(fx,t,.55,.5,900,'bandpass',3500);chia(fx,t+.08,.4,.25,5000,'highpass')},
+    recorde:t=>[0,0,0,4,7,12].forEach((q,i)=>nota(fx,hz(72+q),t+[0,.1,.2,.3,.42,.56][i],.35,'triangle',.22)),
+    libera:t=>{[0,4,7,12,16,19,24].forEach((q,i)=>nota(fx,hz(67+q),t+i*.07,.5,'triangle',.17));chia(fx,t+.45,.7,.1,9000,'highpass')},
+    toque:t=>nota(fx,660,t,.06,'sine',.12,880),
+    nega:t=>{nota(fx,220,t,.12,'square',.06);nota(fx,175,t+.12,.18,'square',.06)},
+    compra:t=>[0,5,9,12].forEach((q,i)=>nota(fx,hz(76+q),t+i*.06,.22,'triangle',.18)),
+    pronto:t=>{nota(fx,hz(79),t,.12,'triangle',.16);nota(fx,hz(86),t+.1,.25,'triangle',.16)}
+  };
+  return{abre,
+    fx(n,a){if(ligS&&ac&&ac.state=='running')try{E[n](ac.currentTime+.002,a)}catch{}},
+    clima(c){if(c!=clima){clima=c;passo-=passo%32}},
+    toca(){abre();if(!toca){toca=true;tm=setInterval(agenda,60)}},
+    dorme(v){if(!ac)return;v?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})},
+    abafa(v){if(ac)abafa.frequency.setTargetAtTime(v?700:9000,ac.currentTime,.12)},
+    liga(m,s){ligM=m;ligS=s;if(ac){mus.gain.setTargetAtTime(m?.34:0,ac.currentTime,.05);fx.gain.setTargetAtTime(s?.9:0,ac.currentTime,.02)}},
+    estado:()=>({ac:ac?.state,passo,clima})};
+})();
