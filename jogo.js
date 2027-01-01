@@ -98,6 +98,11 @@ const puff=(x,y,n,c,v=120,gr=0,l=1)=>{if(G.fx.length>220)return;for(let i=0;i<n;
 const voa=(x,y,s,c='#fff')=>G.fx.push({x,y,vx:0,vy:-70,r:0,l:1.1,s,c});
 const vibra=m=>{if(S.vib)try{navigator.vibrate?.(m)}catch{}};
 const treme=v=>{if(!calm)G.treme=v};
+/* recorde embaixo da pontuação: quanto é, quanto falta e uma barra que enche até lá */
+function placar(v,r,u='',nome='Recorde'){
+  const e=$('rcd'),f=r-v,t=!r?'':f<0||nome=='Meta'&&!f?(nome=='Meta'?'Meta batida!':'Novo recorde!'):nome+' '+r+u+' · '+(f?(f==1?'falta ':'faltam ')+f:'igualou!');
+  if(e.dataset.t==t)return;e.dataset.t=t;e.hidden=!t;e.textContent=t;e.classList.toggle('bateu',/!$/.test(t)&&f<=0&&(f<0||nome=='Meta'));e.style.setProperty('--p',r?clamp(v/r*100,0,100).toFixed(1)+'%':'0%');
+}
 function aviso(s,sub=''){const a=$('zona');a.innerHTML='';a.append(s);if(sub){const q=document.createElement('small');q.textContent=sub;a.append(q)}a.classList.remove('vai');void a.offsetWidth;a.classList.add('vai')}
 
 /* nível do personagem, de 1 a 5; no desafio do dia e no teste vale o nível 1 */
@@ -367,7 +372,7 @@ function quadro(ts){
     const alvo=G.top-H*.45,base=-H*.8;G.cam=mix(G.cam,Math.min(base,alvo),1-Math.exp(-(G.cam>base?20:10)*d));
     gera();const b=G.cam+H+90,viva=q=>q.y<b&&!q.fora;for(const k of['ps','pe','en','it'])G[k]=G[k].filter(viva);G.co=G.co.filter(c=>c.y<b);G.tiros=G.tiros.filter(q=>!q.fora);
     const ra=RASTRO[S.ras];if(ra&&!G.morto&&R()<d*34)G.fx.push({x:G.x+(R()-.5)*26,y:G.y+18,vx:(R()-.5)*30,vy:40+R()*40,r:3+R()*4,l:1,c:ra.c[Math.floor((ra.c.length>4?G.t*6:R()*9))%ra.c.length],f:ra.f});
-    const m=alt()+' m';if($('m').textContent!=m)$('m').textContent=m;
+    const m=alt()+' m';if($('m').textContent!=m)$('m').textContent=m;G.treino?placar(0,0):G.dia?placar(alt(),META,' m','Meta'):placar(alt(),G.rec0,' m');
     const f=[['plana',G.planaT||10],['morde',G.mordeT||10],['ima',G.imaT||9]].find(([k])=>G[k]>0);$('tempo').style.width=f?clamp(G[f[0]]/f[1],0,1)*100+'%':'0';
   }
   if(G.modo=='jogo'&&G.noite>.3&&CHARS[S.ch].cores[S.cor].brilha&&R()<d*40)G.fx.push({x:G.x+(R()-.5)*30,y:G.y+12,vx:0,vy:30,r:3+R()*4,l:.9,c:CHARS[S.ch].cores[S.cor].brilha});

@@ -58,7 +58,8 @@ nav svg{display:block;width:26px;height:26px;margin:0 auto 2px;fill:none;stroke:
 
 #hud{position:fixed;inset:0;max-width:640px;margin:0 auto;pointer-events:none;color:#fff}
 #m{position:absolute;top:12px;left:16px;font-size:36px;text-shadow:0 2px 0 #0646b0,0 0 10px #0646b066}
-#hud .hp{position:absolute;top:54px;left:14px}
+#rcd{position:absolute;top:54px;left:14px;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap;border-radius:99px;padding:5px 12px;background:linear-gradient(90deg,#0b5cf0 var(--p,0%),#07265ccc 0)}#rcd.bateu{background:#ffd257;color:#4a2400}
+#hud .hp{position:absolute;top:54px;left:14px}#rcd:not([hidden])+.hp{top:88px}
 #pau{position:absolute;top:12px;right:12px}
 .ic{pointer-events:auto;width:48px;height:48px;border-radius:50%;background:#07265ccc;display:grid;place-items:center;padding:0}
 .ic svg{width:22px;height:22px}

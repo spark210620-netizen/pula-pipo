@@ -8,9 +8,9 @@ const perJ=(x,y)=>{J.per++;$('hp').textContent=J.per;Som.fx('perola',J.per%8);vi
 function iniciaJ(id){
   volta();G.antes=null;G.tutor=null;
   Object.assign(G,{modo:id,t:0,fx:[],treme:0,mapa:EVENTO?4:0,cam:0,zoom:1});
-  Object.assign(J,{id,pts:0,per:0,morto:0,ini:0,guardou:0});
+  Object.assign(J,{id,rec0:S.jg[id]||0,pts:0,per:0,morto:0,ini:0,guardou:0});
   id=='trav'?iniciaTrav():iniciaVoa();
-  telas('hud');$('hud').classList.add('mini');$('m').textContent='0';$('hp').textContent='0';
+  telas('hud');$('hud').classList.add('mini');$('m').textContent='0';$('hp').textContent='0';placar(0,J.rec0);
   $('mao').hidden=true;$('zona').classList.remove('vai');$('dica').textContent=fino?JOGOS[id].df:JOGOS[id].d;$('dica').style.opacity=1;
   Som.clima(EVENTO?EVENTO.clima:JOGOS[id].clima);Som.abafa(0);
 }
@@ -36,7 +36,7 @@ function pintaJ(){
   J.id=='trav'?pintaTrav():pintaVoa();
   for(const f of G.fx){g.globalAlpha=clamp(f.l,0,1)*.9;if(f.s){g.font='400 19px "Lilita One",sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#07143c';g.strokeText(f.s,W/2+f.x,f.y-G.cam);g.fillStyle=f.c;g.fillText(f.s,W/2+f.x,f.y-G.cam)}else disc(g,W/2+f.x,f.y-G.cam,f.r,f.c)}g.globalAlpha=1;g.restore();
 }
-const pontoJ=n=>{J.pts=n;$('m').textContent=n};
+const pontoJ=n=>{J.pts=n;$('m').textContent=n;placar(n,J.rec0);if(J.rec0&&n==J.rec0+1){aviso('Novo recorde!');Som.fx('recorde')}};
 const comecaJ=()=>{if(!J.ini){J.ini=1;$('dica').style.opacity=0}};
 
 /* ---------- Atravessa: rua e rio, uma casa por vez ---------- */
