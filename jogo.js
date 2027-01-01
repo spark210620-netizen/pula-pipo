@@ -46,7 +46,7 @@ function gera(){
     if(!p.mola&&!p.fragil&&tipo=='fixa'&&G.gy<G.ui-1500){G.ui=G.gy-f*700;G.it.push({x,y:G.gy-46,f:c*6,k:l<.3?'escudo':l<.55?'ima':l<.78?'ouro':'voo'})}
     else if(f<.5){const X=clamp(x+(l*2-1)*90,-lim,lim),nq=h<.62?1:h<.84?3:5;
       for(let i=0;i<nq;i++)G.pe.push(nq==5?{x:clamp(x-52+i*26,-PW/2+14,PW/2-14),y:G.gy-40-Math.sin(i/4*Math.PI)*34,f:i}:{x:X,y:G.gy-38-i*24,f:i+c})}
-    if(G.gy<-1600&&G.gy<G.ue-mix(1150,520,n)+n2*90){G.ue=G.gy;const k=G.gy>MAR-60?0:G.gy>NOI?1:G.gy>ESP?2:3;if(!(k&&G.gy>MAR-260))G.en.push({x:x>0?-lim*.6:lim*.6,y:G.gy-52,f:h*TAU,k,d:h<.5?-1:1,v:mix(34,78,n)})}
+    if(G.gy<-1600&&G.gy<G.ue-mix(1150,520,n)+n2*90){G.ue=G.gy;let k=G.gy>MAR-60?0:G.gy>NOI?1:G.gy>ESP?2:3;if(k==0&&l<.45)k=4;if(k==3&&l<.3)k=5;if(!(k&&k!=4&&G.gy>MAR-260))G.en.push({x:x>0?-lim*.6:lim*.6,y:G.gy-52,f:h*TAU,k,d:h<.5?-1:1,v:mix(34,78,n)})}
   }
 }
 function volta(){if(G.tst){[S.ch,S.cor]=G.tst.de;G.tst=null}}
@@ -145,10 +145,12 @@ function passo(d){
   for(const e of G.en){
     if(e.k==1){e.x+=e.d*e.v*d;const l=PW/2-24;if(e.x>l)e.d=-1;if(e.x<-l)e.d=1;e.px=e.x;e.py=e.y+Math.sin(G.t*2+e.f)*8}
     else if(e.k==2){e.px=clamp(e.x+Math.sin(G.t*1.3+e.f)*50,-PW/2+30,PW/2-30);e.py=e.y+Math.sin(G.t*2.6+e.f)*16}
+    else if(e.k==4){e.px=e.x+Math.sin(G.t*.8+e.f)*12;e.py=e.y+Math.sin(G.t*1.3+e.f)*34}
+    else if(e.k==5){if(e.y0===undefined){e.y0=e.y;e.x=-e.d*(PW/2-40);e.v=230}if(e.y>G.cam-30){e.y+=e.v*d;e.x+=e.d*e.v*.55*d;if(Math.abs(e.x)>PW/2+90)e.fora=1}e.px=e.x;e.py=e.y}
     else{e.px=clamp(e.x+Math.sin(G.t*1.4+e.f)*(e.k?60:34),-PW/2+28,PW/2-28);e.py=e.y}
     if(e.fora||G.morto||Math.hypot(e.px-G.x,e.py-G.y)>(G.morde>0?48:37))continue;
     if(G.morde>0){e.fora=1;G.r.ini++;G.vy=Math.min(G.vy,-JUMP*1.15);Som.fx('morde');puff(e.px,e.py,14,'#ffd84a',200);voa(e.px,e.py-20,'+6','#ffe27a');pegaPerola(e,3);vibra(20)}
-    else if(G.jet>0||G.voo>0||G.zip||G.vy<-JUMP*1.12||(G.vy>0&&G.y<e.py-9)){e.fora=1;G.r.ini++;puff(e.px,e.py,14,'#ffd84a',200);if(G.vy>0){G.vy=-JUMP*1.12;G.sq=1}Som.fx('pisa');{G.pis++;const n=Math.min(5,G.pis)*2;voa(e.px,e.py-20,G.pis>1?G.pis+' seguidos! +'+n:'+2','#ffe27a');pegaPerola(e,n)}vibra(15)}
+    else if(G.jet>0||G.voo>0||G.zip||G.vy<-JUMP*1.12||(G.vy>0&&G.y<e.py-9)){e.fora=1;G.r.ini++;puff(e.px,e.py,14,'#ffd84a',200);if(G.vy>0){G.vy=-JUMP*(e.k==4?1.5:1.12);G.sq=1;if(e.k==4)Som.fx('mola')}Som.fx('pisa');{G.pis++;const n=Math.min(5,G.pis)*2;voa(e.px,e.py-20,G.pis>1?G.pis+' seguidos! +'+n:'+2','#ffe27a');pegaPerola(e,n)}vibra(15)}
     else if(G.inv<=0){leva(e);if(G.morto)break}
   }
   if(G.morto)G.giro+=d*7;
@@ -303,6 +305,8 @@ function pAjuda(){
     ...DICAS.map(([k,t,s])=>li(icone(x=>item({x,y:33,f:0,k})),t,s)),
     li(icone(x=>{g.translate(0,10);plata({x,y:20,w:58,tipo:'fixa',v:0,sq:0,fragil:1})}),'Plataforma rachada','Aguenta só um pulo.'),
     li(icone(x=>inimigo({x,y:33,k:0,f:0})),'Inimigos','Pule em cima deles. Pancada de lado ou por baixo derruba você.'));
+  u.append(li(icone(x=>inimigo({x,y:28,k:4,f:0})),'Água-viva','Pisada, ela joga você bem mais alto.'));
+  if(proprio&&/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone){const c=icone(()=>{g.strokeStyle='#07409c';g.lineWidth=4;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(33,38);g.lineTo(33,12);g.moveTo(24,20);g.lineTo(33,11);g.lineTo(42,20);g.moveTo(23,28);g.lineTo(16,28);g.lineTo(16,54);g.lineTo(50,54);g.lineTo(50,28);g.lineTo(43,28);g.stroke()});u.append(li(c,'Deixe o jogo na tela inicial','No Safari, toque em Compartilhar e em Adicionar à Tela de Início.'))}
   const p=el('div','par');for(const k of['mus','som']){const b=el('button','alt liga');b.dataset.liga=k;b.append(el('span'));p.append(b)}
   painel('Como jogar',u,p);botoesSom();
 }
