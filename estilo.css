@@ -224,3 +224,10 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 @media(max-height:600px){#hub header img{height:38px}.cj{height:56px}.ir{width:36px;height:36px}#meio{min-height:76px}}
 @media(min-width:800px){#quem{max-width:560px}}
 @media(min-width:800px) and (max-height:900px){.cj canvas{height:clamp(84px,17vh,160px)}}
+/* eventos */
+#evH{position:absolute;top:62px;right:10px;width:88px;background:#07265cd9;color:#fff;border-radius:16px;padding:6px 4px 7px;display:grid;justify-items:center;line-height:1.15;text-align:center}
+#evH.on{background:linear-gradient(#5a2fb8,#a8358c);box-shadow:0 0 0 2px #ffd257}#evH canvas{width:32px;height:32px}#evH strong{font:400 14px/1.1 "Lilita One",sans-serif}#evH small{font-size:13px;font-weight:800}
+.evA{display:flex;gap:12px;align-items:center;text-align:left;background:linear-gradient(90deg,#3a1f86,#a8358c);color:#fff;border-radius:18px;padding:12px}.evA canvas{width:105px;height:90px;flex:none;background:#ffffff22;border-radius:14px}.evA strong{display:block;font:400 21px/1.1 "Lilita One",sans-serif}.evA p{font-size:14px;margin:5px 0;line-height:1.3}.evA b{background:#ffd257;color:#4a2400;border-radius:99px;padding:3px 12px;font-size:14px}
+.ags li{text-align:left;padding:8px 12px}.ags canvas{width:42px;height:42px;flex:none}
+@media(max-height:700px){#evH{top:58px;width:82px;padding:4px 3px 5px}#evH canvas{width:26px;height:26px}#evH strong{font-size:13px}}
+@media(min-width:800px){#evH{width:116px;right:16px;top:70px}#evH canvas{width:44px;height:44px}#evH strong{font-size:17px}}

@@ -144,9 +144,9 @@ function abreBau(i){
 const nivel=k=>{const v=S.up[k];return Number.isInteger(v)?clamp(v,0,4):0},up=k=>G.dia?0:nivel(k);
 /* peça do evento: a contagem recomeça a cada edição */
 const idEv=()=>EVENTO?EVENTO.id+'-'+EVENTO.ano:'',nEv=()=>EVENTO&&S.ev.id==idEv()?S.ev.n:0;
-function pegaEv(i){
+function pegaEv(i,mais=pegaPerola,v=3){
   S.ev={id:idEv(),n:nEv()+1};const n=S.ev.n,a=EVENTO.premio,ganha=n>=META_EV&&!S.acs.includes(a);Som.fx(ganha?'libera':'item');vibra(ganha?40:18);G.viT=G.t+.12;puff(i.x,i.y,14,'#ffe27a',220);
-  if(ganha){S.acs.push(a);aviso(ACESS[a].n+'!','Prêmio do evento. Use na Lojinha')}else if(S.acs.includes(a)){voa(i.x,i.y-20,'+3','#ffe27a');pegaPerola(i,3)}else voa(i.x,i.y-20,n+' de '+META_EV,'#ffe27a');
+  if(ganha){S.acs.push(a);aviso(ACESS[a].n+'!','Prêmio do evento. Use na Lojinha')}else if(S.acs.includes(a)){voa(i.x,i.y-20,'+'+v,'#ffe27a');mais(i,v)}else voa(i.x,i.y-20,n+' de '+META_EV,'#ffe27a');
   save();
 }
 function pegaFig(i){
@@ -416,7 +416,7 @@ function menu(){
   $('conv').textContent=S.al?'Seu amigo subiu '+S.al.m+' m com '+CHARS[S.al.ch].art+' '+CHARS[S.al.ch].nome+'. Consegue passar?':'';
   const ev=$('evt');ev.hidden=!EVENTO;$('conv').hidden=!S.al;
   if(EVENTO){const q=nEv(),tem=S.acs.includes(EVENTO.premio);ev.querySelector('strong').textContent='Evento: '+EVENTO.n;ev.querySelector('small').textContent=ateEv+(tem?'. Prêmio ganho!':'. '+Math.min(q,META_EV)+' de '+META_EV+' '+EVENTO.peca);
-    const cv=ev.querySelector('canvas'),x=cv.getContext('2d');x.clearRect(0,0,96,96);const o=g;g=x;x.save();x.translate(48,50);x.scale(2.2,2.2);try{EVENTO.peca1()}finally{x.restore();g=o}}
+    pintaPeca(ev.querySelector('canvas'),EVENTO.id)}
   $('dia').querySelector('small').textContent=S.dia.d==hj&&S.dia.ok?'Vencido hoje':'Chegue a '+META+' m';
 }
 
@@ -476,6 +476,14 @@ function mini(mapa,cam,ch){
   finally{[g,W,H,PW,G.cam,G.mapa,G.noite]=o}return c;
 }
 function abasP(n){const d=el('div','abas');[['Começo',pMapa],['Viagem',pViagem],['Álbum',pAlbum]].forEach(([t,f],i)=>{const b=el('button','',t);b.setAttribute('aria-pressed',i==n);b.onclick=()=>{Som.fx('toque');f();$('pC').scrollTop=0};d.append(b)});return d}
+/* eventos: o que está valendo agora e o calendário dos próximos */
+function pEvento(){
+  const dia=d=>(d.getDate()==1?'1º':d.getDate())+' de '+MESES[d.getMonth()],f=[];
+  if(EVENTO){const tem=S.acs.includes(EVENTO.premio),c=el('div','evA'),q=el('canvas'),t=el('div');q.width=210;q.height=180;retrato(q,S.ch,S.cor,S.ch=='pipo'?.84:.95,EVENTO.premio);
+    t.append(el('strong','',EVENTO.n),el('small','',ateEv),el('p','',tem?'Prêmio ganho: '+ACESS[EVENTO.premio].n.toLowerCase()+'! Cada peça agora vale pérolas.':'Junte '+META_EV+' '+EVENTO.peca+' em qualquer jogo e ganhe: '+ACESS[EVENTO.premio].n.toLowerCase()+'.'),el('b','',Math.min(nEv(),META_EV)+' de '+META_EV));c.append(q,t);f.push(c)}
+  const u=el('ul','miss ags');for(const a of agenda().filter(a=>!EVENTO||a.id!=EVENTO.id||!a.ja)){const li=el('li'),q=el('canvas'),t=el('div');q.width=q.height=96;pintaPeca(q,a.id);t.append(el('strong','',EVENTOS[a.id].n),el('small','','De '+dia(a.i)+' a '+dia(a.f)));li.append(q,t);u.append(li)}
+  painel('Eventos',...f,el('p','leg','Próximos eventos. Cada um começa sozinho na data, em todos os jogos.'),u);
+}
 function pMapa(){
   const gr=el('div','mapas'),vai=m=>{S.mapa=m;save();G.mapa=mapaDe();climaZ();Som.fx('toque');const y=$('pC').scrollTop;pMapa();$('pC').scrollTop=y};
   const au=el('button','casa');au.append(el('strong','','Cada um na sua casa'),el('small','',CHARS[S.ch].nome+' começa em: '+MAPAS[CASA[S.ch]].n));au.setAttribute('aria-pressed',S.mapa<0);au.onclick=()=>vai(-1);
@@ -583,7 +591,9 @@ const pausa=()=>{if(G.modo=='jogo'||ehMini(G.modo)){G.antes=ehMini(G.modo)?G.mod
 $('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo=G.antes||'jogo';Som.abafa(0);telas('hud')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-liga]');if(!b)return;const k=b.dataset.liga;S[k]=!S[k];save();Som.liga(S.mus,S.som);botoesSom();Som.fx('toque');if(k=='vib')vibra(30);if(k=='fan'&&G.modo=='pausa'&&!G.antes&&!G.treino&&!G.dia&&!G.tst){G.fan=S.fan?FAN:null;pinta()}});
 $('ink').onpointerdown=e=>{e.preventDefault();habilidade()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa();Som.dorme(document.hidden)});
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&(G.modo=='hub'||G.modo=='menu')&&!/evento=/.test(location.search)&&eventoDe(new Date())?.id!=EVENTO?.id)return location.reload(); // virou a data com o jogo aberto
+  if(document.hidden)pausa();Som.dorme(document.hidden)});
 document.addEventListener('pointerdown',()=>Som.toca());document.addEventListener('keydown',()=>Som.toca());document.addEventListener('touchend',()=>Som.toca());
 document.addEventListener('contextmenu',e=>{if(e.target.id!='fI')e.preventDefault()});
 let px=null,pid=null;
@@ -608,7 +618,9 @@ $('inst').onclick=()=>{inst?.prompt();inst=null;$('inst').hidden=true};
 
 function start(d){
   let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
-  leFan();load(o||d?.S);Som.liga(S.mus,S.som);botoesSom();size();G.cam=-H*.5;G.casa='hub';menu();doLink();requestAnimationFrame(quadro);
+  leFan();load(o||d?.S);
+  if(EVENTO&&S.evV!=idEv()){S.evV=idEv();S.mapa=4;save()} // evento novo: já começa nele; depois a pessoa troca no Mapa se quiser
+  Som.liga(S.mus,S.som);botoesSom();size();G.cam=-H*.5;G.casa='hub';menu();doLink();requestAnimationFrame(quadro);
   document.fonts?.ready.then(()=>{if(G.modo=='menu')size()});
 }
 window.jogo={G,S:()=>S,novo,habilidade};

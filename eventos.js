@@ -36,6 +36,9 @@ function eventoDe(d){
 }
 const EVENTO=(()=>{let q='';try{q=new URLSearchParams(location.search).get('evento')||''}catch{}
   if(Object.hasOwn(EVENTOS,q)){const a=new Date().getFullYear();return{id:q,ano:a,fim:EVENTOS[q].quando(a)[1],...EVENTOS[q]}}return eventoDe(new Date())})();
+/* as próximas edições, em ordem. Tudo sai das regras de data acima, sem precisar mexer todo ano */
+function agenda(d=new Date()){const l=[];for(const id in EVENTOS)for(const a of[d.getFullYear()-1,d.getFullYear(),d.getFullYear()+1]){const[i,f]=EVENTOS[id].quando(a);if(maisDias(f,1)>d){l.push({id,i,f,ja:i<=d});break}}return l.sort((a,b)=>a.i-b.i)}
+const pintaPeca=(cv,id)=>{const x=cv.getContext('2d'),o=g;x.clearRect(0,0,96,96);g=x;x.save();x.translate(48,50);x.scale(2.2,2.2);try{EVENTOS[id].peca1()}finally{x.restore();g=o}};
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const ateEv=EVENTO?'Até '+EVENTO.fim.getDate()+' de '+MESES[EVENTO.fim.getMonth()]:'';
 if(EVENTO){PL.ev=EVENTO.pl;MAPAS[4]={n:EVENTO.n,s:ateEv,rg:'Junte '+EVENTO.peca+' e ganhe um acessório',clima:EVENTO.clima,z:[EVENTO.n,'Céu em festa','Pôr do sol'],ceu:EVENTO.ceu,pl:'ev',e:EVENTO.e,chefe:EVENTO.chefe}}
