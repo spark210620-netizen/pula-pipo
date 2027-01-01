@@ -14,10 +14,18 @@
 <body>
 <canvas id="c" aria-label="Área do jogo"></canvas>
 
-<div id="home">
+<div id="hub" hidden>
+  <header><img src="logo.png" alt="Spark" width="476" height="316"><h1>Escolha um jogo</h1></header>
+  <div class="saldo"><i class="per"></i><b id="hP">0</b></div>
+  <div id="cena"><button class="lug" id="lPula"><canvas width="300" height="260"></canvas><strong>Pula, Pipo!</strong><small></small></button><button class="lug" id="lVoa"><canvas width="300" height="260"></canvas><strong>Nada, Caco!</strong><small></small></button><div id="meio"></div><button class="lug" id="lTrav"><canvas width="300" height="260"></canvas><strong>Atravessa, Zeca!</strong><small></small></button></div>
+  <nav id="hubN"></nav>
+</div>
+
+<div id="home" hidden>
   <header id="topo"><img id="logo" src="logo.png" alt="Spark" width="476" height="316"><h1>Pula, Pipo!</h1><p id="rec"></p></header>
   <div class="saldo"><i class="per"></i><b id="banco">0</b></div>
   <button id="pres" aria-label="Pegar o presente do dia" hidden><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7.5 4S11 3 12 7c1-4 4-5 4.5-3S15 7 12 7"/></svg></button>
+  <button id="bJo" aria-label="Ver todos os jogos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="bAj" aria-label="Como jogar">?</button>
   <button id="inst" hidden>Instalar</button>
   <p id="fala" aria-live="polite"></p>
@@ -64,6 +72,8 @@
   <button class="go" id="again">Jogar de novo</button><div class="par tres"><button class="alt" id="desa">Desafiar</button><button class="alt" id="share">Foto</button><button class="alt" id="volta">Início</button></div>
 </div></div>
 
+<div class="ov" id="fimJ" hidden><div class="card"><h2 id="jT"></h2><div class="big" id="jM"></div><p id="jR"></p><p class="ganho"><i class="per"></i><b id="jP"></b></p><button class="go" id="jA">Jogar de novo</button><button class="alt" id="jO">Outros jogos</button></div></div>
+
 <div class="ov" id="painel" hidden><div class="card largo" role="dialog" aria-labelledby="pT"><div class="cab"><h2 id="pT"></h2><div class="hp"><i class="per"></i><b id="pB"></b></div></div><div id="pC"></div><p id="pM" role="status"></p><button class="go" id="pX">Pronto</button></div></div>
 
 <div class="ov" id="unl" hidden><div class="card" role="dialog" aria-labelledby="uT">
@@ -81,6 +91,6 @@
 <div class="ov" id="foto" hidden><div class="card"><h2>Foto do salto</h2><canvas id="fC" hidden></canvas><img id="fI" alt="Imagem com o resultado da partida"><p id="fH"></p><button class="go" id="fS" hidden>Compartilhar</button><button class="alt" id="fX">Fechar</button></div></div>
 
 <div id="gira"><p>Vire o celular em pé para jogar</p></div>
-<script src="dados.js"></script><script src="arte.js"></script><script src="som.js"></script><script src="cenario.js"></script><script src="mundos.js"></script><script src="eventos.js"></script><script src="jogo.js"></script>
+<script src="dados.js"></script><script src="arte.js"></script><script src="som.js"></script><script src="cenario.js"></script><script src="mundos.js"></script><script src="eventos.js"></script><script src="jogo.js"></script><script src="jogos.js"></script>
 </body>
 </html>

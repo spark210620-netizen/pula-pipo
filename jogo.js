@@ -7,7 +7,7 @@ const hoje=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)
 
 /* ---------- Dados salvos no aparelho ---------- */
 const KEY='pula-pipo-1';
-let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0},up:{},top:[],ras:null,rass:[],md:{d:0,v:{},ok:[]},xp:{},al:null,sen:1,mapa:-1,fig:[],vib:true,fan:true,tut:0,ev:{id:'',n:0}};
+let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0},up:{},top:[],ras:null,rass:[],md:{d:0,v:{},ok:[]},xp:{},al:null,sen:1,mapa:-1,fig:[],vib:true,fan:true,tut:0,ev:{id:'',n:0},jg:{trav:0,voa:0}};
 /* desafio de amigo: o link traz só a altura e o personagem, sempre conferidos */
 const alvoOk=a=>a&&Number.isInteger(a.m)&&a.m>=10&&a.m<1e5&&Object.hasOwn(CHARS,a.ch)?{m:a.m,ch:a.ch}:null;
 const SEN=[1.1,1.5,2.1],SENT=['suave','normal','rápido'];
@@ -21,7 +21,7 @@ function leFan(){try{const f=JSON.parse(localStorage.getItem(KF));FAN=f&&existe(
 function guardaFan(m){if(G.dia||G.tst||G.treino||m<30||FAN&&m<=FAN.m||!G.gp||G.gp.length<8)return;FAN={m,ch:S.ch,cor:S.cor,p:G.gp.slice()};try{localStorage.setItem(KF,JSON.stringify(FAN))}catch{}}
 function load(o){
   if(o&&Array.isArray(o.open)){const n=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
-    S={...S,...o,vib:o.vib!==false,fan:o.fan!==false,tut:o.tut?1:0,ev:o.ev&&typeof o.ev.id=='string'?{id:o.ev.id.slice(0,24),n:n(o.ev.n)}:S.ev,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},up:{...o.up},xp:{...o.xp},al:alvoOk(o.al),sen:[0,1,2].includes(o.sen)?o.sen:1,mapa:Number.isInteger(o.mapa)&&MAPAS[o.mapa]?o.mapa:-1,fig:[...new Set(Array.isArray(o.fig)?o.fig:[])].filter(a=>FIGS.some(f=>f.id===a)),rass:(Array.isArray(o.rass)?o.rass:[]).filter(a=>Object.hasOwn(RASTRO,a)),md:o.md&&o.md.v&&Array.isArray(o.md.ok)?{d:o.md.d,v:{...o.md.v},ok:[...o.md.ok]}:S.md,top:(Array.isArray(o.top)?o.top:[]).filter(q=>q&&Number.isFinite(q.m)&&existe(q.c,q.k)).slice(0,5),pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
+    S={...S,...o,jg:{trav:n(o.jg?.trav),voa:n(o.jg?.voa)},vib:o.vib!==false,fan:o.fan!==false,tut:o.tut?1:0,ev:o.ev&&typeof o.ev.id=='string'?{id:o.ev.id.slice(0,24),n:n(o.ev.n)}:S.ev,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},up:{...o.up},xp:{...o.xp},al:alvoOk(o.al),sen:[0,1,2].includes(o.sen)?o.sen:1,mapa:Number.isInteger(o.mapa)&&MAPAS[o.mapa]?o.mapa:-1,fig:[...new Set(Array.isArray(o.fig)?o.fig:[])].filter(a=>FIGS.some(f=>f.id===a)),rass:(Array.isArray(o.rass)?o.rass:[]).filter(a=>Object.hasOwn(RASTRO,a)),md:o.md&&o.md.v&&Array.isArray(o.md.ok)?{d:o.md.d,v:{...o.md.v},ok:[...o.md.ok]}:S.md,top:(Array.isArray(o.top)?o.top:[]).filter(q=>q&&Number.isFinite(q.m)&&existe(q.c,q.k)).slice(0,5),pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
   S.open=[...new Set(['pipo-azul',...S.open])].filter(x=>{if(typeof x!='string')return false;const i=x.indexOf('-');return existe(x.slice(0,i),x.slice(i+1))});
   if(!existe(S.ch,S.cor)||!has(S.ch,S.cor)){S.ch='pipo';S.cor='azul'}
   for(const x of S.open)if(x!='pipo-azul')brinde(x.slice(0,x.indexOf('-')));
@@ -86,6 +86,7 @@ function treina(i){
   G.ink=CARGA;gera();hudInk();climaZ();aviso('Treino: '+nomeZ(i),REGRA[mundoEm(m*10)?.pl]||'Não vale recorde nem pérolas');
 }
 function novo(dia,tst){
+  G.antes=null;$('hud').classList.remove('mini');
   volta();G.tst=tst||null;G.atv=false;
   acc=0;rd=dia?sem(hoje()):R;
   Object.assign(G,{modo:'jogo',mapa:mapaDe(),dia:!!dia,cam:Math.max(G.cam,-H*.8),t:0,x:0,y:-30,vx:0,vy:-JUMP,tx:0,top:0,ink:0,jet:0,ps:[{x:0,y:0,w:9999,tipo:'chao',sq:0}],pe:[],en:[],it:[],fx:[],gy:-20,ue:-300-rd()*700,ui:-300,np:0,ub:-1300-rd()*900,tiros:[],uk:0,nc:0,co:[],chefe:null,uc:-1500,chuva:0,pis:0,giro:0,morto:0,moved:0,noite:0,
@@ -356,6 +357,8 @@ function quadro(ts){
   if(G.modo=='pausa')return;
   if(bruto>.026&&bruto<.2){if(++lento>90&&dprMax>1.1){dprMax-=.4;lento=0;size()}}else lento=Math.max(0,lento-.5); // aparelho lento: menos pixels
   G.t+=d;G.treme=Math.max(0,G.treme-d);
+  if(G.modo=='hub'||ehMini(G.modo))return quadroJ(d);
+  if(G.modo=='fim'&&!$('fimJ').hidden)return pintaJ();
   if(G.mj>0)G.mj-=d*1.9;
   if(G.modo=='menu'){G.x=0;G.y=-30;G.cam=mix(G.cam,-Math.max(170,(innerHeight-$('folha').offsetHeight)/K-16),.2);G.zoom=mix(G.zoom,clamp((-G.cam-$('topo').offsetHeight/K-6)/(S.ac&&!NOSOLHOS[S.ac]&&!ENC[S.ch].i?104:S.ch=='pipo'?84:92),.8,2.4),.2)}
   if(G.modo=='jogo'){
@@ -373,7 +376,7 @@ function quadro(ts){
 }
 
 /* ---------- Telas ---------- */
-const TEL=['home','hud','pausa','chance','fim','unl','painel','foto'];
+const TEL=['hub','fimJ','home','hud','pausa','chance','fim','unl','painel','foto'];
 const telas=(...v)=>TEL.forEach(i=>$(i).hidden=!v.includes(i));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4" y="11" width="16" height="10" rx="2" fill="#fff"/></svg>';
@@ -388,6 +391,7 @@ const LIGA={mus:['Música','ligada'],som:['Efeitos','ligados'],vib:['Vibração'
 if(!navigator.vibrate)document.querySelectorAll('[data-liga=vib]').forEach(b=>b.remove());
 function bola(ch,k){const v=CHARS[ch].cores[k],on=has(ch,k),b=el('button','cor');b.setAttribute('aria-label',v.n+(on?'':', bloqueada'));b.setAttribute('aria-pressed',ch==S.ch&&k==S.cor);b.style.background=fundoCor(v);if(!on)b.append(lk());return[b,on]}
 function menu(){
+  if(G.casa=='hub')return hub();$('hud').classList.remove('mini');
   const vinha=G.modo!='menu';G.modo='menu';volta();
   Object.assign(G,{fx:[],tiros:[],co:[],chefe:null,ps:[],pe:[],en:[],it:[],morto:0,sq:0,esc:0,casco:0,ima:0,plana:0,morde:0,mola5:0,voo:0,zip:null,inv:0,treme:0,jet:0});if(vinha)G.cam=Math.max(G.cam,-H);
   G.zona=0;G.mapa=mapaDe();telas('home');climaZ();Som.abafa(0);
@@ -566,12 +570,12 @@ $('play').onclick=()=>novo(0);$('evt').onclick=()=>{S.mapa=4;save();novo(0)};$('
 $('volta').onclick=menu;
 /* sair ou reiniciar no meio guarda as pérolas já juntadas e o recorde */
 const larga=()=>{const a=alt();guardaFan(a);if(!G.treino&&(G.r.per||a>S.best)){const q=[S.ch,S.cor];S.per+=G.r.per;G.r.per=0;S.best=Math.max(S.best,a);if(!G.tst)S.rc[S.ch]=Math.max(S.rc[S.ch]||0,a);if(G.tst)[S.ch,S.cor]=G.tst.de;save();[S.ch,S.cor]=q}};
-$('sair').onclick=()=>{larga();G.forca=0;menu()};
-$('rei').onclick=()=>{larga();last=performance.now();const t=G.tst;G.tst=null;G.treino?treina(G.treino):novo(G.dia,t)};
+$('sair').onclick=()=>{if(G.antes){guardaJ();return hub()}larga();G.forca=0;menu()};
+$('rei').onclick=()=>{if(G.antes){guardaJ();return iniciaJ(G.antes)}larga();last=performance.now();const t=G.tst;G.tst=null;G.treino?treina(G.treino):novo(G.dia,t)};
 $('chS').onclick=continua;$('chN').onclick=fim;
-const pausa=()=>{if(G.modo=='jogo'){G.modo='pausa';Som.abafa(1);telas('hud','pausa')}};
-$('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo='jogo';Som.abafa(0);telas('hud')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-liga]');if(!b)return;const k=b.dataset.liga;S[k]=!S[k];save();Som.liga(S.mus,S.som);botoesSom();Som.fx('toque');if(k=='vib')vibra(30);if(k=='fan'&&G.modo=='pausa'&&!G.treino&&!G.dia&&!G.tst){G.fan=S.fan?FAN:null;pinta()}});
+const pausa=()=>{if(G.modo=='jogo'||ehMini(G.modo)){G.antes=ehMini(G.modo)?G.modo:null;G.modo='pausa';Som.abafa(1);telas('hud','pausa')}};
+$('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo=G.antes||'jogo';Som.abafa(0);telas('hud')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-liga]');if(!b)return;const k=b.dataset.liga;S[k]=!S[k];save();Som.liga(S.mus,S.som);botoesSom();Som.fx('toque');if(k=='vib')vibra(30);if(k=='fan'&&G.modo=='pausa'&&!G.antes&&!G.treino&&!G.dia&&!G.tst){G.fan=S.fan?FAN:null;pinta()}});
 $('ink').onpointerdown=e=>{e.preventDefault();habilidade()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa();Som.dorme(document.hidden)});
 document.addEventListener('pointerdown',()=>Som.toca());document.addEventListener('keydown',()=>Som.toca());document.addEventListener('touchend',()=>Som.toca());
@@ -587,7 +591,7 @@ addEventListener('keyup',e=>keys[e.key]=0);addEventListener('blur',()=>{for(cons
 addEventListener('resize',()=>{size();if(getComputedStyle($('gira')).display!='none')pausa()});
 
 /* um link terminado em #caco-vermelho libera na hora: é o que o QR Code ou a tag NFC vai abrir */
-const doLink=()=>{if(G.modo=='jogo'||G.modo=='pausa')return;let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}const q=/^meta-(\d{2,5})-([a-z]+)$/.exec(h),al=q&&alvoOk({m:+q[1],ch:q[2]});if(al){S.al=al;save();menu();return}const r=h&&libera(h);if(r){menu();deOnde='menu';festa(r)}};
+const doLink=()=>{if(G.modo=='jogo'||G.modo=='pausa'||ehMini(G.modo))return;let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}const q=/^meta-(\d{2,5})-([a-z]+)$/.exec(h),al=q&&alvoOk({m:+q[1],ch:q[2]});if(al){S.al=al;save();G.casa='menu';menu();return}const r=h&&libera(h);if(r){menu();deOnde='menu';festa(r)}};
 addEventListener('hashchange',doLink);
 
 /* instalar na tela inicial e jogar sem internet: só no site próprio */
@@ -598,9 +602,7 @@ $('inst').onclick=()=>{inst?.prompt();inst=null;$('inst').hidden=true};
 
 function start(d){
   let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
-  leFan();load(o||d?.S);Som.liga(S.mus,S.som);botoesSom();size();G.cam=-H*.5;menu();doLink();requestAnimationFrame(quadro);
+  leFan();load(o||d?.S);Som.liga(S.mus,S.som);botoesSom();size();G.cam=-H*.5;G.casa='hub';menu();doLink();requestAnimationFrame(quadro);
   document.fonts?.ready.then(()=>{if(G.modo=='menu')size()});
 }
 window.jogo={G,S:()=>S,novo,habilidade};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
-hot?.ready?hot.ready(start):start(hot?.data??{});
