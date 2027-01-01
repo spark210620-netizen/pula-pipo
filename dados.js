@@ -44,7 +44,12 @@ const CHARS={
 const ACESS={
   laco:{n:'Laço',p:80},festa:{n:'Chapéu de festa',p:140},bone:{n:'Boné',p:220},oculos:{n:'Óculos escuros',p:320},
   flor:{n:'Flor',p:430},mergulho:{n:'Máscara de mergulho',p:560},pirata:{n:'Chapéu de pirata',p:750},
-  fone:{n:'Fone de ouvido',p:1000},astro:{n:'Capacete espacial',p:1500},coroa:{n:'Coroa',p:2500}
+  fone:{n:'Fone de ouvido',p:1000},astro:{n:'Capacete espacial',p:1500},coroa:{n:'Coroa',p:2500},
+  /* ch = vem com o brinquedo desse personagem; ev = prêmio do evento. Nenhum deles se compra */
+  capitao:{n:'Quepe de capitão',ch:'pipo'},conchas:{n:'Tiara de conchas',ch:'caco'},elmo:{n:'Elmo de chifres',ch:'leco'},
+  antenas:{n:'Antenas de estrela',ch:'lili'},explorador:{n:'Chapéu de explorador',ch:'joca'},regia:{n:'Chapéu de vitória-régia',ch:'zeca'},
+  cartola:{n:'Cartola da virada',ev:'anonovo'},plumas:{n:'Tiara de plumas',ev:'carnaval'},orelhas:{n:'Orelhas de coelho',ev:'pascoa'},
+  palha:{n:'Chapéu de palha',ev:'junina'},helice:{n:'Boné de hélice',ev:'criancas'},bruxa:{n:'Chapéu de bruxa',ev:'halloween'},gorro:{n:'Gorro de Natal',ev:'natal'}
 };
 /* Alturas em metros */
 const ZONAS=[[0,'Recife'],[200,'Superfície'],[380,'Pôr do sol'],[520,'Noite estrelada'],[900,'Espaço'],[1200,'Galáxia']];

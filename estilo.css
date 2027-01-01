@@ -182,3 +182,14 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 .fig span{display:grid;place-items:center;aspect-ratio:8/5;border-radius:8px;background:#cfe0f7;color:#07409c;font:400 26px "Lilita One",sans-serif}
 .fig.falta{background:#eef5ff}.fig.falta small{color:#07409c}
 .miss small.prox{color:#a3246b;font-weight:800}
+/* evento, tutorial e acessórios que não se compram */
+#evt{display:flex;align-items:center;gap:10px;width:100%;background:linear-gradient(90deg,#3a1f86,#a8358c);color:#fff;border-radius:16px;padding:6px 12px 6px 8px;text-align:left;line-height:1.2}
+#evt[hidden]{display:none}#evt canvas{width:40px;height:40px;flex:none}#evt span{flex:1;min-width:0}#evt strong,#evt small{display:block}#evt strong{font:400 17px/1.15 "Lilita One",sans-serif}#evt small{font-size:13px}
+#evt b{background:#ffd257;color:#4a2400;border-radius:99px;padding:6px 12px;font-size:14px}
+.conv[hidden]{display:none}
+#mao{position:absolute;top:36%;left:50%;width:64px;margin-left:-32px;animation:mao 1.8s ease-in-out infinite;pointer-events:none}
+#mao[hidden]{display:none}#mao svg{width:64px;height:64px;fill:#fff;stroke:#07265c;stroke-width:1.3;stroke-linejoin:round}
+@keyframes mao{0%,100%{transform:translateX(-70px)}50%{transform:translateX(70px)}}
+@media(prefers-reduced-motion:reduce){#mao{animation:none}}
+.par .liga:last-child:nth-child(odd){grid-column:1/-1}
+.ac.raro{background:#f3e8ff}.ac.raro[aria-pressed=true]{background:#dcc6ff}

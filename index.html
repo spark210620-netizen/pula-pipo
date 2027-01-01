@@ -17,7 +17,7 @@
 <div id="home">
   <header id="topo"><img id="logo" src="logo.png" alt="Spark" width="476" height="316"><h1>Pula, Pipo!</h1><p id="rec"></p></header>
   <div class="saldo"><i class="per"></i><b id="banco">0</b></div>
-  <button id="pres" aria-label="Pegar o presente do dia" hidden><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7.500 4S11 3 12 7c1-4 4-5 4.500-3S15 7 12 7"/></svg></button>
+  <button id="pres" aria-label="Pegar o presente do dia" hidden><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7.5 4S11 3 12 7c1-4 4-5 4.5-3S15 7 12 7"/></svg></button>
   <button id="bAj" aria-label="Como jogar">?</button>
   <button id="inst" hidden>Instalar</button>
   <p id="fala" aria-live="polite"></p>
@@ -26,6 +26,7 @@
     <div class="row" id="cores" aria-label="Cores"></div>
     <div id="chars" aria-label="Personagens"></div>
     <p class="conv" id="conv"></p>
+    <button id="evt" hidden><canvas width="96" height="96"></canvas><span><strong></strong><small></small></span><b>Jogar</b></button>
     <div class="jg"><button class="go" id="play">Jogar</button><button id="dia"><b>Desafio do dia</b><small></small></button></div>
     <nav>
       <button id="bMa"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa</button>
@@ -44,11 +45,12 @@
   <div class="trilho"><i id="tempo"></i></div>
   <p id="zona" role="status"></p>
   <p id="dica">Arraste o dedo para os lados</p>
+  <div id="mao" hidden><svg viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5.5 1.2A2 2 0 0 1 19 13.3L18 19a3 3 0 0 1-3 2.5h-3.5a3 3 0 0 1-2.4-1.2L5 15a1.5 1.5 0 0 1 2.3-1.9z"/></svg></div>
   <button id="ink"><i></i><b></b></button>
 </div>
 
 <div class="ov" id="pausa" hidden><div class="card"><h2>Pausado</h2><button class="go" id="cont">Continuar</button>
-  <div class="par"><button class="alt liga" data-liga="mus"><span></span></button><button class="alt liga" data-liga="som"><span></span></button></div>
+  <div class="par"><button class="alt liga" data-liga="mus"><span></span></button><button class="alt liga" data-liga="som"><span></span></button><button class="alt liga" data-liga="vib"><span></span></button><button class="alt liga" data-liga="fan"><span></span></button></div>
   <button class="alt liga" data-sen="1"></button>
   <button class="alt" id="rei">Reiniciar</button>
   <button class="alt" id="sair">Voltar ao início</button></div></div>
@@ -79,6 +81,6 @@
 <div class="ov" id="foto" hidden><div class="card"><h2>Foto do salto</h2><canvas id="fC" hidden></canvas><img id="fI" alt="Imagem com o resultado da partida"><p id="fH"></p><button class="go" id="fS" hidden>Compartilhar</button><button class="alt" id="fX">Fechar</button></div></div>
 
 <div id="gira"><p>Vire o celular em pé para jogar</p></div>
-<script src="dados.js"></script><script src="arte.js"></script><script src="som.js"></script><script src="cenario.js"></script><script src="mundos.js"></script><script src="jogo.js"></script>
+<script src="dados.js"></script><script src="arte.js"></script><script src="som.js"></script><script src="cenario.js"></script><script src="mundos.js"></script><script src="eventos.js"></script><script src="jogo.js"></script>
 </body>
 </html>

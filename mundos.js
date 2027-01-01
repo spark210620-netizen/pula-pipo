@@ -29,7 +29,7 @@ for(const w of MUNDOS)ZONAS.push([w.m,w.n,w.clima]);
 const REGRA={doce:'Chão macio: pulos mais altos',neon:'Plataformas que piscam',cristal:'Cair no meio dá um superpulo',lava:'Cuidado com as bolas de fogo',cogu:'Cogumelos jogam bem alto',gelo:'Tudo escorrega',ouro:'Pérolas valem o dobro',fabrica:'Molas superfortes',concha:'A queda é mais lenta',tumba:'Plataformas que somem de longe',papel:'O vento empurra',arco:'Pérolas caem do céu',sonho:'Gravidade leve'};
 /* álbum: uma figurinha escondida em cada lugar de partida e em cada cenário da subida */
 const FIGS=[...MAPAS.slice(1).map((m,i)=>({id:'p'+(i+1),n:m.n,m:i+1,z:0})),...ZONAS.map((z,i)=>({id:''+z[0],n:z[1],m:0,z:i}))];
-const figId=i=>i==0&&G.mapa?'p'+G.mapa:''+ZONAS[i][0];
+const figId=i=>i==0&&G.mapa&&G.mapa<4?'p'+G.mapa:''+ZONAS[i][0];
 const mundoEm=h=>{let r=null;for(const w of MUNDOS)if(h>=w.m*10)r=w;return r};
 const peleP=y=>G.mapa&&y>-3800?MAPAS[G.mapa].pl:y<-15000?mundoEm(-y).pl:null;
 /* plataforma neon apagada: dá para ver a sombra dela, mas não para pisar */
@@ -128,7 +128,7 @@ const troncoV=(x,w,c,v)=>{const q=g.createLinearGradient(x-w/2,0,x+w/2,0);q.addC
 function fundoMapa(h){
   const k=clamp((3600-h)/900,0,1);if(!k)return;g.globalAlpha=k;
   const chao=-G.cam,mor=(v,c,a,b)=>{const y=chao*v+H*(1-v)*.82;if(y<H+160){g.fillStyle=c;g.beginPath();g.moveTo(0,H+5);for(let x=0;x<=W+20;x+=20)g.lineTo(x,y-a-Math.sin(x*b+v*9)*a*.5-Math.sin(x*b*2.3)*a*.25);g.lineTo(W+20,H+5);g.fill()}};
-  if(G.mapa==3){
+  if(G.mapa==4)EVENTO.fundo();else if(G.mapa==3){
     const y=chao*.25+H*.62;for(const[x,r,q]of[[-.3,200,300],[.34,230,370],[.02,170,230]]){const X=W/2+x*Math.max(W,420);poli(g,[[X-r,y+160],[X,y-q],[X+r,y+160]],'#7f9fce');poli(g,[[X,y-q],[X+r,y+160],[X+r*.25,y+160]],'#6685b8');poli(g,[[X-r*.3,y-q+(q+160)*.3],[X,y-q],[X+r*.3,y-q+(q+160)*.3],[X+r*.13,y-q+(q+160)*.25],[X,y-q+(q+160)*.36],[X-r*.14,y-q+(q+160)*.25]],'#fff')}
     mor(.6,'#c5dbf2',40,.011);espalha(4,.3,i=>{g.translate(i%2?W*.1:-W*.1,0);pinheiro(0,40,90,'#4f86a0',1)});neva(44);
   }else if(G.mapa==2){
@@ -147,7 +147,8 @@ function fundoMapa(h){
 function pinheiro(x,y,h,c,nv){g.fillStyle='#6b4a2e';g.fillRect(x-5,y-h*.15,10,h*.17);for(let i=0;i<3;i++){const t=y-h*(.12+i*.27),w=h*(.34-i*.08);poli(g,[[x-w,t],[x,t-h*.42],[x+w,t]],c);if(nv)poli(g,[[x-w*.42,t-h*.245],[x,t-h*.42],[x+w*.42,t-h*.245],[x+w*.15,t-h*.2],[x-w*.12,t-h*.25]],'#fff')}}
 function chaoMapa(s){
   const L=Math.max(W,460),on=(c0,c1,a=3)=>{g.fillStyle=grad(s,s+220,c0,c1);g.beginPath();g.moveTo(0,H+9);g.lineTo(0,s+4);for(let x=0;x<=W+20;x+=20)g.lineTo(x,s+2+Math.sin(x*.03)*a);g.lineTo(W+20,H+9);g.fill()};
-  if(G.mapa==3){for(const[x,h]of[[-.43,120],[-.3,80],[.31,92],[.44,140]])pinheiro(W/2+x*L,s+8,h,'#2f7a68',1);on('#ffffff','#b9d6f2',4);for(let i=0;i<9;i++)oval(g,(i*137)%W,s+24+(i*31)%150,26,4,'#9fc2e855')}
+  if(G.mapa==4)chaoEv(s);
+  else if(G.mapa==3){for(const[x,h]of[[-.43,120],[-.3,80],[.31,92],[.44,140]])pinheiro(W/2+x*L,s+8,h,'#2f7a68',1);on('#ffffff','#b9d6f2',4);for(let i=0;i<9;i++)oval(g,(i*137)%W,s+24+(i*31)%150,26,4,'#9fc2e855')}
   else if(G.mapa==2){for(const[x,r]of[[-.42,38],[-.28,24],[.3,28],[.45,42]])for(const[a,b,q]of[[-.7,.1,.7],[0,-.3,1],[.7,.1,.75]])disc(g,W/2+x*L+a*r,s-r*.35+b*r,r*q,'#2f8a3a');on('#8fd14f','#3f7d2c');for(let i=0;i<22;i++){const x=(i*61)%(W+20);g.strokeStyle='#4f9a30';g.lineWidth=2.5;g.beginPath();g.moveTo(x,s+5);g.lineTo(x-3+Math.sin(G.t+i)*2,s-9);g.stroke()}for(let i=0;i<7;i++){const x=(i*97+30)%W,y=s+22+(i*37)%60;for(let j=0;j<5;j++)disc(g,x+Math.cos(j*1.26)*4,y+Math.sin(j*1.26)*4,3,['#fff','#ffd24a','#ff9cc8'][i%3]);disc(g,x,y,2.4,'#ff8a2a')}}
   else{for(let i=0;i<12;i++){const x=W/2+((i/12-.46)*1.1)*L;if(Math.abs(x-W/2)<74)continue;const h=60+(i*37)%50,a=Math.sin(G.t*.8+i)*4;g.strokeStyle='#4f7d34';g.lineWidth=4;g.beginPath();g.moveTo(x,s+10);g.quadraticCurveTo(x,s-h*.5,x+a,s-h);g.stroke();g.strokeStyle='#7a4a26';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(x+a*.9,s-h+2);g.lineTo(x+a,s-h-18);g.stroke()}on('#7d8f3f','#3d4a22');for(let i=0;i<5;i++)oval(g,(i*131+40)%W,s+34+(i*43)%110,44,8,'#5f9a8a99','#a9d6b8aa',0,1.5);for(let i=0;i<4;i++)oval(g,(i*131+52)%W,s+32+(i*43)%110,11,4,'#8ed15a','#3f7d2c',0,1)}
 }
