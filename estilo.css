@@ -234,3 +234,21 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 @media(min-width:800px){#evH{width:116px;right:16px;top:70px}#evH canvas{width:44px;height:44px}#evH strong{font-size:17px}}
 #mudo{position:absolute;top:56px;left:12px;width:44px;height:44px;border-radius:50%;padding:0;background:#07265ccc;color:#fff;display:grid;place-items:center}
 #mudo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#mudo .off,#mudo.sem .on{display:none}#mudo.sem .off{display:block}#mudo.sem{background:#a3264a}
+/* central com muitos jogos: rola para baixo, em duas colunas no celular */
+#hub{overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:none;justify-content:flex-start}#hub::-webkit-scrollbar{display:none}
+#hub #meio{flex:none;height:clamp(92px,18vh,168px);min-height:0}#hub h1{display:block;flex:none}
+#hub #cena{grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 18px}
+#hub .cj{position:relative;display:block;height:auto;padding:0 0 10px;text-align:left}#hub .cj canvas{width:100%;height:auto;aspect-ratio:8/5}
+#hub .cj span{padding:8px 10px 0;display:grid;gap:3px}#hub .cj strong{font-size:17px}#hub .cj em{display:block;font-size:13px}
+#hub .cj .ir{position:absolute;right:8px;top:calc((50vw - 17px)*.625 - 20px);bottom:auto;width:38px;height:38px}
+#hub #lPula{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 12px 0 0}#hub #lPula canvas{width:48%}#hub #lPula span{padding:0;flex:1}#hub #lPula strong{font-size:21px}#hub #lPula .ir{position:static;width:44px;height:44px}
+#hubN{position:sticky;bottom:0;margin-top:auto;z-index:2;box-shadow:0 -3px 14px #07265c26}
+@media(min-width:440px){#hub .cj .ir{top:112px}}
+@media(max-width:350px){#hub .cj strong{font-size:15px}#hub #lPula strong{font-size:18px}}
+@media(min-width:800px){#hub #cena{grid-template-columns:repeat(4,1fr);gap:16px}#hub .cj .ir{top:118px}#hub #lPula{grid-column:span 2}#hub #lPula canvas{width:52%;height:100%;aspect-ratio:auto}#hub #lPula strong{font-size:26px}}
+#hub .cj{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;overflow:hidden}#hub .cj canvas{flex:none;object-fit:cover;min-width:0}#hub .cj small:empty{display:none}#hub .cj small{justify-self:start;white-space:nowrap}
+#hub #lPula{flex-direction:row;align-items:center;min-height:104px}#hub #lPula canvas{align-self:stretch;height:auto;min-height:104px;aspect-ratio:auto}
+@media(max-width:350px){#hub #lPula em{display:none}}
+@media(min-width:800px){#hub #lPula canvas{width:52%;height:100%;min-height:200px;max-height:none}#hub #lPula span{display:grid;position:static;min-width:0}}
+#hub .cj span{align-content:start}#hub #lPula span{align-content:center}
+@media(max-width:350px){#hub #lPula{gap:9px;padding-right:9px}#hub #lPula canvas{width:36%}#hub #lPula strong{font-size:19px}#hub #lPula .ir{width:36px;height:36px}}
