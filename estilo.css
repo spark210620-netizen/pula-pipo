@@ -156,3 +156,5 @@ ol{margin:0;padding:0;list-style:none}
 .sub{font-size:20px}
 #xp{background:#e6f1ff;border-radius:14px;padding:8px 12px;text-align:left}#xp strong,#xp small{display:block}#xp small{font-size:13px}#xp small:empty{display:none}#xp .barra i{background:#0b5cf0}
 #xp.sobe{background:#ffd257}
+.tres{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.tres button{padding-left:4px;padding-right:4px}
+.conv.alvo{display:block;background:#d9fbe6;color:#0c5a33;border-radius:12px;padding:6px 10px}
