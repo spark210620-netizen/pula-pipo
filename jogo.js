@@ -184,7 +184,8 @@ function passo(d){
   const b=G.chefe;if(b){
     b.x+=b.d*b.v*d;const l=PW/2-62;if(b.x>l)b.d=-1;if(b.x<-l)b.d=1;if(b.dor>0)b.dor-=d;
     if(!b.viu&&b.y>G.cam-40){b.viu=1;aviso(b.n+'!','Pule 3 vezes em cima dele');Som.fx('chefe');Som.clima('chefe')}
-    if(b.k&&b.viu&&b.y>G.cam-20&&b.y<G.y+60&&(b.tt=(b.tt??1.6)-d)<0){b.tt=Math.max(1.5,2.6-G.nc*.12);const a=Math.atan2(G.y-b.y,G.x-b.x),v=190+Math.min(70,G.nc*10);for(const o of b.k==3?[-.38,0,.38]:[0])G.tiros.push({x:b.x,y:b.y+30,vx:Math.cos(a+o)*v,vy:Math.max(90,Math.sin(a+o)*v),k:b.k});Som.fx('tiro')}
+    if(b.k&&b.viu&&b.y>G.cam-20&&b.y<G.y+60&&(b.tt=(b.tt??1.6)-d)<0){b.tt=Math.max(1.5,2.6-G.nc*.12);const at=G.nc>4?G.nc%3:0;if(at==1){b.fila=3;b.ft=0}else if(at==2){b.tt+=.5;for(const o of[-120,0,120])G.tiros.push({x:clamp(b.x+o,-PW/2+20,PW/2-20),y:b.y+30,vx:0,vy:170,k:b.k});Som.fx('tiro')}else{const a=Math.atan2(G.y-b.y,G.x-b.x),v=190+Math.min(70,G.nc*10);for(const o of b.k==3?[-.38,0,.38]:[0])G.tiros.push({x:b.x,y:b.y+30,vx:Math.cos(a+o)*v,vy:Math.max(90,Math.sin(a+o)*v),k:b.k});Som.fx('tiro')}}
+    if(b.fila>0&&(b.ft-=d)<=0){b.ft=.28;b.fila--;const a=Math.atan2(G.y-b.y,G.x-b.x);G.tiros.push({x:b.x,y:b.y+30,vx:Math.cos(a)*215,vy:Math.max(90,Math.sin(a)*215),k:b.k});Som.fx('tiro')}
     if(b.y>G.cam+H+120){G.chefe=null;climaZ()}
     else if(!G.morto&&b.dor<=0&&Math.hypot(b.x-G.x,(b.y-G.y)*1.05)<62){
       if(G.vy>0&&G.y<b.y-16){G.vy=-JUMP*1.2;G.sq=1;G.y0=G.y;feriChefe(b)}
