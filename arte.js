@@ -170,6 +170,54 @@ function veste(g,ch,ac,o){
   const f=VEST[ac],e=ENC[ch];if(!f)return;
   g.save();if(!NOSOLHOS[ac]&&!(ac=='fone'&&e.f)){const q=e.t;g.translate(q[0],q[1]);if(e.i)g.rotate(Math.PI);g.scale(q[2],q[2])}else if(e.i&&(ac=='oculos'||ac=='mergulho')){g.translate(0,2*e.o[1]);g.scale(1,-1)}f(g,o,e);g.restore();
 }
+/* ---------- nadando deitado, de lado, com a cabeça para a direita ----------
+   Pipo, Caco e Zeca têm desenho próprio; os répteis já são vistos de cima, então basta virar. p>0 = dando a braçada */
+const pezinho=(g,k,x,y,a)=>{for(let i=-1.5;i<2;i++){const b=a+i*.45,X=x+Math.cos(b)*9,Y=y+Math.sin(b)*9;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=esc(k.c,.12);g.lineWidth=3;g.stroke();seg(g,X,Y,2.7,0,k.em(1),k.m)}seg(g,x,y,3.6,0,k.em(.9),k.m)};
+const garra=(g,k,x,y,rot,ab,z)=>{const c=k.em(.8);g.save();g.translate(x,y);g.rotate(rot);g.scale(z,z);g.beginPath();g.moveTo(-9,5);g.bezierCurveTo(-15,-8,-9,-22,2,-25);g.bezierCurveTo(-3,-16,-2,-10,1,-5);g.lineTo(7,5);g.quadraticCurveTo(-1,11,-9,5);g.fillStyle=volume(g,-3,-6,13,16,k,c);g.fill();g.strokeStyle=esc(c,.5);g.lineWidth=1;g.stroke();
+  g.translate(4,1);g.rotate(ab);g.beginPath();g.moveTo(-5,1);g.quadraticCurveTo(0,-9,6,-18);g.bezierCurveTo(14,-9,12,2,4,6);g.quadraticCurveTo(-2,7,-5,1);g.fillStyle=volume(g,4,-4,10,12,k,c);g.fill();g.stroke();g.restore()};
+const NADO={
+  pipo(g,k,t,o){
+    const p=Math.max(0,o.p),T=(y,j,f)=>arm(g,f?-6:-2,y,Math.PI-y*.03*(1-p*.8)+Math.sin(t*7+j)*.1,(y>0?.05:-.05)*(1-p*1.2)+Math.sin(t*7+j*1.1)*.05,9,7.2,6,k,f?0:y>2?-1:1);
+    for(const[y,j]of[[-13,0],[-5,2],[4,4],[12,6]])T(y,j,1);
+    oval(g,15,-3,25,22,volume(g,15,-3,25,22,k),k.d);
+    g.globalAlpha=.3;oval(g,3,-15,4,2,k.h,0,-.6);oval(g,13,-20,3,1.8,k.h);oval(g,-3,-5,2,3.4,k.h);g.globalAlpha=1;
+    for(const[y,j]of[[-8,1],[1,3],[9,5],[15,7]])T(y,j);
+    g.beginPath();g.moveTo(-9,-13);g.quadraticCurveTo(7,-16,10,-4);g.quadraticCurveTo(13,10,24,15);g.quadraticCurveTo(8,24,-5,17);g.quadraticCurveTo(-13,3,-9,-13);g.fillStyle=volume(g,2,1,18,20,k,k.l);g.fill();
+    disc(g,33,-7,8.4,volume(g,33,-7,9,9,k,k.l),k.d,.8);eye(g,33.5,-7,6.9,k,o);disc(g,18,-5,10.4,volume(g,18,-5,11,11,k,k.l),k.d,.8);eye(g,18.5,-5,8.4,k,o);sorriso(g,29,6,5,k,1.9);
+  },
+  caco(g,k,t,o){
+    const p=Math.max(0,o.p),ab=.14+.16*Math.max(0,Math.sin(t*4));
+    for(let j=0;j<4;j++)arm(g,-14+j*6,-4,Math.PI+.35+j*.12+Math.sin(t*9+j*1.3)*.16,.1,6,3.9,5.2,k,0);
+    let e=arm(g,20,-4,-.3-.2*p,.06,4,4.6,5.6,k,0);garra(g,k,e[0]+5,e[1]-1,1.15-.2*p,ab,.86);
+    for(const[x,y]of[[22,-14],[9,-16]])seg(g,x,y,4.3,0,k.c,k.m);
+    g.beginPath();g.moveTo(-28,-1);g.quadraticCurveTo(-24,-16,-4,-18);g.quadraticCurveTo(20,-19,29,-4);g.quadraticCurveTo(30,8,12,14);g.quadraticCurveTo(-18,18,-28,-1);g.fillStyle=volume(g,2,-3,30,18,k);g.fill();g.strokeStyle=k.d;g.lineWidth=1.1;g.stroke();
+    g.globalAlpha=.4;g.lineWidth=1.3;g.beginPath();g.moveTo(-3,-17);g.quadraticCurveTo(-5,-8,-22,-6);g.stroke();for(let i=0;i<3;i++)disc(g,-19+i*4,-4-i*3.5,.9,k.h);g.globalAlpha=1;
+    for(let j=0;j<4;j++)arm(g,-15+j*6.5,8+(j%2),Math.PI-.35-j*.14+Math.sin(t*9+j*1.3+2)*.18,-.1,6,4.3,5.3,k,0);
+    e=arm(g,19,6,.28-.3*p,-.08,4,5,6,k,0);garra(g,k,e[0]+6,e[1]+1,1.75-.3*p,ab,1);
+    eye(g,23,-22,7,k,o);eye(g,9.5,-23.5,8,k,o);sorriso(g,20,-2,5.5,k);
+  },
+  zeca(g,k,t,o){
+    const s=o.p>0?Math.min(1,o.p*1.6):-.5+Math.sin(t*5)*.25,q=Math.max(0,s);
+    const perna=(x,y,l,f)=>{const a=Math.PI-l*(.85-.75*q),e=arm(g,x,y,a,l*(.2-.2*q)*1.3,6,6.4,6,k,0,f);pezinho(g,k,e[0]-2,e[1],Math.PI-l*.1)};
+    perna(-20,-2,-1,.5);{const f=arm(g,8,4,.5+1.9*q,.12,5,4.3,5.4,k,0);pezinho(g,k,f[0],f[1],.7+1.9*q)}
+    g.save();g.rotate(.04);oval(g,-7,3,24,14,volume(g,-7,1,24,16,k,k.em(.5)),k.d);oval(g,-5,9,17,6.5,cla(k.c,.35));g.restore();
+    perna(-20,7,1,.25);
+    disc(g,28,-16,8.4,volume(g,28,-16,9,9,k,k.l),k.d,.9);
+    oval(g,17,-3,22,15,volume(g,17,-5,22,17,k),k.d);
+    disc(g,12,-16,9.8,volume(g,12,-16,10,10,k,k.l),k.d,.9);eye(g,29,-16.5,6.8,k,o);eye(g,12.5,-16.5,7.8,k,o);disc(g,35,-6,.9,k.d);oval(g,11,1,3.4,2.2,'#ff8fae88');
+    g.beginPath();g.moveTo(9,-2);g.quadraticCurveTo(24,10,38,-1);g.strokeStyle=k.d;g.lineWidth=2;g.stroke();
+    {const f=arm(g,4,10,.75+1.9*q,.12,5,4.8,5.6,k,0);pezinho(g,k,f[0],f[1],.9+1.9*q)}
+  }
+};
+/* encaixe dos acessórios nadando: t = chapéu [x,y,escala,giro], o = olhos [meio x,dx,y,raio], c = capacete [x,y,rx,ry], f = fone [x,y da orelha, altura da alça] */
+const ENCN={pipo:{t:[9,-22,.9,-.16],o:[26,7.6,-6,8],c:[16,-3,32,30],f:[2,-3,-25]},caco:{t:[-6,-16,.85,-.12],o:[16.4,6.9,-23,7.5],c:[6,-9,42,34],f:[-8,-4,-19]},zeca:{t:[-1,-14,.85,-.3],o:[21,8.4,-16.5,7.4],c:[17,-8,32,27],f:[-1,-2,-17]}};
+function vesteNado(g,ch,ac,o){
+  const f=VEST[ac],e=ENCN[ch];if(!f)return;g.save();
+  if(ac=='fone'){const[x,y,h]=e.f;g.strokeStyle='#22242e';g.lineWidth=5;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-1,h+2,x+9,h);g.stroke();oval(g,x,y,7.5,10,'#ff5d3b','#8a230d');oval(g,x,y,4,6,'#ffb09c')}
+  else if(ac=='astro'){g.translate(e.c[0],0);f(g,o,{c:[0,e.c[1],e.c[2],e.c[3]]})}
+  else if(NOSOLHOS[ac]){g.translate(e.o[0],0);f(g,o,{o:e.o.slice(1)})}
+  else{const q=e.t;g.translate(q[0],q[1]);g.rotate(q[3]);g.scale(q[2],q[2]);f(g,o,e)}g.restore();
+}
 /* desenha um personagem completo */
 function boneco(g,ch,cor,x,y,s,t,o){
   const col=CHARS[ch].cores[cor],n=o.noite||0;
@@ -178,7 +226,8 @@ function boneco(g,ch,cor,x,y,s,t,o){
   if(o.rot)g.rotate(o.rot);
   g.scale(o.sx||1,o.sy||1);g.lineCap=g.lineJoin='round';
   const k=tons(col.brilha&&n?{...col,c:mixc(col.c,col.brilha,n*.7)}:col,o.quente??(.5+.5*Math.sin(t*1.5)));
-  ART[ch](g,k,t,o);if(o.ac)veste(g,ch,o.ac,o);g.restore();
+  if(o.nado&&NADO[ch]){NADO[ch](g,k,t,o);if(o.ac)vesteNado(g,ch,o.ac,o)}
+  else{if(o.nado){g.rotate(Math.PI/2);o={...o,lx:o.ly||0,ly:-(o.lx||0)}}ART[ch](g,k,t,o);if(o.ac)veste(g,ch,o.ac,o)}g.restore();
 }
 function retrato(cv,ch,cor,s=1,ac){
   const g=cv.getContext('2d'),u=cv.width/114*s;g.clearRect(0,0,cv.width,cv.height);

@@ -126,13 +126,16 @@ function cerca(){
 
 /* ---------- Nada: toques para passar entre os corais ---------- */
 const VX=()=>-PW*.2;
-function iniciaVoa(){G.cam=-(H-46);Object.assign(J,{y:H*.42,vy:0,cs:[],dist:0,prox:330,meio:H*.42,gira:0})}
+function iniciaVoa(){G.cam=-(H-46);Object.assign(J,{y:H*.42,vy:0,cs:[],dist:0,meio:H*.42,gira:0});
+  /* os primeiros corais já estão na tela antes do primeiro toque */
+  const fim=Math.max(W,PW)/2+50;let x=PW*.3;for(let i=0;x<fim;i++,x+=235)J.cs.push(novoCoral(x,i?205:235,i));J.prox=x-fim}
+const novoCoral=(x,a,anda=1)=>{if(anda)J.meio=clamp(J.meio+(R()*2-1)*190,a/2+70,H-46-a/2-50);return{x,m:J.meio,a,c:Math.floor(R()*5),per:R()<.45,ev:EVENTO&&R()<.5}};
 function nada(){if(G.modo!='voa'||J.morto)return;comecaJ();J.vy=-345;Som.fx('pulo',S.ch);vibra(6);puff(VX(),G.cam+J.y+20,3,'#e8fbff',50)}
 function passoVoa(d){
   if(!J.ini){J.y=H*.42+Math.sin(G.t*3)*8;return}
   J.vy=Math.min(J.vy+1050*d,520);J.y+=J.vy*d;if(J.morto){J.y=Math.min(J.y,H-60);J.gira+=d*6;return}
   const q=Math.min(1,J.pts/50),v=mix(135,195,q);J.dist+=v*d;
-  if(J.dist>J.prox){J.prox+=mix(235,215,q);const a=mix(205,160,q);J.meio=clamp(J.meio+(R()*2-1)*190,a/2+70,H-46-a/2-50);J.cs.push({x:Math.max(W,PW)/2+50,m:J.meio,a,c:Math.floor(R()*5),per:R()<.45,ev:EVENTO&&R()<.5})}
+  if(J.dist>J.prox){J.prox+=mix(235,215,q);J.cs.push(novoCoral(Math.max(W,PW)/2+50,mix(205,160,q)))}
   for(const c of J.cs){c.x-=v*d;
     if(!c.ok&&c.x<VX()){c.ok=1;pontoJ(J.pts+1);Som.fx('toque')}
     if(c.per&&Math.hypot(c.x-VX(),c.m-J.y)<36){c.per=0;(c.ev?pecaJ:perJ)(VX()+10,G.cam+J.y)}
@@ -150,7 +153,7 @@ function pilar(x,y0,y1,c,cima){
 }
 function pintaVoa(){
   fundo();if(EVENTO){g.fillStyle='#1b8fdc3d';g.fillRect(0,0,W,H-44);for(let i=0;i<12;i++)disc(g,mod(i*97-G.t*14,W+20)-10,mod(i*131-G.t*(26+i%4*9),H-50),2+i%3*1.6,'#ffffff33','#ffffff88',1)}for(const c of J.cs){const x=W/2+c.x;pilar(x,-20,c.m-c.a/2,c.c,1);pilar(x,c.m+c.a/2,H-40,c.c,0);if(c.per){if(c.ev)pecaD(x,c.m);else g.drawImage(perolaS(0),x-14,c.m-14,28,28)}}
-  boneco(g,S.ch,S.cor,W/2+VX(),J.y,.56,G.t,{ac:S.ac,p:clamp(-J.vy/500,-1,1),lx:.7,ly:clamp(J.vy/500,-1,1),tonto:J.morto,rot:J.morto?J.gira:clamp(J.vy/1100,-.3,.45),noite:0});
+  boneco(g,S.ch,S.cor,W/2+VX(),J.y,.6,G.t,{nado:1,ac:S.ac,p:clamp(-J.vy/500,-1,1),lx:.7,ly:clamp(J.vy/500,-1,1),tonto:J.morto,rot:J.morto?J.gira:clamp(J.vy/1100,-.3,.45),noite:0});
 }
 
 /* ---------- Central: uma prainha com o personagem e um lugar para cada jogo ---------- */
@@ -188,7 +191,7 @@ function cartoes(){
     bicho('zeca','verde',98,116,.62,{ly:-.6,lx:0})});
   faz('lVoa',()=>{fundoC('#25a5ea','#0b4fae');g.fillStyle='#ffffff18';for(const x of[20,84,150])poli(g,[[x,0],[x+22,0],[x-8,150],[x-44,150]],'#ffffff18');
     pilar(42,-20,36,0,1);pilar(42,118,170,0,0);pilar(160,-20,58,4,1);pilar(160,132,170,4,0);g.drawImage(perolaS(0),149,84,22,22);for(const[x,y,r]of[[74,112,4],[66,98,2.6],[118,28,4],[192,100,3]])disc(g,x,y,r,'#ffffff44','#ffffffcc',1.2);
-    bicho('caco','vermelho',98,76,.68,{rot:-.12,lx:.8,p:-.5})});
+    bicho('caco','vermelho',96,78,.78,{nado:1,rot:-.1,lx:.8,p:.3})});
 }
 
 /* ---------- Controles ---------- */
