@@ -1,3 +1,7 @@
+/* Fontes Lilita One e Nunito: SIL Open Font License 1.1 (openfontlicense.org) */
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(fonte-lilita.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonte-nunito.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonte-nunito.woff2) format("woff2")}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -148,3 +152,5 @@ form button{background:#0b5cf0;color:#fff;font-weight:800;border-radius:14px;pad
 .placar canvas{width:66px;height:60px;flex:none}.placar li{padding:6px 12px}.placar li>b{color:#0b5cf0}.placar strong{font:400 22px "Lilita One",sans-serif}
 ol{margin:0;padding:0;list-style:none}
 #fala{left:58%;top:40%}
+.abas{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:1fr}.abas button{font-size:14px;padding:4px}
+.sub{font-size:20px}

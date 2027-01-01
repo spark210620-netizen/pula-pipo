@@ -70,6 +70,19 @@ const MELHORA={
 /* chefões: altura em metros, desenho e nome; depois do último, um a cada 700 m */
 const CHEFES=[[170,0,'Rei Baiacu'],[490,1,'Gaivotão'],[860,2,'Morcegão'],[1450,3,'Pedregulho']];
 const FALAS={pipo:['Bora pular!','Oito braços, zero medo!','Faz cócegas!'],caco:['Clac, clac!','Casco pronto!','Andar de lado é estilo!'],leco:['Boing!','Meu rabo é mola!','Vamos subir!'],lili:['Oi, oi!','Eu grudo em tudo!','Devagar e sempre!'],joca:['Nhac!','Que fome!','Cadê o lanche?'],zeca:['Croac!','Slurp!','Olha a língua!']};
+/* rastros: partículas atrás do personagem; f = forma */
+const RASTRO={
+  bolhas:{n:'Bolhas',p:120,c:['#dff8ff','#9fe6ff']},estrelas:{n:'Estrelas',p:300,c:['#ffe27a','#fff6c0'],f:'estrela'},
+  coracao:{n:'Corações',p:500,c:['#ff6f91','#ffb3c6'],f:'coracao'},fogo:{n:'Fogo',p:800,c:['#ffd257','#ff8a3c','#ff4f3c']},
+  arco:{n:'Arco-íris',p:1300,c:['#ff5f6d','#ffb23e','#ffe74f','#5fe08a','#4fb8ff','#b57bff']},ouro:{n:'Ouro',p:2200,c:['#ffd257','#fff3b0','#e0a020'],f:'estrela'}
+};
+/* missões do dia: três sorteadas pela data */
+const DIARIAS=[
+  {k:'per',m:[20,35,50],t:n=>`Junte ${n} pérolas hoje`},{k:'ini',m:[4,8,12],t:n=>`Pule em ${n} inimigos hoje`},
+  {k:'hab',m:[2,4,6],t:n=>`Use a habilidade ${n} vezes hoje`},{k:'mola',m:[3,6,9],t:n=>`Quique em ${n} molas hoje`},
+  {k:'jogos',m:[3,5,7],t:n=>`Jogue ${n} partidas hoje`},{k:'metros',m:[600,1000,1500],t:n=>`Suba ${n} m somando as partidas de hoje`},
+  {k:'bau',m:[1,2,3],t:n=>n>1?`Abra ${n} baús hoje`:'Abra um baú hoje'}
+];
 const CUSTO=[150,400,900,1800];
 const DICAS=[['escudo','Escudo','Aguenta uma pancada.'],['ima','Ímã','Puxa as pérolas por 9 segundos.'],['voo','Carona','Você sobe voando por um instante.'],['ouro','Pérola dourada','Vale 5 pérolas.']];
 const PREMIO=[10,15,25,40,60,100];

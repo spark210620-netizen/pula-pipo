@@ -124,6 +124,11 @@ function chefe(b){
   poli(g,[[-13,-17],[-15,-33],[-7,-25],[0,-36],[7,-25],[15,-33],[13,-17]],'#ffd257','#a86a00',1.2);disc(g,0,-22,2.4,'#ff4f6d');g.restore();
   for(let i=0;i<3;i++)disc(g,x-20+i*20,y-94,7,i<b.hp?'#ff4f6d':'#07265c88','#fff',2);
 }
+/* formas dos rastros */
+function forma(f,x,y,r,c){
+  if(f=='estrela'){const p=[];for(let i=0;i<10;i++){const a=i/10*TAU-Math.PI/2,q=i%2?r*.5:r*1.25;p.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}poli(g,p,c)}
+  else{g.fillStyle=c;g.beginPath();g.moveTo(x,y+r);g.bezierCurveTo(x-r*1.9,y-r*.3,x-r*.8,y-r*1.5,x,y-r*.5);g.bezierCurveTo(x+r*.8,y-r*1.5,x+r*1.9,y-r*.3,x,y+r);g.fill()}
+}
 /* colunas que empurram para cima: bolhas no mar, vento no céu, raio no espaço */
 function coluna(c){
   const x=W/2+c.x,y=c.y-G.cam,b=y+c.h;if(b<0||y>H)return;
@@ -139,6 +144,7 @@ function item(i){
   if(i.k=='portal'){g.save();g.translate(x,y);g.rotate(G.t*2.2);const q=g.createRadialGradient(0,0,4,0,0,36);q.addColorStop(0,'#05010f');q.addColorStop(.4,'#3a1470');q.addColorStop(.75,'#b56bff');q.addColorStop(1,'#b56bff00');disc(g,0,0,36,q);g.lineCap='round';for(let j=0;j<4;j++){g.rotate(TAU/4);g.strokeStyle=j%2?'#ffd1ff':'#8fe9ff';g.lineWidth=2.5;g.beginPath();for(let k=0;k<12;k++){const a=k*.22,r=8+k*1.9;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.stroke()}g.restore();return}
   const q=g.createRadialGradient(x,y,4,x,y,34);q.addColorStop(0,'#fffbd0aa');q.addColorStop(1,'#fffbd000');g.fillStyle=q;g.fillRect(x-34,y-34,68,68);
   g.save();g.translate(x,y);
+  if(i.k=='bau'){const q=g.createLinearGradient(0,-16,0,16);q.addColorStop(0,'#c9803a');q.addColorStop(1,'#7a431a');g.fillStyle=q;g.strokeStyle='#3c1e08';g.lineWidth=2;g.beginPath();g.roundRect(-21,-4,42,20,4);g.fill();g.stroke();g.beginPath();g.roundRect(-22,-17,44,15,[11,11,3,3]);g.fill();g.stroke();g.fillStyle='#ffd257';for(const X of[-16,11])g.fillRect(X,-16,5,31);g.beginPath();g.roundRect(-6,-7,12,12,3);g.fill();g.stroke();disc(g,0,-1,2,'#3c1e08');g.restore();return}
   if(i.k=='ouro'){const s=1+Math.sin(G.t*6)*.06;g.scale(s*1.5,s*1.5);g.drawImage(perolaS(1),-12,-12,24,24)}
   else{disc(g,0,0,18,'#ffffff44','#fff',2);
     if(i.k=='escudo'){g.beginPath();g.moveTo(0,-11);g.lineTo(9,-7);g.quadraticCurveTo(9,5,0,11);g.quadraticCurveTo(-9,5,-9,-7);g.closePath();g.fillStyle='#35c0ff';g.fill();g.strokeStyle='#0b4f8c';g.lineWidth=1.8;g.stroke();disc(g,-2,-3,2.5,'#ffffffcc')}
