@@ -390,7 +390,7 @@ const fundoCor=v=>v.termo?`linear-gradient(135deg,${v.c} 50%,${v.termo} 50%)`:v.
 const totalCores=Object.values(CHARS).reduce((a,c)=>a+Object.keys(c.cores).length,0);
 const SENB=()=>{for(const b of document.querySelectorAll('[data-sen]'))b.textContent='Controle: '+SENT[S.sen]};
 document.addEventListener('click',e=>{if(e.target.closest('[data-sen]')){S.sen=(S.sen+1)%3;save();SENB();Som.fx('toque')}});
-function botoesSom(){SENB();for(const b of document.querySelectorAll('[data-liga]')){const k=b.dataset.liga;b.setAttribute('aria-pressed',S[k]);const[n,f]=LIGA[k];b.querySelector('span').textContent=n+' '+(S[k]?'':'des')+f}}
+function botoesSom(){{const m=!S.mus&&!S.som,b=$('mudo');b.classList.toggle('sem',m);b.setAttribute('aria-label',m?'Ligar o som':'Desligar o som');b.title=m?'Ligar o som':'Desligar o som'}SENB();for(const b of document.querySelectorAll('[data-liga]')){const k=b.dataset.liga;b.setAttribute('aria-pressed',S[k]);const[n,f]=LIGA[k];b.querySelector('span').textContent=n+' '+(S[k]?'':'des')+f}}
 /* o iPhone não deixa páginas vibrarem: lá o botão nem aparece */
 const LIGA={mus:['Música','ligada'],som:['Efeitos','ligados'],vib:['Vibração','ligada'],fan:['Fantasma','ligado']};
 if(!navigator.vibrate)document.querySelectorAll('[data-liga=vib]').forEach(b=>b.remove());
@@ -594,6 +594,8 @@ $('rei').onclick=()=>{if(G.antes){guardaJ();return iniciaJ(G.antes)}larga();last
 $('chS').onclick=continua;$('chN').onclick=fim;
 const pausa=()=>{if(G.modo=='jogo'||ehMini(G.modo)){G.antes=ehMini(G.modo)?G.modo:null;G.modo='pausa';Som.abafa(1);telas('hud','pausa')}};
 $('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo=G.antes||'jogo';Som.abafa(0);telas('hud')};
+/* um toque cala música e efeitos; o próximo devolve como estava */
+$('mudo').onclick=()=>{if(S.mus||S.som){S.sm=[S.mus,S.som];S.mus=S.som=false}else{const a=Array.isArray(S.sm)&&(S.sm[0]||S.sm[1])?S.sm:[true,true];S.mus=!!a[0];S.som=!!a[1]}save();Som.liga(S.mus,S.som);botoesSom();Som.fx('toque')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-liga]');if(!b)return;const k=b.dataset.liga;S[k]=!S[k];save();Som.liga(S.mus,S.som);botoesSom();Som.fx('toque');if(k=='vib')vibra(30);if(k=='fan'&&G.modo=='pausa'&&!G.antes&&!G.treino&&!G.dia&&!G.tst){G.fan=S.fan?FAN:null;pinta()}});
 $('ink').onpointerdown=e=>{e.preventDefault();habilidade()};
 document.addEventListener('visibilitychange',()=>{
