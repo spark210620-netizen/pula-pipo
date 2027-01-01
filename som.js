@@ -29,7 +29,10 @@ const Som=(()=>{
     ceu:{bpm:118,ac:[[53,M],[55,D],[52,m],[45,m]],mel:['C.9.C.E.','D.B.9.7.','B..9B.C.','9.7.4...'],lead:'triangle',v:.2,perc:1},
     noite:{bpm:92,ac:[[45,m],[53,M],[48,M],[55,D]],mel:['4...7.9.','....9.7.','4...2.0.','2.......'],lead:'sine',v:.24,perc:.35},
     espaco:{bpm:124,ac:[[45,m],[43,M],[53,M],[52,m]],mel:['9.9C.9E.','D.B.7.B.','C.C9.5C.','B.7.B...'],lead:'square',v:.075,perc:1.1}};
-  const tom=c=>'0123456789ABCDEF'.indexOf(c);
+  CL.chefe={bpm:146,ac:[[45,m],[45,m],[41,M],[43,D]],mel:['9.99C.B.','9.99E.C.','9.97.9C.','B.B8B...'],mel2:['C.CCE.D.','C.CCG.E.','C.C9.CE.','D.DBD...'],lead:'square',v:.07,perc:1.3};
+  CL.nebula={bpm:100,ac:[[50,m],[46,M],[53,M],[48,D]],mel:['9...5.2.','....5.7.','9...C.9.','7.......'],mel2:['E...C.9.','D...A...','C...9.5.','7...4...'],lead:'sine',v:.22,perc:.6};
+  CL.mar.mel2=['C.B.9.7.','4.7.9...','5.9.C.9.','7.B.D...'];CL.ceu.mel2=['9.C.F.E.','D...B.7.','7.9.B.G.','E.C.9...'];CL.noite.mel2=['C...B.9.','7...4...','7.4.0.4.','B...7...'];CL.espaco.mel2=['E.EC9.C.','B.7B.D..','C.C9.5.9','B...G...'];
+  const tom=c=>'0123456789ABCDEFG'.indexOf(c);
   function agenda(){
     if(!ac||ac.state!='running')return;
     if(prox<ac.currentTime)prox=ac.currentTime+.06;
@@ -39,7 +42,9 @@ const Som=(()=>{
         if(e==0||e==3||e==6)nota(mus,hz(r-12+(e==6?7:0)),t,d*1.7,'sine',.42);
         nota(mus,hz(r+12+tp[[0,2,1,3,2,1,3,2][e]]),t,d*1.3,'triangle',.07);
         if(e==0)for(const q of tp)nota(mus,hz(r+12+q),t,d*7,'sine',.045);
-        const q=tom(c.mel[b][e]);if(q>=0&&volta!=3)nota(mus,hz(72+q+(volta==2&&b>1&&e<4?0:0)),t,d*1.8,c.lead,c.v);
+        const q=tom((volta==1?c.mel2:c.mel)[b][e]);if(q>=0&&volta!=3){nota(mus,hz(72+q),t,d*1.8,c.lead,c.v);if(volta==2)nota(mus,hz(60+q),t,d*1.6,'triangle',c.v*.5)}
+        if(volta==2&&(e==2||e==5))nota(mus,hz(r+24+tp[(e+b)%4]),t,d*.8,'sine',.07);
+        if(c.perc&&volta==3&&b==3&&e>3)chia(mus,t,.08,.16*c.perc,1500+e*200);
         if(volta==3&&!(e&1))nota(mus,hz(84+tp[(e/2+b)%4]-12),t,d*2.2,'sine',.1);
         if(c.perc){if(e==0||e==4)nota(mus,130,t,.13,'sine',.4*c.perc,45);if(e==2||e==6)chia(mus,t,.09,.13*c.perc,1900);chia(mus,t,.03,.05*c.perc,8500,'highpass')}
       }
@@ -69,6 +74,9 @@ const Som=(()=>{
     libera:t=>{[0,4,7,12,16,19,24].forEach((q,i)=>nota(fx,hz(67+q),t+i*.07,.5,'triangle',.17));chia(fx,t+.45,.7,.1,9000,'highpass')},
     toque:t=>nota(fx,660,t,.06,'sine',.12,880),
     nega:t=>{nota(fx,220,t,.12,'square',.06);nota(fx,175,t+.12,.18,'square',.06)},
+    chefe:t=>{[0,0,-1,0].forEach((q,i)=>nota(fx,hz(45+q),t+i*.16,.3,'sawtooth',.1));chia(fx,t,.5,.2,300)},
+    vence:t=>[0,4,7,12,7,12,16].forEach((q,i)=>nota(fx,hz(69+q),t+i*.085,.35,'triangle',.2)),
+    vento:t=>chia(fx,t,.4,.16,700,'bandpass',2400),
     racha:t=>[0,1,2].forEach(i=>nota(fx,150-i*30,t+i*.05,.07,'square',.06)),
     compra:t=>[0,5,9,12].forEach((q,i)=>nota(fx,hz(76+q),t+i*.06,.22,'triangle',.18)),
     pronto:t=>{nota(fx,hz(79),t,.12,'triangle',.16);nota(fx,hz(86),t+.1,.25,'triangle',.16)}

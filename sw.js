@@ -1,5 +1,5 @@
 /* Busca sempre a versão nova; sem internet, usa a cópia guardada */
-const C='pula-pipo-v6',A=['./','index.html','estilo.css','dados.js','arte.js','som.js','cenario.js','jogo.js','logo.png','icone-192.png','app.webmanifest'];
+const C='pula-pipo-v7',A=['./','index.html','estilo.css','dados.js','arte.js','som.js','cenario.js','jogo.js','logo.png','icone-192.png','app.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pula-pipo')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

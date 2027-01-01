@@ -42,9 +42,9 @@ const CHARS={
 };
 /* Acessórios: comprados só com pérolas ganhas jogando */
 const ACESS={
-  laco:{n:'Laço',p:40},festa:{n:'Chapéu de festa',p:60},bone:{n:'Boné',p:90},oculos:{n:'Óculos escuros',p:120},
-  flor:{n:'Flor',p:150},mergulho:{n:'Máscara de mergulho',p:200},pirata:{n:'Chapéu de pirata',p:280},
-  fone:{n:'Fone de ouvido',p:360},astro:{n:'Capacete espacial',p:500},coroa:{n:'Coroa',p:800}
+  laco:{n:'Laço',p:80},festa:{n:'Chapéu de festa',p:140},bone:{n:'Boné',p:220},oculos:{n:'Óculos escuros',p:320},
+  flor:{n:'Flor',p:430},mergulho:{n:'Máscara de mergulho',p:560},pirata:{n:'Chapéu de pirata',p:750},
+  fone:{n:'Fone de ouvido',p:1000},astro:{n:'Capacete espacial',p:1500},coroa:{n:'Coroa',p:2500}
 };
 /* Alturas em metros */
 const ZONAS=[[0,'Recife'],[200,'Superfície'],[380,'Pôr do sol'],[520,'Noite estrelada'],[900,'Espaço'],[1500,'Galáxia'],[2200,'Nebulosa'],[3000,'Fim do universo']];
@@ -57,15 +57,19 @@ const MISSOES=[
   {id:'mol',k:'mola',de:'tot',m:[5,20,50,120],t:n=>`Quique em ${n} molas`},
   {id:'voo',k:'voo',de:'tot',m:[1,5,15,40],t:n=>n>1?`Voe ${n} vezes`:'Pegue uma carona voadora'},
   {id:'jog',k:'jogos',de:'tot',m:[3,10,30,80],t:n=>`Jogue ${n} partidas`},
+  {id:'che',k:'chefe',de:'tot',m:[1,5,15,40],t:n=>n>1?`Vença ${n} chefões`:'Vença um chefão'},
   {id:'dia',k:'dias',de:'tot',m:[1,3,7,15],t:n=>n>1?`Vença ${n} desafios do dia`:'Vença um desafio do dia'}
 ];
 /* Melhorias: quatro níveis cada; não valem no desafio do dia, para ser igual para todos */
 const MELHORA={
   ima:{n:'Ímã duradouro',t:v=>`Dura ${9+v*2} segundos`},
   voo:{n:'Carona longa',t:v=>v?`Voa ${v*15}% mais longe`:'Voa a distância normal'},
-  ouro:{n:'Pérola dourada',t:v=>`Vale ${10+v*5} pérolas`},
-  carga:{n:'Largada carregada',t:v=>`Começa com ${v*2} de carga na habilidade`}
+  ouro:{n:'Pérola dourada',t:v=>`Vale ${5+v*3} pérolas`},
+  carga:{n:'Largada carregada',t:v=>`Começa com ${v} de carga na habilidade`}
 };
-const CUSTO=[80,160,300,500];
-const DICAS=[['escudo','Escudo','Aguenta uma pancada.'],['ima','Ímã','Puxa as pérolas por 9 segundos.'],['voo','Carona','Você sobe voando por um instante.'],['ouro','Pérola dourada','Vale 10 pérolas.']];
-const PREMIO=[20,35,60,100,150,250];
+/* chefões: altura em metros, desenho e nome; depois do último, um a cada 700 m */
+const CHEFES=[[170,0,'Rei Baiacu'],[490,1,'Gaivotão'],[860,2,'Morcegão'],[1450,3,'Pedregulho']];
+const FALAS={pipo:['Bora pular!','Oito braços, zero medo!','Faz cócegas!'],caco:['Clac, clac!','Casco pronto!','Andar de lado é estilo!'],leco:['Boing!','Meu rabo é mola!','Vamos subir!'],lili:['Oi, oi!','Eu grudo em tudo!','Devagar e sempre!'],joca:['Nhac!','Que fome!','Cadê o lanche?'],zeca:['Croac!','Slurp!','Olha a língua!']};
+const CUSTO=[150,400,900,1800];
+const DICAS=[['escudo','Escudo','Aguenta uma pancada.'],['ima','Ímã','Puxa as pérolas por 9 segundos.'],['voo','Carona','Você sobe voando por um instante.'],['ouro','Pérola dourada','Vale 5 pérolas.']];
+const PREMIO=[10,15,25,40,60,100];
