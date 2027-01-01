@@ -1,9 +1,9 @@
-/* Lugares para começar e mundos do alto. Só muda o visual: a mecânica é igual em todos */
+/* Lugares para começar e mundos do alto. rg é a regra do lugar; no desafio do dia ela não vale */
 const MAPAS=[
   {n:'Recife',s:'Casa do Pipo e do Caco',clima:'mar'},
-  {n:'Pântano',s:'Casa do Zeca e do Joca',clima:'pantano',z:['Pântano','Copa do pântano','Pôr do sol'],ceu:['#4f8f7a','#cfe08a'],pl:'vitoria',e:['mosquito','libelula'],chefe:'Rei Mosquito'},
-  {n:'Floresta',s:'Casa do Leco e da Lili',clima:'floresta',z:['Floresta','Copa das árvores','Pôr do sol'],ceu:['#55b7e8','#d3f2b0'],pl:'galho',e:['abelha','cogu'],chefe:'Abelhão'},
-  {n:'Montanha de neve',s:'Um passeio gelado',clima:'gelo',z:['Montanha de neve','Pico nevado','Pôr do sol'],ceu:['#6fa8e6','#e9f4ff'],pl:'neve',e:['bolaneve','boneco'],chefe:'Bolão de Neve'}
+  {n:'Pântano',s:'Casa do Zeca e do Joca',rg:'Folhas que afundam',clima:'pantano',z:['Pântano','Copa do pântano','Pôr do sol'],ceu:['#4f8f7a','#cfe08a'],pl:'vitoria',e:['mosquito','libelula'],chefe:'Rei Mosquito'},
+  {n:'Floresta',s:'Casa do Leco e da Lili',rg:'No meio do galho, pulo maior',clima:'floresta',z:['Floresta','Copa das árvores','Pôr do sol'],ceu:['#55b7e8','#d3f2b0'],pl:'galho',e:['abelha','cogu'],chefe:'Abelhão'},
+  {n:'Montanha de neve',s:'Um passeio gelado',rg:'Escorrega um pouco',clima:'gelo',z:['Montanha de neve','Pico nevado','Pôr do sol'],ceu:['#6fa8e6','#e9f4ff'],pl:'neve',e:['bolaneve','boneco'],chefe:'Bolão de Neve'}
 ];
 const CASA={pipo:0,caco:0,leco:2,lili:2,joca:1,zeca:1};
 /* a partir de 1.500 m; os que não têm pl são trechos de espaço aberto */
@@ -27,6 +27,9 @@ const MUNDOS=[
 for(const w of MUNDOS)ZONAS.push([w.m,w.n,w.clima]);
 /* regra própria de cada mundo, mostrada na chegada */
 const REGRA={doce:'Chão macio: pulos mais altos',neon:'Plataformas que piscam',cristal:'Cair no meio dá um superpulo',lava:'Cuidado com as bolas de fogo',cogu:'Cogumelos jogam bem alto',gelo:'Tudo escorrega',ouro:'Pérolas valem o dobro',fabrica:'Molas superfortes',concha:'A queda é mais lenta',tumba:'Plataformas que somem de longe',papel:'O vento empurra',arco:'Pérolas caem do céu',sonho:'Gravidade leve'};
+/* álbum: uma figurinha escondida em cada lugar de partida e em cada cenário da subida */
+const FIGS=[...MAPAS.slice(1).map((m,i)=>({id:'p'+(i+1),n:m.n,m:i+1,z:0})),...ZONAS.map((z,i)=>({id:''+z[0],n:z[1],m:0,z:i}))];
+const figId=i=>i==0&&G.mapa?'p'+G.mapa:''+ZONAS[i][0];
 const mundoEm=h=>{let r=null;for(const w of MUNDOS)if(h>=w.m*10)r=w;return r};
 const peleP=y=>G.mapa&&y>-3800?MAPAS[G.mapa].pl:y<-15000?mundoEm(-y).pl:null;
 /* plataforma neon apagada: dá para ver a sombra dela, mas não para pisar */
