@@ -7,12 +7,12 @@ const hoje=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)
 
 /* ---------- Dados salvos no aparelho ---------- */
 const KEY='pula-pipo-1';
-let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0}};
+let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0},up:{}};
 const has=(c,k)=>S.open.includes(c+'-'+k), hasCh=c=>S.open.some(o=>o.startsWith(c+'-'));
 const existe=(c,k)=>Object.hasOwn(CHARS,c)&&Object.hasOwn(CHARS[c].cores,k);
 function load(o){
   if(o&&Array.isArray(o.open)){const n=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
-    S={...S,...o,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
+    S={...S,...o,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},up:{...o.up},pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
   S.open=[...new Set(['pipo-azul',...S.open])].filter(x=>{if(typeof x!='string')return false;const i=x.indexOf('-');return existe(x.slice(0,i),x.slice(i+1))});
   if(!existe(S.ch,S.cor)||!has(S.ch,S.cor)){S.ch='pipo';S.cor='azul'}
   if(!S.acs.includes(S.ac))S.ac=null;
@@ -44,7 +44,7 @@ function gera(){
     if(tipo=='fixa'&&e<.1&&G.np>4)p.mola=1;
     else if(tipo=='fixa'&&G.gy<-2600&&e<.1+.1*n+.1*n2)p.fragil=1;
     G.ps.push(p);
-    if(!p.mola&&!p.fragil&&tipo=='fixa'&&G.gy<G.ui-1500){G.ui=G.gy-f*700;G.it.push({x,y:G.gy-46,f:c*6,k:l<.3?'escudo':l<.55?'ima':l<.78?'ouro':'voo'})}
+    if(!p.mola&&!p.fragil&&tipo=='fixa'&&G.gy<G.ui-1500){G.ui=G.gy-f*700;G.it.push({x,y:G.gy-46,f:c*6,k:G.gy<ESP-1500&&h<.22?'portal':l<.3?'escudo':l<.55?'ima':l<.78?'ouro':'voo'})}
     else if(f<.5){const X=clamp(x+(l*2-1)*90,-lim,lim),nq=h<.62?1:h<.84?3:5;
       for(let i=0;i<nq;i++)G.pe.push(nq==5?{x:clamp(x-52+i*26,-PW/2+14,PW/2-14),y:G.gy-40-Math.sin(i/4*Math.PI)*34,f:i}:{x:X,y:G.gy-38-i*24,f:i+c})}
     if(G.gy<-1600&&G.gy<G.ue-mix(1150,520,n)+n2*90){G.ue=G.gy;let k=G.gy>MAR-60?0:G.gy>NOI?1:G.gy>ESP?2:3;if(k==0&&l<.45)k=4;if(k==3&&l<.3)k=5;if(!(k&&k!=4&&G.gy>MAR-260))G.en.push({x:x>0?-lim*.6:lim*.6,y:G.gy-52,f:h*TAU,k,d:h<.5?-1:1,v:mix(34,78,n)})}
@@ -57,7 +57,7 @@ function novo(dia,tst){
   acc=0;rd=dia?sem(hoje()):R;
   Object.assign(G,{modo:'jogo',dia:!!dia,cam:Math.max(G.cam,-H*.8),t:0,x:0,y:-30,vx:0,vy:-JUMP,tx:0,top:0,ink:0,jet:0,ps:[{x:0,y:0,w:9999,tipo:'chao',sq:0}],pe:[],en:[],it:[],fx:[],gy:-20,ue:0,ui:-300,np:0,uc:-1500,chuva:0,pis:0,giro:0,morto:0,moved:0,noite:0,
     casco:0,esc:0,ima:0,mola5:0,plana:0,morde:0,voo:0,zip:null,zips:0,inv:0,cont:0,seq:0,seqT:0,zona:0,recOk:0,treme:0,r:novaR(),usou:0,rec0:dia?(S.dia.d==hoje()?S.dia.best:0):S.best});
-  gera();telas('hud');$('dica').textContent='Arraste o dedo para os lados';$('dica').style.opacity=S.viu>2?0:1;$('ink').querySelector('b').textContent=CHARS[S.ch].hab;hudInk();hudPer();Som.clima('mar');Som.abafa(0);
+  G.ink=up('carga')*2;gera();telas('hud');$('dica').textContent='Arraste o dedo para os lados';$('dica').style.opacity=S.viu>2?0:1;$('ink').querySelector('b').textContent=CHARS[S.ch].hab;hudInk();hudPer();Som.clima('mar');Som.abafa(0);
 }
 const puff=(x,y,n,c,v=120,gr=0,l=1)=>{if(G.fx.length>220)return;for(let i=0;i<n;i++){const a=R()*TAU;G.fx.push({x,y,vx:Math.cos(a)*v*R(),vy:Math.sin(a)*v*R(),r:2+R()*5,l,c,gr})}};
 const voa=(x,y,s,c='#fff')=>G.fx.push({x,y,vx:0,vy:-70,r:0,l:1.1,s,c});
@@ -96,12 +96,15 @@ function pegaPerola(q,n=1){
   Som.fx('perola',Math.min(7,G.seq));
   if(G.ink<CARGA&&!ativa()){G.ink=Math.min(CARGA,G.ink+n);if(G.ink==CARGA)Som.fx('pronto');hudInk()}hudPer();
 }
+/* nível de uma melhoria, de 0 a 4 */
+const nivel=k=>{const v=S.up[k];return Number.isInteger(v)?clamp(v,0,4):0},up=k=>G.dia?0:nivel(k);
 function pegaItem(i){
   i.fora=1;Som.fx('item');puff(i.x,i.y,14,'#ffe27a',190);
   if(i.k=='escudo'){G.esc=1;aviso('Escudo!','Aguenta uma pancada')}
-  else if(i.k=='ima'){G.ima=9;aviso('Ímã!','As pérolas vêm até você')}
-  else if(i.k=='ouro'){voa(i.x,i.y-20,'+10','#ffe27a');pegaPerola(i,10)}
-  else{G.voo=1.7;G.zip=null;G.r.voo++;Som.fx('voo');vibra(30)}
+  else if(i.k=='ima'){G.ima=G.imaT=9+up('ima')*2;aviso('Ímã!','As pérolas vêm até você')}
+  else if(i.k=='ouro'){const n=10+up('ouro')*5;voa(i.x,i.y-20,'+'+n,'#ffe27a');pegaPerola(i,n)}
+  else if(i.k=='portal'){G.voo=3;G.zip=null;G.r.voo++;aviso('Buraco de minhoca!');Som.fx('voo');treme(.3);puff(i.x,i.y,26,'#b56bff',320);vibra(50)}
+  else{G.voo=1.7*(1+up('voo')*.15);G.zip=null;G.r.voo++;Som.fx('voo');vibra(30)}
 }
 function leva(e){ // pancada
   if(G.esc||G.casco){if(G.esc)G.esc=0;else G.casco=0;e.fora=1;G.inv=1.2;G.vy=-JUMP*1.1;treme(.3);Som.fx('quebra');puff(G.x,G.y,20,'#bdf0ff',260);vibra(40);return}
@@ -238,7 +241,7 @@ function quadro(ts){
     const alvo=G.top-H*.45,base=-H*.8;G.cam=mix(G.cam,Math.min(base,alvo),1-Math.exp(-(G.cam>base?20:10)*d));
     gera();const b=G.cam+H+90,viva=q=>q.y<b&&!q.fora;for(const k of['ps','pe','en','it'])G[k]=G[k].filter(viva);
     const m=alt()+' m';if($('m').textContent!=m)$('m').textContent=m;
-    const f=[['plana',10],['morde',10],['ima',9]].find(([k])=>G[k]>0);$('tempo').style.width=f?clamp(G[f[0]]/f[1],0,1)*100+'%':'0';
+    const f=[['plana',10],['morde',10],['ima',G.imaT||9]].find(([k])=>G[k]>0);$('tempo').style.width=f?clamp(G[f[0]]/f[1],0,1)*100+'%':'0';
   }
   if(G.modo=='jogo'&&G.noite>.3&&CHARS[S.ch].cores[S.cor].brilha&&R()<d*40)G.fx.push({x:G.x+(R()-.5)*30,y:G.y+12,vx:0,vy:30,r:3+R()*4,l:.9,c:CHARS[S.ch].cores[S.cor].brilha});
   for(const f of G.fx){f.x+=f.vx*d;f.y+=f.vy*d;if(f.gr)f.vy+=f.gr*d;f.l-=d*1.5}G.fx=G.fx.filter(f=>f.l>0);
@@ -276,13 +279,20 @@ function menu(){
 
 /* painel genérico: acessórios, missões e coleção */
 function painel(tit,...f){$('pT').textContent=tit;$('pC').replaceChildren(...f);if($('painel').hidden){telas('painel');$('pC').scrollTop=0}$('pB').textContent=S.per}
+function abas(n){const d=el('div','abas');[['Acessórios',pAcess],['Melhorias',pMelhora]].forEach(([t,f],i)=>{const b=el('button','',t);b.setAttribute('aria-pressed',i==n);b.onclick=()=>{Som.fx('toque');$('pM').textContent='';f();$('pC').scrollTop=0};d.append(b)});return d}
+function pMelhora(){
+  const l=el('ul','miss');for(const k in MELHORA){const m=MELHORA[k],v=nivel(k),max=v>=4,li=el('li',max?'ok':''),tx=el('div'),pt=el('div','pts'),b=el('button','comprar',max?'Máximo':CUSTO[v]+' pérolas');
+    for(let i=0;i<4;i++)pt.append(el('i',i<v?'on':''));tx.append(el('strong','',m.n),el('small','',max?m.t(v):'Próximo nível: '+m.t(v+1).toLowerCase()),pt);b.disabled=max;b.setAttribute('aria-label',m.n+': '+b.textContent);
+    b.onclick=()=>{const c=CUSTO[v];if(S.per<c){Som.fx('nega');$('pM').textContent='Faltam '+(c-S.per)+' pérolas para '+m.n.toLowerCase()+'.';return}S.per-=c;S.up[k]=v+1;save();Som.fx('compra');$('pM').textContent='';pMelhora()};li.append(tx,b);l.append(li)}
+  painel('Lojinha',abas(1),el('p','leg','As melhorias valem para todos os personagens, menos no desafio do dia.'),l);
+}
 function pAcess(){
   const gr=el('div','grade');
   const cart=(id,a)=>{const tem=!id||S.acs.includes(id),uso=S.ac==id,b=el('button','ac'),q=el('canvas');q.width=210;q.height=180;retrato(q,S.ch,S.cor,S.ch=='pipo'?.84:.95,id);
     b.append(q,el('strong','',a?a.n:'Sem acessório'),el('small',tem?'':'preco',uso?'Usando':tem?'Usar':a.p+' pérolas'));b.setAttribute('aria-pressed',uso);
     b.onclick=()=>{if(tem){S.ac=id;Som.fx('toque')}else if(S.per>=a.p){S.per-=a.p;S.acs.push(id);S.ac=id;Som.fx('compra')}else{Som.fx('nega');$('pM').textContent='Faltam '+(a.p-S.per)+' pérolas para '+a.n.toLowerCase()+'.';return}$('pM').textContent='';save();pAcess()};return b};
   gr.append(cart(null),...Object.entries(ACESS).map(([id,a])=>cart(id,a)));
-  const y=$('pC').scrollTop;painel('Acessórios',el('p','leg','As pérolas que você junta jogando viram acessórios para toda a turma.'),gr);$('pC').scrollTop=y;
+  const y=$('pC').scrollTop;painel('Lojinha',abas(0),el('p','leg','As pérolas que você junta jogando viram acessórios para toda a turma.'),gr);$('pC').scrollTop=y;
 }
 function pMissoes(){
   const l=el('ul','miss');for(const q of MISSOES){const n=S.mi[q.id]||0,fim=n>=q.m.length,i=Math.min(n,q.m.length-1),v=fim?1:q.de=='tot'?Math.min(1,(S.st[q.k]||0)/q.m[i]):q.k=='m'?Math.min(1,S.best/q.m[i]):0;

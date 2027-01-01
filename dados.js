@@ -47,7 +47,7 @@ const ACESS={
   fone:{n:'Fone de ouvido',p:360},astro:{n:'Capacete espacial',p:500},coroa:{n:'Coroa',p:800}
 };
 /* Alturas em metros */
-const ZONAS=[[0,'Recife'],[200,'Superfície'],[380,'Pôr do sol'],[520,'Noite estrelada'],[900,'Espaço'],[1500,'Galáxia']];
+const ZONAS=[[0,'Recife'],[200,'Superfície'],[380,'Pôr do sol'],[520,'Noite estrelada'],[900,'Espaço'],[1500,'Galáxia'],[2200,'Nebulosa'],[3000,'Fim do universo']];
 /* de: 'vez' = numa partida só, 'tot' = somando todas */
 const MISSOES=[
   {id:'alt',k:'m',de:'vez',m:[100,200,350,520,900,1500],t:n=>`Suba ${n} m numa partida`},
@@ -59,5 +59,13 @@ const MISSOES=[
   {id:'jog',k:'jogos',de:'tot',m:[3,10,30,80],t:n=>`Jogue ${n} partidas`},
   {id:'dia',k:'dias',de:'tot',m:[1,3,7,15],t:n=>n>1?`Vença ${n} desafios do dia`:'Vença um desafio do dia'}
 ];
+/* Melhorias: quatro níveis cada; não valem no desafio do dia, para ser igual para todos */
+const MELHORA={
+  ima:{n:'Ímã duradouro',t:v=>`Dura ${9+v*2} segundos`},
+  voo:{n:'Carona longa',t:v=>v?`Voa ${v*15}% mais longe`:'Voa a distância normal'},
+  ouro:{n:'Pérola dourada',t:v=>`Vale ${10+v*5} pérolas`},
+  carga:{n:'Largada carregada',t:v=>`Começa com ${v*2} de carga na habilidade`}
+};
+const CUSTO=[80,160,300,500];
 const DICAS=[['escudo','Escudo','Aguenta uma pancada.'],['ima','Ímã','Puxa as pérolas por 9 segundos.'],['voo','Carona','Você sobe voando por um instante.'],['ouro','Pérola dourada','Vale 10 pérolas.']];
 const PREMIO=[20,35,60,100,150,250];

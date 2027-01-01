@@ -135,3 +135,10 @@ form button{background:#0b5cf0;color:#fff;font-weight:800;border-radius:14px;pad
 .col .rc{font-weight:800;color:#07409c}
 @media(prefers-reduced-motion:reduce){#pres{animation:none}}
 @media(max-width:340px){#inst{display:none}}
+.abas{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e6f1ff;border-radius:14px;padding:4px}
+.abas button{background:none;border-radius:11px;font-weight:800;color:#07409c}
+.abas [aria-pressed=true]{background:#0b5cf0;color:#fff}
+.pts{display:flex;gap:5px;margin-top:6px}.pts i{width:22px;height:8px;border-radius:9px;background:#fff}.pts .on{background:#ff6b2c}
+.comprar{background:#9a3d86;color:#fff;font-weight:800;font-size:14px;border-radius:12px;padding:6px 10px;flex:none}
+.comprar:disabled{background:#125c2c;cursor:default}
+.miss strong,.miss small{display:block}
