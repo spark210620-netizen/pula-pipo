@@ -191,18 +191,24 @@ blocos:{n:'Encaixa, Lili!',r:'Complete as linhas',u:'ponto',us:'pontos',d:'Arras
   demo(){const l=['........','........','.5......','.55..1..','44.3311.','4422331.','00022555','00.11155'];J.gr=l.join('').split('').map(c=>c=='.'?-1:+c);J.pe=[null,{f:this.F[9],c:2},null];J.peg={i:1,x:-20,y:165}}},
 
 /* ---------- pescaria ---------- */
-pesca:{n:'Pesca, Joca!',r:'Desça até o fundo',u:'peixe',us:'peixes',d:'Arraste para pegar os peixes. Cuidado com as águas-vivas!',df:'Leve o mouse ou use as setas',clima:'mar',ch:['joca','verde'],
-  ini(){Object.assign(J,{x:0,ob:[],dist:0,prox:H*.5,rx:0})},...arrasta,
+pesca:{n:'Pesca, Joca!',r:'Desça até o fundo',u:'metro',us:'metros',d:'Desça o mais fundo que puder. Pegue peixes e fuja das águas-vivas!',df:'Leve o mouse ou use as setas',clima:'mar',ch:['joca','verde'],
+  /* a pontuação é a profundidade (50 px = 1 m); os peixes contam à parte e cada 5 valem uma pérola */
+  ini(){Object.assign(J,{x:0,ob:[],dist:0,prox:H*.5,rx:0,px:0,pulsa:0})},...arrasta,
+  extra(){const r=J.px>(S.px||0);if(r){S.px=J.px;save()}return' Peixes: '+J.px+(r?', seu recorde!':' (recorde '+(S.px||0)+').')},
   passo(d){J.rx+=(J.x-J.rx)*(1-Math.exp(-5*d));if(!J.ini||J.morto)return;J.x=clamp(J.x+eixo()[0]*380*d,-PW/2+30,PW/2-30);const q=Math.min(1,J.dist/12000),v=mix(150,330,q);J.dist+=v*d;
     while(J.prox<J.dist+H){J.prox+=mix(112,84,q)*(.8+R()*.4);const u=R(),k=u<mix(.2,.48,q)?(R()<.6?'viva':'mina'):u>.95?'per':'peixe';J.ob.push({Y:J.prox+60,x:(R()-.5)*(PW-70),k,c:fl(R()*6),vx:k=='peixe'?(R()<.5?-1:1)*(30+R()*50):k=='viva'?(R()<.5?-1:1)*mix(0,46,q):0,f:R()*6,...(k=='per'?premio():0)})}
     const Y=H*.34;for(const o of J.ob){o.x+=o.vx*d;if(Math.abs(o.x)>PW/2-28)o.vx=-Math.sign(o.x)*Math.abs(o.vx);if(o.fim)continue;const y=o.Y-J.dist,D=Math.hypot(o.x-J.x,y-Y);
-      if(o.k=='peixe'?D<48:o.k=='per'?D<46:D<38){o.fim=1;if(o.k=='per')pegaPr(o.x,y,o);else if(o.k=='peixe'){pontoJ(J.pts+1);Som.fx('bolha');vibra(8);puff(o.x,y,7,CORES[o.c],110)}else{puff(J.x,Y,16,'#fff',220);return morreJ(o.k=='mina'?'quebra':'raio')}}}
-    J.ob=J.ob.filter(o=>!o.fim&&o.Y-J.dist>-60)},
+      if(o.k=='peixe'?D<48:o.k=='per'?D<46:D<38){o.fim=1;if(o.k=='per')pegaPr(o.x,y,o);else if(o.k=='peixe'){J.px++;J.pulsa=.25;if(J.px%5==0)perJ(o.x,y);Som.fx('bolha');vibra(8);puff(o.x,y,7,CORES[o.c],110)}else{puff(J.x,Y,16,'#fff',220);return morreJ(o.k=='mina'?'quebra':'raio')}}}
+    J.ob=J.ob.filter(o=>!o.fim&&o.Y-J.dist>-60);J.pulsa=Math.max(0,J.pulsa-d);const m=fl(J.dist/50);if(m>J.pts)pontoJ(m)},
   pinta(){const k=Math.min(1,J.dist/9000);ceuJ(mixc('#35b6ef','#0c2a74',k),mixc('#0f5fc0','#050d33',k));if(EVENTO){g.fillStyle='#0b4fae88';g.fillRect(0,0,W,H)}for(let i=0;i<22;i++)disc(g,mod(i*97,W),mod(i*131-J.dist*(.3+i%3*.15)-G.t*14,H+20)-10,2+i%4,'#ffffff22','#ffffff55',1);
+    /* régua de profundidade a cada 25 m e a marca do recorde */
+    if(!J.demo){const Y=H*.34,l=(m,c,t)=>{const y=Y+m*50-J.dist;if(y<topo()+20||y>H+20)return;g.strokeStyle=c;g.lineWidth=2;g.setLineDash([8,9]);g.beginPath();g.moveTo(M_()-PW/2,y);g.lineTo(M_()+PW/2,y);g.stroke();g.setLineDash([]);g.fillStyle=c;g.font='800 14px Nunito,sans-serif';g.textAlign='right';g.textBaseline='alphabetic';g.fillText(t,M_()+PW/2-10,y-6)};
+      for(let m=Math.max(25,Math.ceil((J.dist-Y)/1250)*25);Y+m*50-J.dist<H+20;m+=25)if(m!=J.rec0)l(m,'#ffffff66',m+' m');if(J.rec0)l(J.rec0,'#ffd257','Seu recorde: '+J.rec0+' m')}
     for(const o of J.ob){const y=o.Y-J.dist,x=M_()+o.x;if(y>H+50)continue;if(o.k=='per')pintaPr(o.x,y,o);else if(o.k=='peixe')peixe(o.x,y,22,CORES[o.c],o.vx);
       else if(o.k=='mina'){g.strokeStyle='#07143c';g.lineWidth=5;for(let a=0;a<8;a++){g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a*TAU/8)*29,y+Math.sin(a*TAU/8)*29);g.stroke()}disc(g,x,y,20,'#4a5168','#ff4f6d',2.5);oval(g,x-7,y-8,5,3.5,'#ffffff66',null,-.6);disc(g,x,y,5,Math.sin(G.t*9+o.f)>0?'#ff4f6d':'#7a1f33')}
       else{g.strokeStyle='#ffb3f2';g.lineWidth=3;g.lineCap='round';for(const a of[-13,-4,5,14]){g.beginPath();g.moveTo(x+a,y+2);g.quadraticCurveTo(x+a+Math.sin(G.t*5+a+o.f)*7,y+16,x+a+Math.sin(G.t*5+a+o.f+1)*5,y+30);g.stroke()}g.beginPath();g.arc(x,y+2,22,Math.PI,TAU);g.quadraticCurveTo(x,y+10,x-22,y+2);g.fillStyle='#e45fd0';g.fill();g.strokeStyle='#7a1f7a';g.lineWidth=2;g.stroke();for(const q of[-7,7])disc(g,x+q,y-6,3.2,'#fff');for(const q of[-7,7])disc(g,x+q,y-5.5,1.6,'#07143c')}}
-    const Y=H*.34;g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(M_()+J.rx*.6,0);g.quadraticCurveTo(M_()+J.rx,Y*.5,M_()+J.x,Y-34);g.stroke();eu(J.x,Y,.6,{ly:.8,lx:clamp((J.x-J.rx)/60,-1,1),rot:clamp((J.rx-J.x)/220,-.4,.4),tonto:J.morto});lados()},
+    const Y=H*.34;g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(M_()+J.rx*.6,0);g.quadraticCurveTo(M_()+J.rx,Y*.5,M_()+J.x,Y-34);g.stroke();eu(J.x,Y,.6,{ly:.8,lx:clamp((J.x-J.rx)/60,-1,1),rot:clamp((J.rx-J.x)/220,-.4,.4),tonto:J.morto});lados();
+    if(!J.demo){const x=PW/2-46,y=92/K,z=1+J.pulsa;g.beginPath();g.roundRect(M_()+x-34,y-15,70,30,15);g.fillStyle='#07265ccc';g.fill();peixe(x-15,y,12*z,CORES[1],1);g.fillStyle='#fff';g.font='400 18px "Lilita One",sans-serif';g.textAlign='left';g.textBaseline='middle';g.fillText(J.px,M_()+x+6,y+1)}},
   demo(){Object.assign(J,{x:0,rx:20,ob:[{Y:180,x:-95,k:'peixe',c:1,vx:1},{Y:214,x:62,k:'peixe',c:5,vx:-1},{Y:84,x:118,k:'viva',f:0},{Y:252,x:-20,k:'peixe',c:2,vx:1},{Y:246,x:-140,k:'mina',f:0}]})}},
 
 /* ---------- ritmo ---------- */

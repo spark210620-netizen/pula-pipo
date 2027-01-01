@@ -20,7 +20,7 @@ function guardaJ(){if(J.guardou)return false;J.guardou=1;const r=J.pts>(S.jg[J.i
 function morreJ(som){if(J.morto)return;J.morto=.001;treme(.35);Som.fx(som);vibra([50,40,80])}
 function fimJ(){
   const r=guardaJ(),j=JOGOS[J.id];G.modo='fim';Som.liga(S.mus,S.som);Som.abafa(1);
-  $('jT').textContent=r&&J.pts?'Novo recorde!':j.n;$('jM').textContent=J.pts;$('jR').textContent=(J.pts==1?j.u:j.us)+'. Seu recorde é '+S.jg[J.id]+'.';
+  $('jT').textContent=r&&J.pts?'Novo recorde!':j.n;$('jM').textContent=J.pts;$('jR').textContent=(J.pts==1?j.u:j.us)+'. Seu recorde é '+S.jg[J.id]+'.'+(j.extra?.()||'');
   $('jP').textContent='+'+J.per+(J.per==1?' pérola':' pérolas');telas('fimJ');if(r&&J.pts)Som.fx('recorde');
 }
 function quadroJ(d){
@@ -162,7 +162,7 @@ function hub(){
   $('hP').textContent=S.per;turma();
   {const e=EVENTO?{id:EVENTO.id}:agenda()[0],b=$('evH');b.classList.toggle('on',!!EVENTO);pintaPeca(b.querySelector('canvas'),e.id);b.querySelector('strong').textContent=EVENTOS[e.id].n;b.querySelector('small').textContent=EVENTO?(S.acs.includes(EVENTO.premio)?'Prêmio ganho!':Math.min(nEv(),META_EV)+' de '+META_EV):'Dia '+e.i.getDate()+'/'+(e.i.getMonth()+1)}
   const rec=(id,t)=>$(id).querySelector('small').textContent=t;
-  rec('lPula',S.best?'Recorde: '+S.best+' m':'');for(const id in JOGOS)rec({trav:'lTrav',voa:'lVoa'}[id]||'l_'+id,S.jg[id]?'Recorde: '+S.jg[id]:'');
+  rec('lPula',S.best?'Recorde: '+S.best+' m':'');for(const id in JOGOS)rec({trav:'lTrav',voa:'lVoa'}[id]||'l_'+id,S.jg[id]?'Recorde: '+S.jg[id]+(JOGOS[id].u=='metro'?' m':''):'');
 }
 function pintaHub(d){
   if(G.mj>0)G.mj-=d*1.9;if(G.fala>0)G.fala-=d;
