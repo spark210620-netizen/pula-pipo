@@ -390,14 +390,9 @@ function botoesSom(){SENB();for(const b of document.querySelectorAll('[data-liga
 const LIGA={mus:['Música','ligada'],som:['Efeitos','ligados'],vib:['Vibração','ligada'],fan:['Fantasma','ligado']};
 if(!navigator.vibrate)document.querySelectorAll('[data-liga=vib]').forEach(b=>b.remove());
 function bola(ch,k){const v=CHARS[ch].cores[k],on=has(ch,k),b=el('button','cor');b.setAttribute('aria-label',v.n+(on?'':', bloqueada'));b.setAttribute('aria-pressed',ch==S.ch&&k==S.cor);b.style.background=fundoCor(v);if(!on)b.append(lk());return[b,on]}
-function menu(){
-  if(G.casa=='hub')return hub();$('hud').classList.remove('mini');
-  const vinha=G.modo!='menu';G.modo='menu';volta();
-  Object.assign(G,{fx:[],tiros:[],co:[],chefe:null,ps:[],pe:[],en:[],it:[],morto:0,sq:0,esc:0,casco:0,ima:0,plana:0,morde:0,mola5:0,voo:0,zip:null,inv:0,treme:0,jet:0});if(vinha)G.cam=Math.max(G.cam,-H);
-  G.zona=0;G.mapa=mapaDe();telas('home');climaZ();Som.abafa(0);
-  const c=CHARS[S.ch],hj=hoje();
-  $('rec').textContent=S.best?'Recorde: '+S.best+' m':'Do recife até as estrelas';
-  $('banco').textContent=S.per;$('pres').hidden=S.pres.d==hoje()||!S.viu;
+/* escolha de personagem e cor: fica na central e vale para todos os jogos */
+function turma(){
+  const c=CHARS[S.ch],n=Object.keys(CHARS).filter(k=>!hasCh(k)).length;
   $('nome').textContent=c.nome;$('hab').textContent=c.hab+(nivelP(S.ch)>1?', nível '+nivelP(S.ch):'');$('hab').title=c.habT;
   $('cores').replaceChildren(...Object.keys(c.cores).sort((a,b)=>has(S.ch,b)-has(S.ch,a)).map(k=>{const[b,on]=bola(S.ch,k);b.onclick=()=>{Som.fx('toque');on?(S.cor=k,save(),menu()):abre(S.ch,k)};return b}));
   $('chars').replaceChildren(...Object.keys(CHARS).map(k=>{
@@ -405,10 +400,21 @@ function menu(){
     b.setAttribute('aria-pressed',k==S.ch);b.setAttribute('aria-label',CHARS[k].nome+(on?'':', bloqueado'));
     const q=el('canvas');q.width=171;q.height=150;retrato(q,k,cor);b.append(q,CHARS[k].nome);if(!on)b.append(lk());
     b.onclick=()=>{Som.fx('toque');on?(S.ch=k,S.cor=cor,save(),menu()):abre(k,cor)};return b}));
-  const n=Object.keys(CHARS).filter(k=>!hasCh(k)).length;
+  $('hC').classList.remove('viva');$('hC').textContent=n?`${n>1?'Mais '+n+' amigos esperam':'Mais 1 amigo espera'} por você. Desbloqueie com os brinquedos!`:'Turma completa! Ainda dá para colecionar mais cores.';
+  $('pres').hidden=S.pres.d==hoje()||!S.viu;
+}
+function menu(){
+  if(G.casa=='hub')return hub();$('hud').classList.remove('mini');
+  const vinha=G.modo!='menu';G.modo='menu';volta();
+  Object.assign(G,{fx:[],tiros:[],co:[],chefe:null,ps:[],pe:[],en:[],it:[],morto:0,sq:0,esc:0,casco:0,ima:0,plana:0,morde:0,mola5:0,voo:0,zip:null,inv:0,treme:0,jet:0});if(vinha)G.cam=Math.max(G.cam,-H);
+  G.zona=0;G.mapa=mapaDe();telas('home');climaZ();Som.abafa(0);
+  const c=CHARS[S.ch],hj=hoje();
+  $('rec').textContent=S.best?'Recorde: '+S.best+' m':'Do recife até as estrelas';
+  $('banco').textContent=S.per;
+  $('comQ').innerHTML='Com <b></b>. Habilidade: '+c.hab.toLowerCase()+(nivelP(S.ch)>1?', nível '+nivelP(S.ch):'');$('comQ').querySelector('b').textContent=c.nome;
   $('conv').classList.toggle('alvo',!!S.al);
-  $('conv').textContent=S.al?'Seu amigo subiu '+S.al.m+' m com '+CHARS[S.al.ch].art+' '+CHARS[S.al.ch].nome+'. Consegue passar?':n?`${n>1?'Mais '+n+' amigos esperam':'Mais 1 amigo espera'} por você. Desbloqueie com os brinquedos!`:'Turma completa! Ainda dá para colecionar mais cores.';
-  const ev=$('evt');ev.hidden=!EVENTO;$('conv').hidden=!!EVENTO&&!S.al;
+  $('conv').textContent=S.al?'Seu amigo subiu '+S.al.m+' m com '+CHARS[S.al.ch].art+' '+CHARS[S.al.ch].nome+'. Consegue passar?':'';
+  const ev=$('evt');ev.hidden=!EVENTO;$('conv').hidden=!S.al;
   if(EVENTO){const q=nEv(),tem=S.acs.includes(EVENTO.premio);ev.querySelector('strong').textContent='Evento: '+EVENTO.n;ev.querySelector('small').textContent=ateEv+(tem?'. Prêmio ganho!':'. '+Math.min(q,META_EV)+' de '+META_EV+' '+EVENTO.peca);
     const cv=ev.querySelector('canvas'),x=cv.getContext('2d');x.clearRect(0,0,96,96);const o=g;g=x;x.save();x.translate(48,50);x.scale(2.2,2.2);try{EVENTO.peca1()}finally{x.restore();g=o}}
   $('dia').querySelector('small').textContent=S.dia.d==hj&&S.dia.ok?'Vencido hoje':'Chegue a '+META+' m';
@@ -505,7 +511,7 @@ function pAjuda(){
 }
 /* presente diário: cresce até o sétimo dia seguido */
 const ontem=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
-function presente(){setTimeout(()=>$('conv').hidden=false);const h=hoje();if(S.pres.d==h)return;S.pres={d:h,n:S.pres.d==ontem()?S.pres.n+1:1};const v=5+5*Math.min(7,S.pres.n);S.per+=v;save();Som.fx('compra');menu();$('conv').textContent='Presente do dia: +'+v+' pérolas. Volte amanhã para ganhar '+(S.pres.n<7?'mais!':'de novo!')}
+function presente(){const h=hoje();if(S.pres.d==h)return;S.pres={d:h,n:S.pres.d==ontem()?S.pres.n+1:1};const v=5+5*Math.min(7,S.pres.n);S.per+=v;save();Som.fx('compra');menu();$('hC').classList.add('viva');$('hC').textContent='Presente do dia: +'+v+' pérolas. Volte amanhã para ganhar '+(S.pres.n<7?'mais!':'de novo!')}
 
 /* ---------- Desbloqueio ---------- */
 let alvoU=null,deOnde='menu';
@@ -563,7 +569,7 @@ $('uF').onsubmit=e=>{e.preventDefault();const r=libera($('uI').value);if(r)festa
 $('uS').onclick=()=>festa(libera(alvoU.join('-')));
 $('uT1').onclick=()=>testa(...alvoU);
 $('uUse').onclick=()=>{volta();[S.ch,S.cor]=alvoU;if(alvoU.ac)S.ac=alvoU.ac;save();menu()};
-$('uX').onclick=()=>{if(deOnde=='menu'&&$('painel').hidden)menu();else{$('unl').hidden=true;if(!$('painel').hidden&&$('pT').textContent=='Coleção'){const y=$('pC').scrollTop;pColecao();$('pC').scrollTop=y}}};
+$('uX').onclick=()=>{if((deOnde=='menu'||deOnde=='hub')&&$('painel').hidden)menu();else{$('unl').hidden=true;if(!$('painel').hidden&&$('pT').textContent=='Coleção'){const y=$('pC').scrollTop;pColecao();$('pC').scrollTop=y}}};
 $('code').onclick=()=>abre();$('bAc').onclick=pAcess;$('bMi').onclick=pMissoes;$('bCo').onclick=pColecao;$('pX').onclick=()=>{$('pM').textContent='';menu()};
 $('bMa').onclick=pMapa;$('bAj').onclick=pAjuda;$('pres').onclick=presente;
 $('play').onclick=()=>novo(0);$('evt').onclick=()=>{S.mapa=4;save();novo(0)};$('again').onclick=()=>G.treino?treina(G.treino):novo(G.dia);$('dia').onclick=()=>novo(1);

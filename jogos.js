@@ -152,7 +152,7 @@ function pintaVoa(){
 /* ---------- Central: uma prainha com o personagem e um lugar para cada jogo ---------- */
 function hub(){
   volta();G.casa='hub';G.antes=null;Object.assign(G,{modo:'hub',fx:[],mapa:0,treme:0,noite:0,tutor:null});telas('hub');Som.clima('mar');Som.abafa(0);
-  $('hP').textContent=S.per;
+  $('hP').textContent=S.per;turma();
   const rec=(id,t)=>$(id).querySelector('small').textContent=t;
   rec('lPula',S.best?'Recorde: '+S.best+' m':'');rec('lTrav',S.jg.trav?'Recorde: '+S.jg.trav:'');rec('lVoa',S.jg.voa?'Recorde: '+S.jg.voa:'');
 }
@@ -198,7 +198,8 @@ addEventListener('keydown',e=>{const a={ArrowUp:[0,1],w:[0,1],ArrowDown:[0,-1],s
   if(G.modo=='trav'&&a&&!e.repeat){e.preventDefault();andaTrav(...a)}if(G.modo=='voa'&&!e.repeat&&(e.key==' '||e.key=='ArrowUp')){e.preventDefault();nada()}});
 $('lPula').onclick=()=>{Som.fx('toque');G.casa='menu';menu()};$('lTrav').onclick=()=>iniciaJ('trav');$('lVoa').onclick=()=>iniciaJ('voa');
 $('jA').onclick=()=>iniciaJ(J.id);$('jO').onclick=hub;$('bJo').onclick=()=>{Som.fx('toque');hub()};
-for(const[n,t,f]of[['bCo','Turma',pColecao],['bAc','Lojinha',pAcess],['bMi','Missões',pMissoes],['code','Código',()=>abre()]]){const b=el('button');b.innerHTML=$(n).querySelector('svg').outerHTML;b.append(t);b.onclick=f;$('hubN').append(b)}
+$('troca').onclick=()=>{Som.fx('toque');hub()};
+for(const[n,t,f]of[['bAc','Lojinha',pAcess],['bMi','Missões',pMissoes]]){const b=el('button');b.innerHTML=$(n).querySelector('svg').outerHTML;b.append(t);b.onclick=f;$('code').before(b)}
 cartoes();
 
 /* começa só depois que todos os arquivos carregaram */
