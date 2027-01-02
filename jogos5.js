@@ -43,6 +43,12 @@ function sentado(ch,cor,x,y,s,t,o){
   }g.restore();
 }
 
+/* corpo do carrinho com quem dirige; a Ponte Maluca usa o mesmo */
+function corpoC({ar,a,va,cor,tonto}){
+    {sentado(S.ch,S.cor,-11,-7,.66,G.t,{vx:31,vy:-21,ar,cab:clamp(-a*.3-va*.05,-.3,.3)+Math.sin(G.t*9)*.012,ac:J.demo?null:S.ac,p:0,lx:.9,ly:ar?.35:.1,noite:0,tonto})}
+    g.beginPath();g.moveTo(-40,-9);g.lineTo(-36,-15);g.lineTo(-22,-14);g.lineTo(-15,-4);g.lineTo(9,-4);g.lineTo(14,-15);g.quadraticCurveTo(34,-16,41,-4);g.quadraticCurveTo(44,6,38,8);g.lineTo(-38,8);g.quadraticCurveTo(-43,2,-40,-9);g.closePath();const q=g.createLinearGradient(0,-16,0,9);q.addColorStop(0,mixc(cor,'#ffffff',.38));q.addColorStop(.45,cor);q.addColorStop(1,mixc(cor,'#050a30',.35));g.fillStyle=q;g.fill();g.strokeStyle=E0;g.lineWidth=2.2;g.lineJoin='round';g.stroke();
+    caixa(-38,1.5,76,3.6,1.5,'#ffe27a',null);disc(g,37,-3,3.8,'#fff6c8',E0,1.4);caixa(-42,-7,4,6,1.5,'#ffb52e',E0,1.2);g.strokeStyle=E0;g.lineWidth=3;g.beginPath();g.moveTo(17,-13);g.lineTo(11,-19);g.stroke();g.save();g.translate(10.5,-20);g.rotate(-.55);oval(g,0,0,2.6,7.5,null,E0,0,3.4);oval(g,0,0,2.6,7.5,null,'#6b7594',0,1.5);g.restore();
+}
 KIT.regista({
 /* ---------- carrinho no morro: acelera, freia, equilibra no ar e não deixa a gasolina acabar ---------- */
 carro:{n:'Morro Acima',r:'Acelere sem capotar',u:'metro',us:'metros',d:'Segure à direita para acelerar e à esquerda para frear. No ar, acelerar levanta a frente e frear abaixa!',df:'Seta direita acelera, esquerda freia. No ar, a direita levanta a frente e a esquerda abaixa!',clima:'floresta',ch:['zeca','verde'],
@@ -105,9 +111,7 @@ carro:{n:'Morro Acima',r:'Acelere sem capotar',u:'metro',us:'metros',d:'Segure �
     const X=this.sx(J.x),Y=this.sy(J.y);g.save();g.translate(E+X,Y);g.scale(z,z);g.rotate(J.a);
     g.strokeStyle='#39415c';g.lineWidth=5;for(const s of[-1,1]){g.beginPath();g.moveTo(s*20,0);g.lineTo(s*27,13-J.sp[s>0?1:0]);g.stroke()}
     caixa(-33,-20,7,16,3,'#39415c',E0,1.6);
-    {const ar=J.gr[0]||J.gr[1]?0:1;sentado(S.ch,S.cor,-11,-7,.66,G.t,{vx:31,vy:-21,ar,cab:clamp(-J.a*.3-J.va*.05,-.3,.3)+Math.sin(G.t*9)*.012,ac:J.demo?null:S.ac,p:0,lx:.9,ly:ar?.35:.1,noite:0,tonto:J.morto})}
-    g.beginPath();g.moveTo(-40,-9);g.lineTo(-36,-15);g.lineTo(-22,-14);g.lineTo(-15,-4);g.lineTo(9,-4);g.lineTo(14,-15);g.quadraticCurveTo(34,-16,41,-4);g.quadraticCurveTo(44,6,38,8);g.lineTo(-38,8);g.quadraticCurveTo(-43,2,-40,-9);g.closePath();const q=g.createLinearGradient(0,-16,0,9);q.addColorStop(0,'#ff8a80');q.addColorStop(.45,'#f4353f');q.addColorStop(1,'#a8182c');g.fillStyle=q;g.fill();g.strokeStyle=E0;g.lineWidth=2.2;g.lineJoin='round';g.stroke();
-    caixa(-38,1.5,76,3.6,1.5,'#ffe27a',null);disc(g,37,-3,3.8,'#fff6c8',E0,1.4);caixa(-42,-7,4,6,1.5,'#ffb52e',E0,1.2);g.strokeStyle=E0;g.lineWidth=3;g.beginPath();g.moveTo(17,-13);g.lineTo(11,-19);g.stroke();g.save();g.translate(10.5,-20);g.rotate(-.55);oval(g,0,0,2.6,7.5,null,E0,0,3.4);oval(g,0,0,2.6,7.5,null,'#6b7594',0,1.5);g.restore();
+    corpoC({ar:J.gr[0]||J.gr[1]?0:1,a:J.a,va:J.va,cor:'#f4353f',tonto:J.morto});
     if(J.pv>0&&J.gas>0&&!J.demo)for(let i=0;i<3;i++){const u=mod(G.t*3+i/3,1);disc(g,-44-u*18,4-u*5,2+u*5,'#ffffff'+['88','66','33'][fl(u*3)])}g.restore();
     for(const s of[0,1]){const[px,py]=this.pt(s?27:-27,13-J.sp[s]);this.roda(this.sx(px),this.sy(py),J.rd[s],z)}
     if(J.demo)return;
@@ -183,4 +187,5 @@ velha:{n:'Velha Maluca',r:'Faça três em linha',u:'vitória',us:'vitórias',d:'
     if(!J.demo){vidas(J.vid);if(J.mal)tx('Só 3 peças de cada: a que pisca vai sumir',E,Math.min(H-24,y0+l+40),15,'#fff',4)}lados()},
   demo(){J.riv=['caco','vermelho'];J.b=[1,-1,0,0,1,-1,0,0,1];J.or=[0,1,4,5,8];J.li={l:[0,4,8],v:1,t:1};J.fimR=1}}
 });
+globalThis.CARRO={corpo:corpoC,roda:JOGOS.carro.roda};
 })();
