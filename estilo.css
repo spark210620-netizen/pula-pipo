@@ -199,7 +199,7 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 #hub[hidden]{display:none}#hub button{pointer-events:auto}#hub header{padding-top:10px}#hub header img{height:clamp(44px,8.5vh,80px);width:auto;display:block}
 #meio{flex:1 1 84px;min-height:84px;width:100%}
 #hub h1{font:400 22px/1.1 "Lilita One",sans-serif;color:#07265c;width:100%;max-width:440px;padding:0 18px;margin:0 0 8px}
-#cena{width:100%;max-width:440px;display:grid;gap:10px;padding:0 12px 12px}
+.cena{width:100%;max-width:440px;display:grid;gap:10px;padding:0 12px 12px}
 .cj{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border-radius:20px;padding:0 12px 0 0;overflow:hidden;box-shadow:0 4px 0 #b9823a66;height:clamp(64px,10.8vh,104px);width:100%;min-width:0}
 .cj canvas{height:100%;width:36%;flex:none;object-fit:cover;display:block}
 .cj span{flex:1;min-width:0;display:grid;gap:3px;justify-items:start}
@@ -209,7 +209,7 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 .cj:active{transform:translateY(3px);box-shadow:none}.cj:focus-visible{outline:4px solid #0b5cf0;outline-offset:2px}
 @media(max-width:380px){.cj strong{font-size:17px}}
 @media(max-width:350px){.cj{gap:9px;padding-right:9px}.cj canvas{width:36%}.cj strong{font-size:17px}.ir{width:34px;height:34px}}
-@media(min-width:800px){#hub h1{max-width:980px;text-align:center;font-size:28px}#cena{max-width:980px;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:22px}.cj{height:auto;flex-direction:column;align-items:stretch;gap:0;padding:0 0 14px;position:relative}.cj canvas{width:100%;height:clamp(120px,26vh,220px)}.cj span{padding:12px 64px 0 16px;align-content:start}.ir{position:absolute;right:14px;bottom:20px}}
+@media(min-width:800px){#hub h1{max-width:980px;text-align:center;font-size:28px}.cena{max-width:980px;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:22px}.cj{height:auto;flex-direction:column;align-items:stretch;gap:0;padding:0 0 14px;position:relative}.cj canvas{width:100%;height:clamp(120px,26vh,220px)}.cj span{padding:12px 64px 0 16px;align-content:start}.ir{position:absolute;right:14px;bottom:20px}}
 #hubN{grid-template-columns:repeat(4,1fr);width:100%;max-width:440px;background:#fff;border-radius:22px 22px 0 0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));pointer-events:auto}
 #bJo{position:absolute;top:114px;left:12px;width:48px;height:48px;border-radius:50%;background:#07265ccc;padding:0;display:grid;place-items:center}#bJo svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #hud.mini #ink,#hud.mini .trilho{display:none}
@@ -221,7 +221,7 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 .com{display:flex;align-items:center;justify-content:space-between;gap:10px}#comQ{font-size:15px;line-height:1.25}#troca{background:#e6f1ff;color:#07409c;font-weight:800;border-radius:99px;padding:6px 18px}
 @media(max-height:900px),(max-width:500px){#hC{display:none}#hC.viva{display:block}}
 @media(max-height:780px){#hub h1{font-size:19px;margin-bottom:6px}}
-@media(max-height:700px){#hub h1,.cj em{display:none}#cena{gap:7px;padding-bottom:8px}#quem{gap:6px;padding:8px 10px;margin-bottom:8px}#quem .who h2{font-size:20px}#quem .ch{font-size:13px;padding:2px 0 4px}#quem .ch canvas{max-height:42px;object-fit:contain}#hub header{padding-top:6px}}
+@media(max-height:700px){#hub h1,.cj em{display:none}.cena{gap:7px;padding-bottom:8px}#quem{gap:6px;padding:8px 10px;margin-bottom:8px}#quem .who h2{font-size:20px}#quem .ch{font-size:13px;padding:2px 0 4px}#quem .ch canvas{max-height:42px;object-fit:contain}#hub header{padding-top:6px}}
 @media(max-height:600px){#hub header img{height:38px}.cj{height:56px}.ir{width:36px;height:36px}#meio{min-height:76px}}
 @media(min-width:800px){#quem{max-width:560px}}
 @media(min-width:800px) and (max-height:900px){.cj canvas{height:clamp(84px,17vh,160px)}}
@@ -237,7 +237,7 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 /* central com muitos jogos: rola para baixo, em duas colunas no celular */
 #hub{overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:none;justify-content:flex-start}#hub::-webkit-scrollbar{display:none}
 #hub #meio{flex:none;height:clamp(92px,18vh,168px);min-height:0}#hub h1{display:block;flex:none}
-#hub #cena{grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 18px}
+#hub .cena{grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 18px}
 #hub .cj{position:relative;display:block;height:auto;padding:0 0 10px;text-align:left}#hub .cj canvas{width:100%;height:auto;aspect-ratio:8/5}
 #hub .cj span{padding:8px 10px 0;display:grid;gap:3px}#hub .cj strong{font-size:17px}#hub .cj em{display:block;font-size:13px}
 #hub .cj .ir{position:absolute;right:8px;top:calc((50vw - 17px)*.625 - 20px);bottom:auto;width:38px;height:38px}
@@ -245,7 +245,7 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 #hubN{position:sticky;bottom:0;margin-top:auto;z-index:2;box-shadow:0 -3px 14px #07265c26}
 @media(min-width:440px){#hub .cj .ir{top:112px}}
 @media(max-width:350px){#hub .cj strong{font-size:15px}#hub #lPula strong{font-size:18px}}
-@media(min-width:800px){#hub #cena{grid-template-columns:repeat(4,1fr);gap:16px}#hub .cj .ir{top:118px}#hub #lPula{grid-column:span 2}#hub #lPula canvas{width:52%;height:100%;aspect-ratio:auto}#hub #lPula strong{font-size:26px}}
+@media(min-width:800px){#hub .cena{grid-template-columns:repeat(4,1fr);gap:16px}#hub .cj .ir{top:118px}#hub #lPula{grid-column:span 2}#hub #lPula canvas{width:52%;height:100%;aspect-ratio:auto}#hub #lPula strong{font-size:26px}}
 #hub .cj{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;overflow:hidden}#hub .cj canvas{flex:none;object-fit:cover;min-width:0}#hub .cj small:empty{display:none}#hub .cj small{justify-self:start;white-space:nowrap}
 #hub #lPula{flex-direction:row;align-items:center;min-height:104px}#hub #lPula canvas{align-self:stretch;height:auto;min-height:104px;aspect-ratio:auto}
 @media(max-width:350px){#hub #lPula em{display:none}}
@@ -264,3 +264,16 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 .musicas{display:grid;gap:8px}.musica{display:flex;gap:12px;align-items:center;text-align:left;background:#e6f1ff;border-radius:16px;padding:8px 12px;color:#07265c}.musica canvas{width:64px;height:64px;flex:none}.musica span{display:block}.musica strong{display:block;font-size:17px}.musica small{display:block;font-size:13px}.musica[aria-pressed=true]{box-shadow:inset 0 0 0 3px #0b5cf0}
 .ajuste{display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px}.ajuste span{flex:1}.ajuste b{min-width:62px;text-align:center}.ajuste .alt{width:46px;flex:none}
 .placarD{display:flex;justify-content:center;gap:18px;margin:8px 0}.placarD span{display:grid;font-size:13px}.placarD b{font:400 24px "Lilita One",sans-serif}
+
+/* tela principal em seções, com o chão aparecendo entre elas */
+#hub .vao{flex:none;width:100%;max-width:440px;height:190px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:none}
+#hub #v0{height:auto}#hub .vao h1{width:100%;margin:0 0 10px;font-size:24px}#hub #v0 h1{margin-bottom:6px}
+#hub .vao:not(#v0) h1{color:#fff;text-align:center;text-shadow:0 2px 0 #07143c,0 0 10px #07143caa}
+#pulos{display:flex;gap:7px;width:100%;padding:0 12px 10px}#hub #pulos button{flex:1;min-width:0;min-height:40px;padding:0 4px;border-radius:99px;background:#fffc;color:#07265c;font:800 14px Nunito,sans-serif;box-shadow:0 2px 0 #b9823a66}
+#hub .cj .ir,#hub .cj .ir{position:static;order:1;align-self:flex-end;margin:-26px 8px -12px 0;z-index:1}#hub .cj canvas{order:0}#hub .cj span{order:2}
+#hub #lPula .ir{order:3;align-self:center;margin:0}#hub #l_ritmo{grid-column:1/-1}#hub #l_ritmo canvas{aspect-ratio:16/7}
+#hub #hubN{margin-top:26px}
+@media(max-width:350px){#hub #pulos button{font-size:12.5px}}
+@media(min-width:800px){#hub .vao{max-width:980px;height:230px}#hub .vao h1{font-size:30px}#pulos{max-width:520px}#hub .cena.sec3{grid-template-columns:repeat(3,1fr)}#hub #l_ritmo{grid-column:span 2}#hub #l_ritmo canvas{aspect-ratio:auto;height:0;flex:1 0 auto;min-height:150px}}
+@media(prefers-reduced-motion:no-preference){#hub{scroll-behavior:smooth}}
+#hub .cj{scroll-margin:20px 0 110px}

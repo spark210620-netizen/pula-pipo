@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#1fb0ec">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Turma Spark">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
-<link rel="stylesheet" href="estilo.css?v=46">
+<link rel="stylesheet" href="estilo.css?v=47">
 </head>
 <body>
 <canvas id="c" aria-label="Área do jogo"></canvas>
@@ -29,8 +29,11 @@
     <div id="chars" aria-label="Personagens"></div>
     <p id="hC" aria-live="polite"></p>
   </section>
-  <h1>Escolha um jogo</h1>
-  <div id="cena"><button class="cj" id="lPula"><canvas width="400" height="300"></canvas><span><strong>Pulo Estelar</strong><em>Pule até o espaço</em><small></small></span><i class="ir"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></button><button class="cj" id="lTrav"><canvas width="400" height="300"></canvas><span><strong>Travessia Maluca</strong><em>Cruze ruas e rios</em><small></small></span><i class="ir"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></button><button class="cj" id="lVoa"><canvas width="400" height="300"></canvas><span><strong>Aperto no Recife</strong><em>Passe entre os corais</em><small></small></span><i class="ir"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></button></div>
+  <div class="vao" id="v0"><h1>Escolha um jogo</h1><div id="pulos"><button>Aventura</button><button>Reflexo</button><button>Pensar</button><button>Festa</button></div></div>
+  <div class="cena" id="cena"><button class="cj" id="lPula"><canvas width="400" height="300"></canvas><span><strong>Pulo Estelar</strong><em>Pule até o espaço</em><small></small></span><i class="ir"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></button><button class="cj" id="lTrav"><canvas width="400" height="300"></canvas><span><strong>Travessia Maluca</strong><em>Cruze ruas e rios</em><small></small></span><i class="ir"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></button><button class="cj" id="lVoa"><canvas width="400" height="300"></canvas><span><strong>Aperto no Recife</strong><em>Passe entre os corais</em><small></small></span><i class="ir"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></button></div>
+  <div class="vao" id="v1"><h1>Reflexo rápido</h1></div><div class="cena sec3" id="cena1"></div>
+  <div class="vao" id="v2"><h1>Para pensar</h1></div><div class="cena sec3" id="cena2"></div>
+  <div class="vao" id="v3"><h1>Hora da festa</h1></div><div class="cena sec3" id="cena3"></div>
   <nav id="hubN"><button id="bCo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Coleção</button><button id="code"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8h3v3H8zM14 14h2v2h-2zM14 8h2M8 15h2"/></svg>Código</button></nav>
 </div>
 
@@ -100,6 +103,6 @@
 <div class="ov" id="foto" hidden><div class="card"><h2>Foto do salto</h2><canvas id="fC" hidden></canvas><img id="fI" alt="Imagem com o resultado da partida"><p id="fH"></p><button class="go" id="fS" hidden>Compartilhar</button><button class="alt" id="fX">Fechar</button></div></div>
 
 <div id="gira"><p>Vire o celular em pé para jogar</p></div>
-<script src="dados.js?v=46"></script><script src="arte.js?v=46"></script><script src="corpo3d.js?v=46"></script><script src="som.js?v=46"></script><script src="cenario.js?v=46"></script><script src="mundos.js?v=46"></script><script src="eventos.js?v=46"></script><script src="musicas.js?v=46"></script><script src="show.js?v=46"></script><script src="jogo.js?v=46"></script><script src="corrida.js?v=46"></script><script src="mar3d.js?v=46"></script><script src="mar.js?v=46"></script><script src="jogos.js?v=46"></script><script src="jardim.js?v=46"></script><script src="jogos2.js?v=46"></script>
+<script src="dados.js?v=47"></script><script src="arte.js?v=47"></script><script src="corpo3d.js?v=47"></script><script src="som.js?v=47"></script><script src="cenario.js?v=47"></script><script src="mundos.js?v=47"></script><script src="eventos.js?v=47"></script><script src="musicas.js?v=47"></script><script src="show.js?v=47"></script><script src="jogo.js?v=47"></script><script src="corrida.js?v=47"></script><script src="mar3d.js?v=47"></script><script src="mar.js?v=47"></script><script src="jogos.js?v=47"></script><script src="jardim.js?v=47"></script><script src="solo.js?v=47"></script><script src="jogos2.js?v=47"></script><script src="jogos3.js?v=47"></script><script src="jogos4.js?v=47"></script><script src="inicio.js?v=47"></script>
 </body>
 </html>
