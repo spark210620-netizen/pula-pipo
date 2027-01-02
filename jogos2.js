@@ -33,28 +33,36 @@ const arrasta={move(x,y,dx){J.x=clamp(J.x+dx*1.25,-PW/2+30,PW/2-30)},mouse(x){J.
 const novos={
 /* ---------- corrida em três faixas ---------- */
 corre:{n:'Corre, Leco!',r:'Pule, role e desvie',u:'metro',us:'metros',d:'Deslize para os lados, para cima e para baixo',df:'Setas: desviar, pular e rolar',clima:'floresta',ch:['leco','verde'],
-  ini(){Object.assign(J,{l:0,x:0,y:0,vy:0,rola:0,ag:0,fase:0,zc:null,zt:null,dist:0,ob:[],prox:800})},
-  dir(dx,dy){if(dy<0){if(J.y<=0){J.vy=620;J.y=.1;J.rola=0;Som.fx('pulo',S.ch)}}else if(dy>0){J.rola=.62;if(J.y>0)J.vy=-900;Som.fx('vento')}else{J.l=clamp(J.l+dx,-1,1);Som.fx('toque')}},
-  passo(d){if(J.morto)return;const q=Math.min(1,J.dist/15000),v=mix(330,680,q),pe=Math.sign(Math.sin(J.fase));
+  /* dificuldade por distância, cenário a cenário até a Lua: [metros, velocidade, segundos entre obstáculos, quantidade, chance de bloco que troca de pista] */
+  RITMO:[[0,400,1.12,.45,0],[100,520,1,.52,0],[250,630,.93,.58,0],[450,740,.85,.65,.12],[700,850,.78,.7,.22],[1000,960,.73,.75,.32],[1350,1070,.69,.79,.4],[1750,1180,.65,.83,.48],[2200,1350,.58,.9,.62],[3200,1540,.52,.94,.75]],
+  ritmo(m){const T=this.RITMO;let i=0;while(i<T.length-2&&m>=T[i+1][0])i++;const k=clamp((m-T[i][0])/(T[i+1][0]-T[i][0]),0,1);return T[i].map((v,j)=>mix(v,T[i+1][j],k))},
+  ini(){Object.assign(J,{l:0,x:0,y:0,vy:0,rola:0,ag:0,fase:0,zc:null,zt:null,dist:0,ob:[],prox:800,quer:0})},
+  dir(dx,dy){if(dy<0){if(J.y<=0)this.pula();else J.quer=.16}else if(dy>0){J.quer=0;J.rola=.62;if(J.y>0)J.vy=-900;Som.fx('vento')}else{J.l=clamp(J.l+dx,-1,1);Som.fx('toque')}},
+  /* quanto mais rápida a corrida, mais ligeiro o pulo (mesma altura) */
+  leve(){return mix(1,1.35,clamp((J.dist/50-700)/2000,0,1))},
+  pula(){J.vy=620*this.leve();J.y=.1;J.rola=J.quer=0;Som.fx('pulo',S.ch)},
+  passo(d){if(J.morto)return;const[,v,esp,qt,mv]=this.ritmo(J.dist/50),pe=Math.sign(Math.sin(J.fase));
     J.fase+=d*(J.ini?9+v/52:9);J.ag+=((J.rola>.1&&J.y<=0?1:0)-J.ag)*(1-Math.exp(-20*d));if(!J.ini)return;
     /* poeirinha a cada passada */if(J.y<=0&&Math.sign(Math.sin(J.fase))!=pe)puff(J.x*PW*.27+pe*9,H*.8,J.ag>.5?4:2,'#fff3d6',55);J.dist+=v*d;J.x+=(J.l-J.x)*(1-Math.exp(-16*d));J.rola=Math.max(0,J.rola-d);
-    if(J.y>0){J.vy-=2000*d;J.y=Math.max(0,J.y+J.vy*d)}
-    while(J.prox<J.dist+1500){let f=[0,1,2].map(()=>R()<mix(.4,.72,q)?sorteia(['pula','rola','muro','muro']):0);if(f.every(k=>k=='muro'))f[fl(R()*3)]=0;if(f.every(k=>!k))f[fl(R()*3)]='muro';
-      f.forEach((k,i)=>k&&J.ob.push({Z:J.prox,l:i-1,k,c:fl(R()*3)}));const gap=v*mix(1.25,.98,q);if(R()<.55){const l=fl(R()*3)-1,p=premio();J.ob.push({Z:J.prox+gap*.5,l,k:'per',...p})}J.prox+=gap}
+    J.quer=Math.max(0,J.quer-d);if(J.y>0){J.vy-=2000*this.leve()**2*d;J.y=Math.max(0,J.y+J.vy*d);if(!J.y&&J.quer)this.pula()}
+    for(const o of J.ob)if(o.vai!=null){/* troca de pista lá na frente e para bem antes de chegar */const k=clamp((1.5-(o.Z-J.dist)/v)/.6,0,1);o.l=mix(o.de,o.vai,k*k*(3-2*k))}
+    while(J.prox<J.dist+2400){let f=[0,1,2].map(()=>R()<qt?sorteia(['pula','rola','muro','muro']):0);if(f.every(k=>k=='muro'))f[fl(R()*3)]=0;if(f.every(k=>!k))f[fl(R()*3)]='muro';
+      f.forEach((k,i)=>k&&J.ob.push({Z:J.prox,l:i-1,k,c:fl(R()*3)}));
+      if(R()<mv){const c=J.ob.filter(o=>o.Z==J.prox&&o.k=='muro').flatMap(o=>[-1,1].map(s=>[o,o.l+s])).filter(([o,l])=>Math.abs(l)<2&&!f[l+1]);if(c.length){const[o,l]=sorteia(c);o.vai=o.l;o.de=o.l=l}}const gap=v*esp;if(R()<.55){const l=fl(R()*3)-1,p=premio();J.ob.push({Z:J.prox+gap*.5,l,k:'per',...p})}J.prox+=gap}
     for(const o of J.ob){const z=o.Z-J.dist;if(o.fim||Math.abs(z)>20||Math.abs(J.x-o.l)>.52)continue;
       if(o.k=='per'){if(J.y<70){o.fim=1;pegaPr(J.x*PW*.27,H*.8-40,o)}}else if(o.k=='muro'||o.k=='pula'&&J.y<24||o.k=='rola'&&!(J.rola>0)){puff(J.x*PW*.27,H*.8-30,14,'#fff',200);return morreJ('dor')}}
     J.ob=J.ob.filter(o=>o.Z>J.dist-130&&!(o.fim&&o.k=='per'));const m=fl(J.dist/50);if(m>J.pts){const a=CORRIDA.idx(J.pts),b=CORRIDA.idx(m);if(a!=b){aviso(CORRIDA.em(m*50).n);Som.fx('zona')}pontoJ(m)}},
   pinta(){const Yh=H*.36,Yg=H*.8,LW=PW*.27,E=M_(),s=z=>230/(z+230),Y=z=>Yh+(Yg-Yh)*s(z);
     const l=CORRIDA.cena({E,LW,Yh,Yg,s,Y});for(const o of J.ob)l.push({...o,z:o.Z-J.dist});
     l.push({z:0,k:'eu'});l.sort((a,b)=>b.z-a.z);
-    for(const o of l){if(o.z<-140||o.z>1400)continue;const k=s(o.z),x=E+(o.l||0)*LW*k,y=Y(o.z);
+    for(const o of l){if(o.z<-140||o.z>2200)continue;const k=s(o.z),x=E+(o.l||0)*LW*k,y=Y(o.z);
       if(o.k=='eu'){const ar=J.y>0,bal=ar?0:Math.abs(Math.sin(J.fase))*3*(1-J.ag);oval(g,E+J.x*LW,Yg+3,(ar?24:30)+J.ag*8,7,'#0004');eu(J.x*LW,Yg-21-J.y-bal,.64,{costas:1,corre:{f:J.fase,ag:J.ag,ar},p:0,ly:-.25-J.ag*.3,rot:(J.l-J.x)*.3,tonto:J.morto});continue}
       g.save();g.translate(x,y);g.scale(k,k);g.lineWidth=2.5;const w=LW*.84;
       const zn=o.Z!=null?CORRIDA.em(o.Z):0;if(o.k=='deco')CORRIDA.poe(o.n,o.v)
       else if(o.k=='per'){if(o.ev)pecaD(0,-26);else g.drawImage(perolaS(0),-16,-42,32,32)}
       else if(o.k=='pula'){oval(g,0,0,w*.52,7,'#0004');caixa(-w/2,-26,w,24,12,zn.t[0],zn.t[1]);oval(g,w/2-9,-14,7,11,zn.t[2],zn.t[1],0,1.5);g.strokeStyle=esc(zn.t[0],.25);g.beginPath();g.moveTo(-w*.36,-17);g.lineTo(w*.28,-17);g.stroke()}
       else if(o.k=='rola'){for(const q of[-1,1])caixa(q*w*.46-5,-118,10,118,4,'#dfe6f5');caixa(-w/2,-122,w,66,10,'#ff5f6d');g.fillStyle='#fff';for(let i=0;i<3;i++)poli(g,[[-22+i*22-8,-98],[-22+i*22+8,-98],[-22+i*22,-82]],'#fff')}
-      else{oval(g,0,0,w*.54,9,'#0004');caixa(-w/2,-92,w,92,18,zn.m[o.c]);oval(g,-w*.2,-70,w*.16,9,'#ffffff44');disc(g,w*.18,-34,8,'#00000022');disc(g,-w*.12,-22,5,'#00000022')}
+      else{oval(g,0,0,w*.54,9,'#0004');caixa(-w/2,-92,w,92,18,zn.m[o.c]);if(o.vai!=null){const u=o.vai-o.de;for(const q of[-1,1])poli(g,[[q*16-u*9,-66],[q*16+u*9,-52],[q*16-u*9,-38]],'#ffe14d','#07143c',2.5)}oval(g,-w*.2,-70,w*.16,9,'#ffffff44');disc(g,w*.18,-34,8,'#00000022');disc(g,-w*.12,-22,5,'#00000022')}
       g.restore()}},
   demo(){Object.assign(J,{x:0,l:0,y:34,ag:0,fase:0,zc:null,zt:null,dist:0,ob:[{Z:95,l:1,k:'muro',c:1},{Z:40,l:0,k:'pula'},{Z:330,l:-1,k:'rola'},{Z:150,l:-1,k:'per'},{Z:620,l:1,k:'pula'}]})}},
 
