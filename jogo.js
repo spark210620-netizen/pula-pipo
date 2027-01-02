@@ -600,7 +600,8 @@ $('sair').onclick=()=>{if(G.antes){guardaJ();return hub()}larga();G.forca=0;menu
 $('rei').onclick=()=>{if(G.antes){guardaJ();return iniciaJ(G.antes)}larga();last=performance.now();const t=G.tst;G.tst=null;G.treino?treina(G.treino):novo(G.dia,t)};
 $('chS').onclick=continua;$('chN').onclick=fim;
 const pausa=()=>{if(G.modo=='jogo'||ehMini(G.modo)){G.antes=ehMini(G.modo)?G.modo:null;JOGOS[G.antes]?.parou?.();G.modo='pausa';Som.abafa(1);telas('hud','pausa')}};
-$('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo=G.antes||'jogo';Som.abafa(0);telas('hud');JOGOS[G.antes]?.voltou?.()};
+/* pausa ao encostar: logo depois de deslizar, o navegador pode engolir o clique */
+const pausa1=()=>{if(G.modo!='pausa')pausa()};$('pau').onpointerdown=e=>{if(!e.button)pausa1()};$('pau').onclick=pausa1;$('cont').onclick=()=>{last=performance.now();G.modo=G.antes||'jogo';Som.abafa(0);telas('hud');JOGOS[G.antes]?.voltou?.()};
 /* um toque cala música e efeitos; o próximo devolve como estava */
 $('mudo').onclick=()=>{$('volH').hidden=!$('volH').hidden;Som.fx('toque')};
 $('volM').onclick=()=>{if(semSom()){religa();if(!S.vol)S.vol=.5}else{S.sm=[S.mus,S.som];S.mus=S.som=false}save();aplicaSom();Som.fx('toque')};
