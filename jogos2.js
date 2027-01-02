@@ -47,7 +47,7 @@ corre:{n:'Corre, Leco!',r:'Pule, role e desvie',u:'metro',us:'metros',d:'Deslize
     const l=CORRIDA.cena({E,LW,Yh,Yg,s,Y});for(const o of J.ob)l.push({...o,z:o.Z-J.dist});
     l.push({z:0,k:'eu'});l.sort((a,b)=>b.z-a.z);
     for(const o of l){if(o.z<-140||o.z>1400)continue;const k=s(o.z),x=E+(o.l||0)*LW*k,y=Y(o.z);
-      if(o.k=='eu'){const ar=J.y>0,bal=ar?0:Math.abs(Math.sin(J.fase))*3*(1-J.ag);oval(g,E+J.x*LW,Yg+3,(ar?24:30)+J.ag*8,7,'#0004');eu(J.x*LW,Yg-21-J.y-bal,.64,{corre:{f:J.fase,ag:J.ag,ar},p:0,ly:-.25-J.ag*.3,rot:(J.l-J.x)*.3,tonto:J.morto});continue}
+      if(o.k=='eu'){const ar=J.y>0,bal=ar?0:Math.abs(Math.sin(J.fase))*3*(1-J.ag);oval(g,E+J.x*LW,Yg+3,(ar?24:30)+J.ag*8,7,'#0004');eu(J.x*LW,Yg-21-J.y-bal,.64,{costas:1,corre:{f:J.fase,ag:J.ag,ar},p:0,ly:-.25-J.ag*.3,rot:(J.l-J.x)*.3,tonto:J.morto});continue}
       g.save();g.translate(x,y);g.scale(k,k);g.lineWidth=2.5;const w=LW*.84;
       const zn=o.Z!=null?CORRIDA.em(o.Z):0;if(o.k=='deco')CORRIDA.poe(o.n,o.v)
       else if(o.k=='per'){if(o.ev)pecaD(0,-26);else g.drawImage(perolaS(0),-16,-42,32,32)}
