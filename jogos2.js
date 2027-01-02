@@ -78,15 +78,16 @@ torre:{n:'Empilha, Pipo!',r:'Solte na hora certa',u:'andar',us:'andares',d:'Toqu
 /* ---------- crescer comendo ---------- */
 come:{n:'Cresce, Joca!',r:'Coma os menores',u:'bocada',us:'bocadas',d:'Arraste para nadar. Coma os menores e fuja do círculo vermelho!',df:'Leve o mouse ou use as setas. Coma os menores!',clima:'mar',ch:['joca','verde'],
   /* J.r é metade do comprimento em cm; nv = maior bicho que ele já consegue comer */
-  ini(){Object.assign(J,{px:0,py:0,r:6,zo:4,vx:0,vy:0,ax:0,ay:0,os:[],ang:0,vira:1,lado:1,nhac:0,sumiu:0,nv:OCEANO.nivel(12),era:0,ev:0,et:-9,qb:0,aro:0});for(let i=0;i<16;i++)this.nasce(1)},
+  ini(){Object.assign(J,{px:0,py:0,r:6,zo:4,vx:0,vy:0,ax:0,ay:0,os:[],giro:.42,incl:0,lado:1,nhac:0,sumiu:0,nv:OCEANO.nivel(12),era:0,ev:0,et:-9,qb:0,aro:0});for(let i=0;i<16;i++)this.nasce(1)},
   nasce(perto){const a=R()*TAU,vw=Math.hypot(W,H)/2/J.zo,D=perto?vw*(.35+R()*.6):vw*(1.05+R()*.3),q=Math.min(1,J.pts/70),mau=!perto&&R()<mix(.26,.48,q),u=R(),i=mau?J.nv+(R()<mix(.12,.35,q)?2:1):Math.max(0,J.nv-(u<.4?0:u<.8?1:2)),per=!mau&&R()<.08;
     J.os.push({x:J.px+Math.cos(a)*D,y:J.py+Math.sin(a)*D,i,r:per?J.r*.5:OCEANO.tam(i)/2,a:R()*TAU,v:(26+R()*46)/J.zo,c:fl(R()*6),...(per?{per:1,...premio()}:0)})},
   move(x,y){J.ax=x;J.ay=y-H/2},mouse(x,y){J.ax=x;J.ay=y-H/2},desce(x,y){J.ax=x;J.ay=y-H/2},
   passo(d){if(!J.ini)return;const[ex,ey]=eixo();if(ex||ey){J.ax=ex*90;J.ay=ey*90}J.nhac=Math.max(0,J.nhac-d);J.aro=Math.max(0,J.aro-d);
     if(!J.morto){const m=Math.hypot(J.ax,J.ay),v=m<8?0:Math.min(1,m/60)*165/J.zo,k=1-Math.exp(-7*d);J.vx+=((m?J.ax/m*v:0)-J.vx)*k;J.vy+=((m?J.ay/m*v:0)-J.vy)*k;J.px+=J.vx*d;J.py+=J.vy*d;
       /* o corpo inteiro aponta para onde ele nada */
-      if(Math.hypot(J.vx,J.vy)*J.zo>14){const b=Math.atan2(J.vy,J.vx),e=Math.atan2(Math.sin(b-J.ang),Math.cos(b-J.ang));J.ang+=e*(1-Math.exp(-11*d))}
-      const c=Math.cos(J.ang);if(c*J.lado<-.12)J.lado=-J.lado;J.vira+=(J.lado-J.vira)*(1-Math.exp(-18*d))}
+      if(Math.hypot(J.vx,J.vy)*J.zo>14){const v=Math.hypot(J.vx,J.vy);if(J.vx*J.lado<-.12*v)J.lado=-J.lado;J.incl+=(clamp(Math.atan2(J.vy,Math.abs(J.vx)),-1.4,1.4)-J.incl)*(1-Math.exp(-10*d))}
+      /* vira passando de frente para nós, em pouco menos de meio segundo */
+      const e=(J.lado>0?.42:Math.PI-.42)-J.giro;J.giro+=Math.sign(e)*Math.min(Math.abs(e)*(1-Math.exp(-11*d)),7.5*d)}
     /* a câmera só se afasta quando muda de mar: dentro de cada um, ele cresce na tela */
     const zA=24*J.r*2/OCEANO.ini(J.era)/J.r;J.zo+=(zA-J.zo)*(1-Math.exp(-2.4*d));const lim=Math.hypot(W,H)/2/J.zo*1.5;
     for(const o of J.os){const dx=J.px-o.x,dy=J.py-o.y,D=Math.hypot(dx,dy),mau=o.i>J.nv;if(o.per)continue;if(!J.morto&&mau&&D<(o.r+J.r)*2.6){const b=Math.atan2(dy,dx);o.a+=Math.sin(b-o.a)*1.5*d}else o.a+=Math.sin(G.t+o.c)*.5*d;o.x+=Math.cos(o.a)*o.v*d;o.y+=Math.sin(o.a)*o.v*d;
@@ -99,10 +100,9 @@ come:{n:'Cresce, Joca!',r:'Coma os menores',u:'bocada',us:'bocadas',d:'Arraste p
   pinta(){OCEANO.fundo();
     const l=J.os.slice().sort((a,b)=>a.r-b.r);for(const o of l){const x=(o.x-J.px)*J.zo,y=H/2+(o.y-J.py)*J.zo,r=o.r*J.zo;if(Math.abs(x)>W/2+r*1.3||y<-r*1.3||y>H+r*1.3)continue;if(o.per)pintaPr(x,y,o);else OCEANO.bicho(o.i,M_()+x,y,r,o.a,o.i>J.nv)}
     if(J.aro>0){const q=1-J.aro/.7;g.globalAlpha=1-q;disc(g,M_(),H/2,J.r*J.zo*(1+q*1.6),null,'#ffe27a',6*(1-q)+1);g.globalAlpha=1}
-    /* vistos de cima só giram; os de lado também viram, para não nadar de cabeça para baixo */
-    if(!J.sumiu){const z=J.r*J.zo/40*(1+J.nhac*.9),cima=['leco','lili','joca'].includes(S.ch);g.save();g.translate(M_(),H/2);g.rotate(J.ang);g.scale(z,z*(cima?1:J.vira));boneco(g,S.ch,S.cor,0,0,1,G.t,{nado:1,cima,ac:J.demo?null:S.ac,p:J.nhac>0?.8:0,lx:.7,ly:0,noite:0});g.restore()}
+    if(!J.sumiu){boneco3(g,S.ch,S.cor,M_(),H/2,J.r*J.zo/40*(1+J.nhac*.9),G.t,{giro:J.giro,incl:J.incl,ac:J.demo?null:S.ac,p:J.nhac>0?.8:0})}
     if(!J.demo)OCEANO.barra(J.r*2,topo()+4)},
-  demo(){Object.assign(J,{px:0,py:0,r:46,zo:1,nv:5,era:1,ev:1,et:-9,ang:.12,vira:1,lado:1,nhac:0,aro:0,sumiu:0,os:[{x:-136,y:-66,i:1,r:24,a:0,c:1},{x:108,y:80,i:4,r:25,a:.2,c:3},{x:-112,y:86,i:3,r:25,a:.2,c:5},{x:128,y:-62,i:9,r:58,a:3.1,c:0}]})}},
+  demo(){Object.assign(J,{px:0,py:0,r:46,zo:1,nv:5,era:1,ev:1,et:-9,giro:.42,incl:.12,lado:1,nhac:0,aro:0,sumiu:0,os:[{x:-136,y:-66,i:1,r:24,a:0,c:1},{x:108,y:80,i:4,r:25,a:.2,c:3},{x:-112,y:86,i:3,r:25,a:.2,c:5},{x:128,y:-62,i:9,r:58,a:3.1,c:0}]})}},
 
 /* ---------- fila de filhotes ---------- */
 cobra:{n:'Estica, Lili!',r:'Coma e estique o rabo',u:'ração',us:'rações',d:'Deslize para virar. Coma para esticar o rabo!',df:'Use as setas para virar',clima:'floresta',ch:['lili','verde'],
