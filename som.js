@@ -1,6 +1,6 @@
 /* Música e efeitos feitos na hora com Web Audio, sem arquivos */
 const Som=(()=>{
-  let ac,mst,mus,fx,ruido,tm,prox=0,passo=0,clima='mar',ligM=true,ligS=true,toca=false,abafa,geral,volume=.36;
+  let ac,mst,mus,fx,ruido,tm,prox=0,passo=0,clima='mar',ligM=true,ligS=true,toca=false,abafa,geral,mot,volume=.36;
   const hz=n=>440*2**((n-69)/12);
   function abre(){
     if(ac){if(ac.state!='running')ac.resume().catch(()=>{});return}
@@ -118,6 +118,9 @@ const Som=(()=>{
     agora(){return no&&ac.state=='running'?ac.currentTime-t0+p0-(ac.outputLatency||ac.baseLatency||0):null}}})();
   return{abre,faixa,
     fx(n,a){if(ligS&&ac&&ac.state=='running')try{E[n](ac.currentTime+.002,a)}catch{}},
+    /* ronco do carrinho: precisa ser chamado a cada instante; se parar de chamar, ele some sozinho */
+    motor(v){if(!ligS||!ac||ac.state!='running')return;const t=ac.currentTime;if(!mot){const o=ac.createOscillator(),p=ac.createOscillator(),f=ac.createBiquadFilter(),q=ac.createGain();o.type='sawtooth';p.type='square';f.type='lowpass';q.gain.value=0;o.connect(f);p.connect(f);f.connect(q).connect(fx);o.start();p.start();mot={o,p,f,q,t:0}}if(t-mot.t<.04)return;mot.t=t;
+      mot.o.frequency.setTargetAtTime(38+v*95,t,.06);mot.p.frequency.setTargetAtTime(19+v*47,t,.06);mot.f.frequency.setTargetAtTime(220+v*620,t,.06);const q=mot.q.gain;q.cancelScheduledValues(t);q.setTargetAtTime(v?.035+v*.05:0,t,.04);q.setTargetAtTime(0,t+.15,.05)},
     clima(c){if(c!=clima){clima=c;passo-=passo%32}},
     toca(){abre();if(!toca){toca=true;tm=setInterval(agenda,60)}},
     dorme(v){if(!ac)return;v?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})},

@@ -271,10 +271,10 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 #hub .vao:not(#v0) h1{color:#fff;text-align:center;text-shadow:0 2px 0 #07143c,0 0 10px #07143caa}
 #pulos{display:flex;gap:7px;width:100%;padding:0 12px 10px}#hub #pulos button{flex:1;min-width:0;min-height:40px;padding:0 4px;border-radius:99px;background:#fffc;color:#07265c;font:800 14px Nunito,sans-serif;box-shadow:0 2px 0 #b9823a66}
 #hub .cj .ir,#hub .cj .ir{position:static;order:1;align-self:flex-end;margin:-26px 8px -12px 0;z-index:1}#hub .cj canvas{order:0}#hub .cj span{order:2}
-#hub #lPula .ir{order:3;align-self:center;margin:0}#hub #l_ritmo{grid-column:1/-1}#hub #l_ritmo canvas{aspect-ratio:16/7}
+#hub #lPula .ir{order:3;align-self:center;margin:0}#hub #l_ritmo,#hub #l_carro{grid-column:1/-1}#hub #l_ritmo canvas,#hub #l_carro canvas{aspect-ratio:16/7}
 #hub #hubN{margin-top:26px}
 @media(max-width:350px){#hub #pulos button{font-size:12.5px}}
-@media(min-width:800px){#hub .vao{max-width:980px;height:230px}#hub .vao h1{font-size:30px}#pulos{max-width:520px}#hub .cena.sec3{grid-template-columns:repeat(3,1fr)}#hub #l_ritmo{grid-column:span 2}#hub #l_ritmo canvas{aspect-ratio:3.27}}
+@media(min-width:800px){#hub .vao{max-width:980px;height:230px}#hub .vao h1{font-size:30px}#pulos{max-width:520px}#hub .cena.sec3{grid-template-columns:repeat(3,1fr)}#hub #l_ritmo,#hub #l_carro{grid-column:span 2}#hub #l_ritmo canvas,#hub #l_carro canvas{aspect-ratio:3.27}}
 @media(prefers-reduced-motion:no-preference){#hub{scroll-behavior:smooth}}
 #hub .cj{scroll-margin:20px 0 110px}
 /* quando sobra um cartão sozinho na linha, ele ocupa o espaço todo */
