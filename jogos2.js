@@ -290,24 +290,29 @@ pesca:{n:'Mergulho Fundo',r:'Desça até o fundo',u:'metro',us:'metros',d:'Desç
 /* ---------- ritmo ---------- */
 ritmo:{n:'Show de Rock',r:'Escolha a música e toque',u:'ponto',us:'pontos',d:'Toque na cor quando a nota chegar no círculo. Nas compridas, segure!',df:'',clima:'doce',ch:['pipo','rosa'],semMusica:1,
   ini(){const L=RAIAS(S.dan.dif),m=this.mu=MUSICAS.find(m=>m.id==S.dan.mu)||MUSICAS[0],o=Som.faixa;
-    Object.assign(J,{L,tm:-2.4,A:[2.1,1.8,1.55,1.25][S.dan.dif],jan:[.17,.14,.12,.1][S.dan.dif],no:m.nt[S.dan.dif].map(([t,l,d])=>({t:t/1e3,l,d:d/1e3,pr:EVENTO&&!d&&R()<.03?premio():null})),ib:0,bum:0,seq:0,mseq:0,ac:0,pf:0,er:0,fora:0,cred:0,luz:Array(L).fill(0),dedos:{},passoD:0,falha:0,soma:0,esp:0,som:0,pronto:0,vida:.7,perdeu:0,rec0:S.dan.r[m.id+S.dan.dif]?.p||0});
+    Object.assign(J,{L,tm:-2.4,A:[2.1,1.8,1.55,1.25][S.dan.dif],jan:[.17,.14,.12,.1][S.dan.dif],no:m.nt[S.dan.dif].map(([t,l,d])=>({t:t/1e3,l,d:d/1e3,pr:EVENTO&&!d&&R()<.03?premio():null})),ib:0,bum:0,seq:0,mseq:0,ac:0,pf:0,er:0,fora:0,cred:0,luz:Array(L).fill(0),dedos:{},passoD:0,falha:0,soma:0,esp:0,som:0,pronto:0,vida:.7,perdeu:0,en:0,po:0,psol:0,pal:J.demo?3:palcoAtual(),palA:palcoMax(),rec0:S.dan.r[m.id+S.dan.dif]?.p||0});this.frases(m);
     this.df='Teclas '+[...'ASJKL'.slice(0,L)].join(' ')+'. Nas notas compridas, segure!';if(J.demo)return;
     o.para();const vez=J.vez=(J.vez||0)+1;J.carga=1;o.carrega('musicas/'+m.id+'.mp3').then(ok=>{if(J.vez!=vez||J.id!='ritmo')return;J.carga=0;if(!ok&&ok!=null){aviso('A música não abriu','Confira a internet e tente de novo');J.erro=1;return}J.pronto=1;J.ini=1;if(!S.mus||!S.vol)aviso('Som desligado','Ligue no menu de pausa')})},
   raio(l,p){return M_()+((l+.5)/J.L-.5)*this.larg()*p},larg:()=>Math.min(PW*.95,132*J.L),
   /* estrada em perspectiva: p vale 1 na linha do toque e diminui ao longe */
   p(dt){return 1/(1+2.5*dt/J.A)},y(p){const a=H*.31,b=H*.83,v=(a-b/3.5)/(1-1/3.5);return v+(b-v)*p},
-  mult:()=>Math.min(4,1+fl(J.seq/10)),
+  mult:()=>Math.min(4,1+fl(J.seq/10))*(J.po?2:1),
+  /* trechos de notas estrela (acertar todas carrega o poder) e o solo, no pedaço mais cheio da segunda metade */
+  frases(m){J.fr=[];J.so=null;if(J.demo)return;const k=[5,6,8,11][S.dan.dif],no=J.no;let i=0;for(let t=6;t<m.dur-5;t+=12.5){while(i<no.length&&no[i].t<t)i++;if(i+k>no.length)break;const f={n:k,h:0};J.fr.push(f);for(let j=0;j<k;j++)no[i+j].es=f;i+=k}
+    let b=null;for(let t=m.dur*.45;t<m.dur*.78-10;t+=1){const n=no.filter(o=>o.t>=t&&o.t<t+10).length;if(!b||n>b.n)b={a:t,z:t+10,n,h:0}}if(b&&b.n>3)J.so=b},
+  estrela(){if(J.en<.5||J.po||J.fim||!J.pronto||J.esp>0)return false;J.po=1;aviso('Poder estrela!','Tudo vale em dobro');Som.fx('libera');vibra([20,30,50]);treme(.2);return true},
+  botaoE(){return[M_()-PW/2+40,this.y(this.p(J.A))+84,27]},
   /* ânimo da plateia: cai a cada erro, sobe a cada acerto; se zerar, o show acaba */
-  vive(v){J.vida=clamp(J.vida+v*[.07,.055,.045,.026][S.dan.dif],0,1);if(J.vida>0||J.fim)return;J.fim=1;J.perdeu=.001;J.seq=0;J.dedos={};for(const o of J.no)o.seg=null;Som.faixa.vaia();vibra(60);aviso('Fora do palco!','A plateia não gostou…')},
+  vive(v){J.vida=clamp(J.vida+(J.po?v<0?v*.5:v*1.5:v)*[.07,.055,.045,.026][S.dan.dif],0,1);if(J.vida>0||J.fim)return;J.fim=1;J.perdeu=.001;J.seq=0;J.dedos={};for(const o of J.no)o.seg=null;Som.faixa.vaia();vibra(60);aviso('Fora do palco!','A plateia não gostou…')},
   conta(n){J.soma+=n;const v=Math.round(J.soma);if(v==J.pts)return;const antes=J.pts;J.pts=v;$('m').textContent=v;placar(v,J.rec0);if(J.rec0&&antes<=J.rec0&&v>J.rec0){aviso('Novo recorde!');Som.fx('recorde')}},
   aperta(id,l){if(l<0||l>=J.L||J.fim||!J.pronto||J.esp>0)return;J.dedos[id]={l};J.luz[l]=.18;let m=null;for(const o of J.no){if(o.t-J.tm>J.jan)break;if(!o.ok&&o.l==l&&Math.abs(o.t-J.tm)<=J.jan){m=o;break}}
     const x=this.raio(l,1)-M_(),y=this.y(1);if(!m){if(J.tm>0&&J.no.some(o=>o.l==l&&o.ok==1&&Math.abs(o.t-J.tm)<.25))return;if(J.tm>0){J.fora++;J.seq=0;J.soma=Math.max(0,J.soma-S.dan.dif*15);this.conta(0);this.vive(-.4);Som.fx('erra')}return}
-    const p=Math.abs(m.t-J.tm)<.062;m.ok=1;J.ac++;this.vive(p?1:.8);J.seq++;J.mseq=Math.max(J.mseq,J.seq);if(p)J.pf++;J.cred+=(p?1:.8)*(m.d?.5:1);J.passoD=1;vibra(8);Som.faixa.falha(0);
+    const p=Math.abs(m.t-J.tm)<.062;m.ok=1;J.ac++;this.vive(p?1:.8);J.seq++;J.mseq=Math.max(J.mseq,J.seq);if(p)J.pf++;if(J.so&&m.t>=J.so.a&&m.t<J.so.z)J.so.h++;const fe=m.es;if(fe&&fe.n&&++fe.h==fe.n){J.en=Math.min(1,J.en+.3);voa(0,H*.4,J.en>=.5&&!J.po?'Poder pronto!':'Energia +','#7fe3ff');Som.fx('item')}J.cred+=(p?1:.8)*(m.d?.5:1);J.passoD=1;vibra(8);Som.faixa.falha(0);
     puff(x,y,p?12:6,RAIA[l],170);this.conta((p?100:60)*this.mult());voa(x,y-46,p?'Perfeito!':'Boa!',p?'#ffe27a':'#fff');if(J.seq%10==0&&J.seq<=30)voa(0,H*.46,'Combo x'+this.mult(),'#ffe27a');
     if(m.pr)pegaPr(x,y,m.pr);if(m.d){m.seg=id;J.dedos[id].o=m}},
   larga(id){const d=J.dedos[id];delete J.dedos[id];if(d?.o)this.solta1(d.o)},
   solta1(o){if(o.seg==null)return;o.seg=null;const f=clamp((J.tm-o.t)/o.d,0,1);J.cred+=.5*(f>.85?1:f);o.feito=f;if(f>.85){const x=this.raio(o.l,1)-M_();puff(x,this.y(1),12,'#fff',170);this.conta(50*this.mult());voa(x,this.y(1)-46,'Segurou!','#ffe27a')}},
-  dedo(id,x,y){if(J.erro)return menuDanca();this.aperta(id,clamp(fl((x/this.larg()+.5)*J.L),0,J.L-1))},
+  dedo(id,x,y){if(J.erro)return menuDanca();const e=this.botaoE();if(Math.hypot(x+M_()-e[0],y-e[1])<e[2]+12&&(J.en>=.5||J.po)){this.estrela();return}this.aperta(id,clamp(fl((x/this.larg()+.5)*J.L),0,J.L-1))},
   tecla1:k=>{const l='asjkl'.slice(0,J.L).indexOf(k);return l>=0?l:J.L==3?['ArrowLeft','ArrowDown','ArrowRight'].indexOf(k):-1},
   parou(){for(const k in J.dedos)this.larga(k);Som.faixa.para();J.som=0},
   voltou(){Som.liga(false,S.som);if(J.pronto&&J.tm>0){J.esp=1.5;J.ate=performance.now()+1500}},
@@ -315,9 +320,10 @@ ritmo:{n:'Show de Rock',r:'Escolha a música e toque',u:'ponto',us:'pontos',d:'T
     if(J.esp>0){J.esp=(J.ate-performance.now())/1e3;if(J.esp>0)return}
     if(!J.som){J.som=1;if(!J.sim)Som.faixa.toca(J.tm,S.mus)}
     J.tm+=d;const a=J.sim?null:Som.faixa.agora();if(a!=null){const e=a-S.dan.at/1e3-J.tm;J.tm+=Math.abs(e)>.06?e:e*.08}
+    if(J.po&&(J.en-=d/16)<=0){J.en=0;J.po=0}const so=J.so;if(so){const on=J.tm>=so.a-.6&&J.tm<so.z;if(on&&!so.on){so.on=1;aviso('Solo!',CHARS[S.ch].nome+' no palco');Som.fx('tom',7)}if(so.on==1&&J.tm>=so.z+.2){so.on=2;const q=so.h/so.n;if(q>=.5){this.conta(Math.round(q*100)*(5+S.dan.dif*3));voa(0,H*.42,(q==1?'Solo perfeito! ':'Solo ')+Math.round(q*100)+'%','#ffe27a');Som.fx('vence')}}}J.psol=clamp(J.psol+(so?.on==1?d*2:-d*2),0,1);
     if(J.tm>.1)$('dica').style.opacity=0;
     const bt=this.mu.bt;while(J.ib<bt.length&&bt[J.ib]/1e3<=J.tm){J.ib++;J.bum=1}
-    for(const o of J.no){if(o.t>J.tm)break;if(!o.ok&&J.tm-o.t>J.jan){o.ok=2;J.er++;J.seq=0;J.falha=.3;Som.faixa.falha(1);this.vive(-1);if(J.fim)return}
+    for(const o of J.no){if(o.t>J.tm)break;if(!o.ok&&J.tm-o.t>J.jan){o.ok=2;if(o.es){const f=o.es;f.n=0;for(const q of J.no)if(q.es==f)q.es=null}J.er++;J.seq=0;J.falha=.3;Som.faixa.falha(1);this.vive(-1);if(J.fim)return}
       if(o.seg!=null){const q=Math.min(J.tm,o.t+o.d)-Math.max(o.t,J.tm-d);if(q>0)this.conta(q*100*this.mult());J.luz[o.l]=.18;if(R()<d*16)puff(this.raio(o.l,1)-M_(),this.y(1),2,RAIA[o.l],130);if(J.tm>=o.t+o.d){for(const k in J.dedos)if(J.dedos[k].o==o)J.dedos[k].o=null;this.solta1(o)}}}
     if(J.tm>this.mu.dur+.5&&!J.fim){J.fim=1;fimJ()}},
   nota(){const t=J.no.length,p=Math.max(0,Math.min(1,(J.cred-J.fora*.15)/t));return{t,p,e:[.25,.5,.7,.85,.95].filter(v=>p>=v).length}},
@@ -327,35 +333,41 @@ ritmo:{n:'Show de Rock',r:'Escolha a música e toque',u:'ponto',us:'pontos',d:'T
     const gan=n.e?n.e+S.dan.dif*(n.e>2?2:0):0;S.per+=gan;J.per+=gan;save();$('jP').textContent='+'+J.per+(J.per==1?' pérola':' pérolas');
     $('jT').textContent=!J.er&&!J.fora?'Música perfeita!':novo&&a.p?'Novo recorde!':['Tente de novo!','Foi um começo!','Bom ritmo!','Mandou bem!','Que show!','Arrasou!'][n.e];if(!r&&novo)Som.fx('recorde');
     $('jS').innerHTML='★'.repeat(n.e)+'<i>'+'★'.repeat(5-n.e)+'</i>';$('jS').setAttribute('aria-label',n.e+' de 5 estrelas');$('jS').hidden=$('jV').hidden=false;
-    $('jR').innerHTML='';const q=el('span','placarD');for(const[v,t]of[[J.ac,'acertos'],[J.er,'perdidas'],[J.mseq,'sequência']]){const s=el('span');s.append(el('b','',v),t);q.append(s)}
-    $('jR').append(this.mu.n+' · '+DIFS[S.dan.dif]+' · '+Math.round(n.p*100)+'% no ritmo',q,a.p&&!novo?'Seu recorde nesta música é '+a.p+'.':J.fora?'Toques fora da hora: '+J.fora+'.':'')},
+    $('jR').innerHTML='';const pm=palcoMax(),np=pm>J.palA;if(np){S.dan.pal=pm;save();Som.fx('libera')}const q=el('span','placarD');for(const[v,t]of[[J.ac,'acertos'],[J.er,'perdidas'],[J.pf,'perfeitas'],[J.mseq,'sequência']]){const s=el('span');s.append(el('b','',v),t);q.append(s)}
+    $('jR').append(this.mu.n+' · '+DIFS[S.dan.dif]+' · '+Math.round(n.p*100)+'% no ritmo',q,np?'Palco novo: '+PALCOS[pm][0]+'! Ele já está valendo.':a.p&&!novo?'Seu recorde nesta música é '+a.p+'.':J.fora?'Toques fora da hora: '+J.fora+'.':'')},
   pinta(){const{L,A}=J,yH=this.y(1),yT=this.y(this.p(A)),b=J.bum,w=this.larg(),X=(u,p)=>M_()+(u/L-.5)*w*p,pF=(H+20-this.y(0))/(yH-this.y(0));
     Show.mostra(this.mu?.bt,yT,yH,w*this.p(A)/2,w/2,{pulo:J.passoD*-.8,tonto:J.falha>0&&J.seq==0&&J.er>3});
-    const pT=this.p(A);poli(g,[[X(0,pT)-5,yT],[X(L,pT)+5,yT],[X(L,pF)+12,H+20],[X(0,pF)-12,H+20]],J.falha?'#5b2350':'#0a0830');
+    const pT=this.p(A);poli(g,[[X(0,pT)-5,yT],[X(L,pT)+5,yT],[X(L,pF)+12,H+20],[X(0,pF)-12,H+20]],J.falha?'#5b2350':J.po?mixc('#0b3a78','#1f6fd0',b*.6):'#0a0830');if(J.po)for(const[u,s]of[[0,-1],[L,1]]){g.globalAlpha=.55+.4*b;poli(g,[[X(u,pT),yT],[X(u,pT)+s*6,yT],[X(u,pF)+s*26,H+20],[X(u,pF),H+20]],'#7fe3ff');g.globalAlpha=1};
     for(let l=0;l<L;l++){if(l%2)poli(g,[[X(l,pT),yT],[X(l+1,pT),yT],[X(l+1,pF),H+20],[X(l,pF),H+20]],'#ffffff0d');if(J.luz[l]>0){g.globalAlpha=J.luz[l]/.18*.42;poli(g,[[X(l+.3,pT),yT],[X(l+.7,pT),yT],[X(l+1,1),yH],[X(l,1),yH]],RAIA[l]);g.globalAlpha=1}}
     g.lineCap='round';for(const t of(this.mu?.bt||[])){const dt=t/1e3-J.tm;if(dt<-.2)continue;if(dt>A)break;const p=this.p(dt),y=this.y(p);g.strokeStyle='#ffffff2e';g.lineWidth=2*p;g.beginPath();g.moveTo(X(0,p),y);g.lineTo(X(L,p),y);g.stroke()}
     for(let l=0;l<=L;l++){g.strokeStyle=l%L?'#ffffff33':'#ffffffcc';g.lineWidth=l%L?1.5:3;g.beginPath();g.moveTo(X(l,pT),yT);g.lineTo(X(l,pF),H+20);g.stroke()}
     const rx=Math.min(50,w/L*.4);for(let l=0;l<L;l++){const x=X(l+.5,1),a=J.luz[l]>0;const c=RAIA[l],ab=a?4:0;oval(g,x,yH+9,rx+6,rx*.52+6,'#0009');oval(g,x,yH+6,rx+4,rx*.52+4,'#39415c');oval(g,x,yH+6-ab*.3,rx+2,rx*.52+2,esc(c,.5));oval(g,x,yH+ab,rx+2,rx*.52+2,grad(yH-rx*.5,yH+rx*.5,cla(c,.4),esc(c,.15)),cla(c,.5),0,1.5);oval(g,x,yH+ab+1,rx-7,rx*.52-5,a?'#fff':'#0a0830',esc(c,.5),0,2);if(!a)oval(g,x,yH+ab+4,rx*.5,rx*.2,c+'55');if(fino&&!J.demo){g.fillStyle=a?'#0a0830':'#fff';g.font='400 19px "Lilita One",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ASJKL'[l],x,yH+1)}}
     for(let i=J.no.length-1;i>=0;i--){const o=J.no[i],dt=o.t-J.tm;if(dt>A||dt+o.d<-.25)continue;if(o.ok==1&&(!o.d||o.seg==null&&o.feito>.85))continue;const mor=o.ok==2||o.ok==1&&o.d&&o.seg==null,c=RAIA[o.l];g.globalAlpha=mor?.28:clamp((A-dt)*4,0,1);
       if(o.d){const p0=this.p(o.seg!=null?0:Math.max(dt,-.25)),p1=this.p(Math.min(A,dt+o.d)),h=.13,y0=this.y(p0),y1=this.y(p1);/* tubo em relevo */const cc=o.seg!=null&&Math.sin(G.t*40)>0?'#fff8c8':c,T=(a,b,k,s)=>poli(g,[[X(o.l+.5+a,p0),y0-s*p0],[X(o.l+.5+b,p0),y0-s*p0],[X(o.l+.5+b,p1),y1-s*p1],[X(o.l+.5+a,p1),y1-s*p1]],k);T(-h-.03,h+.05,'#0008',-5);T(-h-.02,h+.02,esc(cc,.6),0);T(-h,h,esc(cc,.25),4);T(-h*.8,h*.62,cc,6);T(-h*.5,-h*.08,cla(cc,.6),7);if(o.seg!=null){g.globalAlpha=1;continue}}
-      if(dt<-.25){g.globalAlpha=1;continue}const p=this.p(Math.max(dt,-.25)),x=X(o.l+.5,p),y=this.y(p),r=rx*.94*p;const z=r/88;g.drawImage(gema(c),x-100*z,y-92*z,200*z,150*z);if(o.pr)pintaPr(x-M_(),y-40*z,o.pr);g.globalAlpha=1}
-    if(J.demo)return;if(J.perdeu)Show.vaia(yT);g.textAlign='left';g.textBaseline='middle';const mx=this.mult(),x0=M_()-PW/2+14;if(J.seq>2){g.font='400 30px "Lilita One",sans-serif';g.lineWidth=5;g.strokeStyle='#07143c';g.strokeText('x'+mx,x0,yT+8);g.fillStyle=['#fff','#7fe3ff','#ffe27a','#ff9ad5'][mx-1];g.fillText('x'+mx,x0,yT+8);g.font='800 13px Nunito,sans-serif';g.fillStyle='#fff';g.fillText(J.seq+' seguidas',x0,yT+33)}
+      if(dt<-.25){g.globalAlpha=1;continue}const p=this.p(Math.max(dt,-.25)),x=X(o.l+.5,p),y=this.y(p),r=rx*.94*p;const z=r/88;g.drawImage(gema(c),x-100*z,y-92*z,200*z,150*z);if(o.es&&!mor){const Y=y-34*z,P=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5+Math.sin(G.t*4)*.12,q=(i%2?24:54)*z;P.push([x+Math.cos(a)*q,Y+Math.sin(a)*q*.72])}poli(g,P,'#fff',esc(c,.45),3.2*z);const t=mod(G.t*1.4+o.t,1);g.globalAlpha=1-t;oval(g,x,y-8*z,(70+50*t)*z,(36+26*t)*z,null,'#fff',0,3*z);g.globalAlpha=1}if(o.pr)pintaPr(x-M_(),y-40*z,o.pr);g.globalAlpha=1}
+    if(J.demo)return;if(J.perdeu)Show.vaia(yT);g.textAlign='left';g.textBaseline='middle';const mx=this.mult(),x0=M_()-PW/2+14;if(J.seq>2){g.font='400 30px "Lilita One",sans-serif';g.lineWidth=5;g.strokeStyle='#07143c';g.strokeText('x'+mx,x0,yT+8);g.fillStyle=J.po?'#7fe3ff':['#fff','#7fe3ff','#ffe27a','#ff9ad5'][mx-1];g.fillText('x'+mx,x0,yT+8);g.font='800 13px Nunito,sans-serif';g.fillStyle='#fff';g.fillText(J.seq+' seguidas',x0,yT+33)}
     {const v=J.vida,X0=M_()+PW/2-100,c=v>.5?'#35c96a':v>.25?'#ffc62e':'#ff4f5d',p=v<.25&&!J.perdeu&&Math.sin(G.t*12)>0;g.textAlign='right';g.font='800 13px Nunito,sans-serif';g.fillStyle=p?'#ffb3ba':'#fff';g.fillText(v<.25?'Cuidado!':'Plateia',X0+86,yT+2);caixa(X0,yT+13,86,11,5.5,'#07143c',p?'#ff4f5d':'#ffffffaa',1.5);if(v>.02)caixa(X0+2,yT+15,Math.max(7,82*v),7,3.5,c,null)}
+    {/* botão do poder estrela: enche em volta e brilha quando dá para usar */const[x,y,r]=this.botaoE(),on=J.en>=.5&&!J.po||J.po,P=[];if(on)disc(g,x,y,r+6+Math.sin(G.t*7)*3,'#7fe3ff44');disc(g,x,y+3,r,'#07143c');disc(g,x,y,r,on?'#1f6fd0':'#2a3152','#07143c',2);g.strokeStyle=on?'#bff1ff':'#3aa0ff';g.lineWidth=6;g.lineCap='butt';g.beginPath();g.arc(x,y,r-4,-Math.PI/2,-Math.PI/2+TAU*Math.max(.001,J.en));g.stroke();g.lineCap='round';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?6.5:14.5;P.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}poli(g,P,on?'#ffe27a':'#6a7398',on?'#8a5a10':'#07143c',1.6);g.textAlign='center';g.font='800 12px Nunito,sans-serif';g.fillStyle='#fff';if(on)g.fillText(J.po?'Em dobro!':fino?'Espaço':'Toque!',x+2,y+r+13)}
     const wb=PW-24;caixa(M_()-wb/2,H-12,wb,6,3,'#07143c',null);caixa(M_()-wb/2,H-12,Math.max(6,wb*clamp(J.tm/this.mu.dur,0,1)),6,3,'#ffe27a',null);
     g.textAlign='center';g.fillStyle='#fff';const meio=(t,z=64)=>{g.font='400 '+z+'px "Lilita One",sans-serif';g.lineWidth=8;g.strokeStyle='#07143c';g.strokeText(t,M_(),H*.56);g.fillText(t,M_(),H*.56)};
     if(J.carga)meio('Carregando…',30);else if(J.erro)meio('Toque para voltar',28);else if(J.esp>0)meio(Math.ceil(J.esp*2));else if(J.pronto&&J.tm<0&&J.tm>-2.1)meio(Math.ceil(-J.tm/.7))},
-  demo(){this.mu=null;Object.assign(J,{L:3,A:2,tm:0,ini:0,bum:1,ib:1,passoD:.3,seq:0,luz:[.12,0,0],no:[{t:.1,l:0,d:0},{t:.35,l:1,d:.7},{t:.8,l:2,d:0},{t:1.3,l:0,d:0}]})}}
+  demo(){this.mu=null;Object.assign(J,{pal:3,psol:0,po:0,en:0,L:3,A:2,tm:0,ini:0,bum:1,ib:1,passoD:.3,seq:0,luz:[.12,0,0],no:[{t:.1,l:0,d:0},{t:.35,l:1,d:.7},{t:.8,l:2,d:0},{t:1.3,l:0,d:0}]})}}
 };
 Object.assign(JOGOS,novos);
 
 /* ---------- Dança: escolha da dificuldade e da música ---------- */
+const PALCOS=[['Garagem',0],['Barzinho',6],['Festival',16],['Estádio',32]];
+function totalE(){return Object.values(S.dan.r||{}).reduce((s,r)=>s+(r?.e||0),0)}
+function palcoMax(){const t=totalE();return PALCOS.filter(p=>t>=p[1]).length-1}
+function palcoAtual(){const m=palcoMax();return S.dan.pal==null?m:Math.min(m,S.dan.pal)}
 const estrelas=n=>{const s=el('span','estr');s.innerHTML='★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';s.setAttribute('aria-label',n+' de 5 estrelas');return s};
 function menuDanca(){
   volta();Som.faixa.para();G.casa='hub';G.antes=null;G.modo='hub';Som.liga(S.mus,S.som);Som.abafa(0);
   const d=el('div','abas'),l=el('div','musicas'),y=$('pC').scrollTop,era=!$('painel').hidden;DIFS.forEach((t,i)=>{const b=el('button','',t);b.setAttribute('aria-pressed',i==S.dan.dif);b.onclick=()=>{S.dan.dif=i;save();Som.fx('toque');menuDanca()};d.append(b)});
   for(const m of MUSICAS){const r=S.dan.r[m.id+S.dan.dif],b=el('button','musica'),q=el('canvas'),t=el('span');q.width=q.height=140;retrato(q,m.c,Object.keys(CHARS[m.c].cores)[0],.8);t.append(el('strong','',m.n),el('small','',fl(m.dur/60)+':'+String(fl(m.dur%60)).padStart(2,'0')+' · '+m.nt[S.dan.dif].length+' notas'),estrelas(r?.e||0));if(r)t.append(el('small','','Recorde: '+r.p));b.append(q,t);b.setAttribute('aria-pressed',m.id==S.dan.mu);b.onclick=()=>{S.dan.mu=m.id;save();Som.toca();iniciaJ('ritmo')};l.append(b)}
+  const pa=el('div','abas'),te=totalE(),pm=palcoMax(),px=PALCOS[pm+1];PALCOS.forEach(([n,q],i)=>{const b=el('button','',i<=pm?n:'★ '+q);b.setAttribute('aria-pressed',i==palcoAtual());b.setAttribute('aria-label',i<=pm?'Palco '+n:'Palco '+n+', libera com '+q+' estrelas');if(i>pm)b.style.opacity=.55;b.onclick=()=>{if(i>pm){Som.fx('nega');aviso(n,'Libera com '+q+' estrelas');return}S.dan.pal=i;save();Som.fx('toque');menuDanca()};pa.append(b)});
   const a=el('div','ajuste'),v=el('b','',S.dan.at+' ms'),mud=n=>()=>{S.dan.at=clamp(S.dan.at+n,-300,300);v.textContent=S.dan.at+' ms';save();Som.fx('toque')},me=el('button','alt','−'),ma=el('button','alt','+');me.onclick=mud(-20);ma.onclick=mud(20);me.setAttribute('aria-label','Notas mais cedo');ma.setAttribute('aria-label','Notas mais tarde');a.append(el('span','','Atraso do som'),me,v,ma);
-  painel('Escolha a música',d,el('p','leg','Toque na música para começar. São '+RAIAS(S.dan.dif)+' cores'+(S.dan.dif>2?', muitas notas e quase nenhum respiro.':'.')+(fino?' Teclas '+[...'ASJKL'.slice(0,RAIAS(S.dan.dif))].join(' ')+'.':'')),l,a,el('p','leg','Com fone sem fio, aumente o atraso se as notas chegarem antes da música.'));$('pC').scrollTop=era?y:0;$('pX').textContent='Voltar';
+  painel('Escolha a música',d,el('p','leg','Toque na música para começar. São '+RAIAS(S.dan.dif)+' cores'+(S.dan.dif>2?', muitas notas e quase nenhum respiro.':'.')+(fino?' Teclas '+[...'ASJKL'.slice(0,RAIAS(S.dan.dif))].join(' ')+'. Espaço solta o poder estrela.':' Acerte as notas com estrela para carregar o poder.')),el('p','leg',px?'Palco: você tem '+te+' estrelas. Com '+px[1]+', libera o '+px[0]+'.':'Palco: todos liberados!'),pa,l,a,el('p','leg','Com fone sem fio, aumente o atraso se as notas chegarem antes da música.'));$('pC').scrollTop=era?y:0;$('pX').textContent='Voltar';
 }
 $('jV').onclick=menuDanca;
 
@@ -370,7 +382,7 @@ cv.addEventListener('pointermove',e=>{const m=jogoAtual();if(!m||J.morto)return;
 const sobe=c=>e=>{if(!p||e.pointerId!=p.id)return;p=null;const m=jogoAtual();m&&(c?(m.cancela||m.solta):m.solta)?.call(m)};
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(G.modo=='ritmo')novos.ritmo.larga(e.pointerId)});
 cv.addEventListener('pointerup',sobe(0));cv.addEventListener('pointercancel',sobe(1));
-addEventListener('keydown',e=>{const m=jogoAtual();if(!m)return;const k=e.key.length==1?e.key.toLowerCase():e.key;if(m.dedo){const l=m.tecla1(k);if(l>=0){e.preventDefault();if(!e.repeat)m.aperta('k'+k,l)}return}const s={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[k];if(!s&&k!=' ')return;e.preventDefault();tec.add(k);if(e.repeat||J.morto)return;const era=J.ini;if(G.modo!='blocos')comecaJ();
+addEventListener('keydown',e=>{const m=jogoAtual();if(!m)return;const k=e.key.length==1?e.key.toLowerCase():e.key;if(m.dedo){if(k==' '||k=='Enter'){if(!J.pronto)return;e.preventDefault();m.estrela();return}const l=m.tecla1(k);if(l>=0){e.preventDefault();if(!e.repeat)m.aperta('k'+k,l)}return}const s={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[k];if(!s&&k!=' ')return;e.preventDefault();tec.add(k);if(e.repeat||J.morto)return;const era=J.ini;if(G.modo!='blocos')comecaJ();
   if(s&&m.dir)m.dir(...s);else if(m.tecla){if(era)m.tecla(k)}else if(k==' '&&G.modo=='torre'&&era)m.desce()});
 addEventListener('keyup',e=>{if(G.modo=='ritmo')novos.ritmo.larga('k'+(e.key.length==1?e.key.toLowerCase():e.key))});addEventListener('keyup',e=>tec.delete(e.key.length==1?e.key.toLowerCase():e.key));addEventListener('blur',()=>tec.clear());
 

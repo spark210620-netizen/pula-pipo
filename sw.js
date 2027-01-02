@@ -1,5 +1,5 @@
 /* Busca sempre a versão nova; sem internet, usa a cópia guardada */
-const C='pula-pipo-v52',A=['./','index.html','estilo.css','dados.js','arte.js','corpo3d.js','som.js','cenario.js','mundos.js','eventos.js','musicas.js','show.js','jogo.js','corrida.js','mar3d.js','mar.js','jogos.js','jardim.js','solo.js','jogos2.js','jogos3.js','jogos4.js','jogos5.js','defesa.js','inicio.js','logo.png','fonte-lilita.woff2','fonte-nunito.woff2','icone-192.png','app.webmanifest'];
+const C='pula-pipo-v53',A=['./','index.html','estilo.css','dados.js','arte.js','corpo3d.js','som.js','cenario.js','mundos.js','eventos.js','musicas.js','show.js','jogo.js','corrida.js','mar3d.js','mar.js','jogos.js','jardim.js','solo.js','jogos2.js','jogos3.js','jogos4.js','jogos5.js','defesa.js','inicio.js','logo.png','fonte-lilita.woff2','fonte-nunito.woff2','icone-192.png','app.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pula-pipo')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
