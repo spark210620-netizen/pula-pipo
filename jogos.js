@@ -16,7 +16,7 @@ function iniciaJ(id){
 }
 /* guarda pérolas e recorde uma vez só, no fim ou ao sair no meio */
 const pecaJ=(x,y)=>pegaEv({x,y},(i,n)=>{J.per+=n;$('hp').textContent=J.per},1);
-function guardaJ(){if(J.guardou)return false;J.guardou=1;const r=J.pts>(S.jg[J.id]||0);S.jg[J.id]=r?J.pts:S.jg[J.id]||0;S.per+=J.per;save();return r}
+function guardaJ(){if(J.guardou)return false;J.guardou=1;const r=!J.perdeu&&J.pts>(S.jg[J.id]||0);S.jg[J.id]=r?J.pts:S.jg[J.id]||0;S.per+=J.per;save();return r}
 function morreJ(som){if(J.morto)return;J.morto=.001;treme(.35);Som.fx(som);vibra([50,40,80])}
 function fimJ(){
   const r=guardaJ(),j=JOGOS[J.id];G.modo='fim';Som.liga(S.mus,S.som);Som.abafa(1);

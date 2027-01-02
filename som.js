@@ -95,10 +95,18 @@ const Som=(()=>{
     pronto:t=>{nota(fx,hz(79),t,.12,'triangle',.16);nota(fx,hz(86),t+.1,.25,'triangle',.16)}
   };
   /* música gravada (jogo de dança): o relógio do áudio manda no andamento das notas */
-  const faixa=(()=>{let no,gn,buf,url,t0=0,p0=0;return{
+  const faixa=(()=>{let no,gn,buf,url,t0=0,p0=0,vb,vn;return{
+    /* vaia da plateia: carrega junto com a música e toca quando a pessoa é eliminada */
+    async preparaVaia(u){if(vb||!ac)return;try{const r=await fetch(u);if(r.ok)vb=await ac.decodeAudioData(await r.arrayBuffer())}catch{}},
+    vaia(){if(no){const o=no,h=gn;no=null;try{o.playbackRate.setTargetAtTime(.25,ac.currentTime,.22);h.gain.setTargetAtTime(0,ac.currentTime+.25,.16);o.stop(ac.currentTime+1.1);o.onended=()=>{o.disconnect();h.disconnect()}}catch{}}if(!ac)return;const t=ac.currentTime+.25;if(vb){vn=ac.createBufferSource();vn.buffer=vb;vn.connect(fx);vn.start(t);return}
+      /* sem o arquivo: 22 vozes fazendo "uuuu" um pouco desencontradas, mais o rumor da plateia */
+      const sr=ac.sampleRate,n=Math.floor(sr*3.3),q=ac.createBuffer(1,n,sr),x=q.getChannelData(0),vz=Array.from({length:22},(_,i)=>({f:95+Math.random()*150,i:Math.random()*.35,d:2+Math.random()*.9,v:4+Math.random()*2,p:0,a:.5+Math.random()*.5}));
+      for(const v of vz){let a=0,b=0,c=0,e=0;const k1=2*Math.PI*340/sr,k2=2*Math.PI*760/sr;for(let i=0;i<n;i++){const s=i/sr-v.i;if(s<0)continue;if(s>v.d)break;v.p+=v.f*(1.12-.2*Math.min(1,s/v.d)+.012*Math.sin(s*v.v*6.28))/sr;const w=2*(v.p%1)-1;a+=k1*(w-a-.35*b);b+=k1*a;c+=k2*(w-c-.3*e);e+=k2*c;x[i]+=(b+.22*c)*v.a*Math.min(1,s*6)*Math.min(1,(v.d-s)*2.2)}}
+      let r=0,m=0;for(let i=0;i<n;i++){r+=.07*(Math.random()*2-1-r);x[i]+=r*2.4*Math.min(1,i/sr*4)*Math.min(1,(n-i)/sr*1.5);m=Math.max(m,Math.abs(x[i]))}for(let i=0;i<n;i++)x[i]*=.75/m;
+      vn=ac.createBufferSource();vn.buffer=q;vn.connect(fx);vn.start(t)},
     async carrega(u){abre();if(!ac)return null;if(url==u&&buf)return true;try{const r=await fetch(u);if(!r.ok)return false;const b=await ac.decodeAudioData(await r.arrayBuffer());buf=b;url=u;return true}catch{return false}},
     toca(t,som){this.para();if(!ac||!buf)return;gn=ac.createGain();gn.gain.value=som?.85:0;gn.connect(mst);no=ac.createBufferSource();no.buffer=buf;no.connect(gn);t0=ac.currentTime+.05;p0=t;no.start(t0+Math.max(0,-t),Math.max(0,t));this.som=som},
-    para(){if(no){try{no.stop()}catch{}no.disconnect();gn.disconnect();no=null}},
+    para(){if(vn){try{vn.stop()}catch{}vn=null}if(no){try{no.stop()}catch{}no.disconnect();gn.disconnect();no=null}},
     falha(v){if(no&&this.som)gn.gain.setTargetAtTime(v?.3:.85,ac.currentTime,v?.02:.05)},
     agora(){return no&&ac.state=='running'?ac.currentTime-t0+p0-(ac.outputLatency||ac.baseLatency||0):null}}})();
   return{abre,faixa,
