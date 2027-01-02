@@ -7,7 +7,7 @@ const hoje=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)
 
 /* ---------- Dados salvos no aparelho ---------- */
 const KEY='pula-pipo-1';
-let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0},up:{},top:[],ras:null,rass:[],md:{d:0,v:{},ok:[]},xp:{},al:null,sen:1,mapa:-1,fig:[],vib:true,fan:true,tut:0,vol:.6,ev:{id:'',n:0},jg:{trav:0,voa:0},px:0};
+let S={open:['pipo-azul'],ch:'pipo',cor:'azul',best:0,som:true,mus:true,per:0,ac:null,acs:[],st:{},mi:{},dia:{d:0,best:0,ok:0},viu:0,tst:0,rc:{},pres:{d:0,n:0},up:{},top:[],ras:null,rass:[],md:{d:0,v:{},ok:[]},xp:{},al:null,sen:1,mapa:-1,fig:[],vib:true,fan:true,tut:0,vol:.6,ev:{id:'',n:0},jg:{trav:0,voa:0},px:0,dan:{dif:0,mu:'pipo',at:0,r:{}}};
 /* desafio de amigo: o link traz só a altura e o personagem, sempre conferidos */
 const alvoOk=a=>a&&Number.isInteger(a.m)&&a.m>=10&&a.m<1e5&&Object.hasOwn(CHARS,a.ch)?{m:a.m,ch:a.ch}:null;
 const SEN=[1.1,1.5,2.1],SENT=['suave','normal','rápido'];
@@ -23,7 +23,8 @@ function load(o){
   if(o&&Array.isArray(o.open)){const n=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
     /* a pesca contava peixes; agora conta metros, e o recorde antigo vira o de peixes */
     if(o.px===undefined)o={...o,px:o.jg?.pesca,jg:{...o.jg,pesca:0}};
-    S={...S,...o,px:n(o.px),jg:Object.fromEntries(Object.keys(JOGOS).map(k=>[k,n(o.jg?.[k])])),vib:o.vib!==false,fan:o.fan!==false,tut:o.tut?1:0,vol:typeof o.vol=='number'&&o.vol>=0&&o.vol<=1?o.vol:.6,ev:o.ev&&typeof o.ev.id=='string'?{id:o.ev.id.slice(0,24),n:n(o.ev.n)}:S.ev,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},up:{...o.up},xp:{...o.xp},al:alvoOk(o.al),sen:[0,1,2].includes(o.sen)?o.sen:1,mapa:Number.isInteger(o.mapa)&&MAPAS[o.mapa]?o.mapa:-1,fig:[...new Set(Array.isArray(o.fig)?o.fig:[])].filter(a=>FIGS.some(f=>f.id===a)),rass:(Array.isArray(o.rass)?o.rass:[]).filter(a=>Object.hasOwn(RASTRO,a)),md:o.md&&o.md.v&&Array.isArray(o.md.ok)?{d:o.md.d,v:{...o.md.v},ok:[...o.md.ok]}:S.md,top:(Array.isArray(o.top)?o.top:[]).filter(q=>q&&Number.isFinite(q.m)&&existe(q.c,q.k)).slice(0,5),pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
+    const dn=o.dan&&typeof o.dan=='object'?o.dan:{},dr={};for(const k in dn.r||{})if(MUSICAS.some(m=>[0,1,2].some(d=>m.id+d==k)))dr[k]={p:n(dn.r[k]?.p),e:Math.min(5,n(dn.r[k]?.e))};
+    S={...S,...o,px:n(o.px),dan:{dif:[0,1,2].includes(dn.dif)?dn.dif:0,mu:MUSICAS.some(m=>m.id===dn.mu)?dn.mu:'pipo',at:Number.isFinite(dn.at)?clamp(Math.round(dn.at),-300,300):0,r:dr},jg:Object.fromEntries(Object.keys(JOGOS).map(k=>[k,n(o.jg?.[k])])),vib:o.vib!==false,fan:o.fan!==false,tut:o.tut?1:0,vol:typeof o.vol=='number'&&o.vol>=0&&o.vol<=1?o.vol:.6,ev:o.ev&&typeof o.ev.id=='string'?{id:o.ev.id.slice(0,24),n:n(o.ev.n)}:S.ev,st:{...o.st},mi:{...o.mi},dia:{...S.dia,...o.dia},rc:{...o.rc},up:{...o.up},xp:{...o.xp},al:alvoOk(o.al),sen:[0,1,2].includes(o.sen)?o.sen:1,mapa:Number.isInteger(o.mapa)&&MAPAS[o.mapa]?o.mapa:-1,fig:[...new Set(Array.isArray(o.fig)?o.fig:[])].filter(a=>FIGS.some(f=>f.id===a)),rass:(Array.isArray(o.rass)?o.rass:[]).filter(a=>Object.hasOwn(RASTRO,a)),md:o.md&&o.md.v&&Array.isArray(o.md.ok)?{d:o.md.d,v:{...o.md.v},ok:[...o.md.ok]}:S.md,top:(Array.isArray(o.top)?o.top:[]).filter(q=>q&&Number.isFinite(q.m)&&existe(q.c,q.k)).slice(0,5),pres:{...S.pres,...o.pres},acs:(Array.isArray(o.acs)?o.acs:[]).filter(a=>Object.hasOwn(ACESS,a)),best:n(o.best),per:n(o.per)}}
   S.open=[...new Set(['pipo-azul',...S.open])].filter(x=>{if(typeof x!='string')return false;const i=x.indexOf('-');return existe(x.slice(0,i),x.slice(i+1))});
   if(!existe(S.ch,S.cor)||!has(S.ch,S.cor)){S.ch='pipo';S.cor='azul'}
   for(const x of S.open)if(x!='pipo-azul')brinde(x.slice(0,x.indexOf('-')));
@@ -432,7 +433,7 @@ function menu(){
 }
 
 /* painel genérico: acessórios, missões e coleção */
-function painel(tit,...f){$('pT').textContent=tit;$('pC').replaceChildren(...f);if($('painel').hidden){telas('painel');$('pC').scrollTop=0}$('pB').textContent=S.per}
+function painel(tit,...f){$('pX').textContent='Pronto';$('pT').textContent=tit;$('pC').replaceChildren(...f);if($('painel').hidden){telas('painel');$('pC').scrollTop=0}$('pB').textContent=S.per}
 function abas(n){const d=el('div','abas');[['Acessórios',pAcess],['Rastros',pRastro],['Melhorias',pMelhora]].forEach(([t,f],i)=>{const b=el('button','',t);b.setAttribute('aria-pressed',i==n);b.onclick=()=>{Som.fx('toque');$('pM').textContent='';f();$('pC').scrollTop=0};d.append(b)});return d}
 function pRastro(){
   const gr=el('div','grade'),cart=(id,a)=>{const tem=!id||S.rass.includes(id),uso=S.ras==id,b=el('button','ac'),q=el('canvas');q.width=210;q.height=180;
@@ -598,8 +599,8 @@ const larga=()=>{const a=alt();guardaFan(a);if(!G.treino&&(G.r.per||a>S.best)){c
 $('sair').onclick=()=>{if(G.antes){guardaJ();return hub()}larga();G.forca=0;menu()};
 $('rei').onclick=()=>{if(G.antes){guardaJ();return iniciaJ(G.antes)}larga();last=performance.now();const t=G.tst;G.tst=null;G.treino?treina(G.treino):novo(G.dia,t)};
 $('chS').onclick=continua;$('chN').onclick=fim;
-const pausa=()=>{if(G.modo=='jogo'||ehMini(G.modo)){G.antes=ehMini(G.modo)?G.modo:null;G.modo='pausa';Som.abafa(1);telas('hud','pausa')}};
-$('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo=G.antes||'jogo';Som.abafa(0);telas('hud')};
+const pausa=()=>{if(G.modo=='jogo'||ehMini(G.modo)){G.antes=ehMini(G.modo)?G.modo:null;JOGOS[G.antes]?.parou?.();G.modo='pausa';Som.abafa(1);telas('hud','pausa')}};
+$('pau').onclick=pausa;$('cont').onclick=()=>{last=performance.now();G.modo=G.antes||'jogo';Som.abafa(0);telas('hud');JOGOS[G.antes]?.voltou?.()};
 /* um toque cala música e efeitos; o próximo devolve como estava */
 $('mudo').onclick=()=>{$('volH').hidden=!$('volH').hidden;Som.fx('toque')};
 $('volM').onclick=()=>{if(semSom()){religa();if(!S.vol)S.vol=.5}else{S.sm=[S.mus,S.som];S.mus=S.som=false}save();aplicaSom();Som.fx('toque')};

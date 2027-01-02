@@ -259,3 +259,8 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 .vol input:focus-visible{outline:3px solid #0b5cf0;outline-offset:2px;border-radius:12px}
 #volH{position:absolute;top:52px;left:64px;z-index:5;width:min(290px,calc(100% - 76px));padding:8px 14px 14px;border-radius:20px;background:#fff;box-shadow:0 8px 26px #07265c55}#volH[hidden]{display:none}#volH .alt{width:100%}
 #volH .vol input,#pausa .vol input{border:0;padding:0;background:none;box-shadow:none;border-radius:0}
+
+.estr{color:#e89a00;font-size:17px;letter-spacing:2px;line-height:1.1}.estr i{color:#c3cde0;font-style:normal}#jS{font-size:36px}
+.musicas{display:grid;gap:8px}.musica{display:flex;gap:12px;align-items:center;text-align:left;background:#e6f1ff;border-radius:16px;padding:8px 12px;color:#07265c}.musica canvas{width:64px;height:64px;flex:none}.musica span{display:block}.musica strong{display:block;font-size:17px}.musica small{display:block;font-size:13px}.musica[aria-pressed=true]{box-shadow:inset 0 0 0 3px #0b5cf0}
+.ajuste{display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px}.ajuste span{flex:1}.ajuste b{min-width:62px;text-align:center}.ajuste .alt{width:46px;flex:none}
+.placarD{display:flex;justify-content:center;gap:18px;margin:8px 0}.placarD span{display:grid;font-size:13px}.placarD b{font:400 24px "Lilita One",sans-serif}

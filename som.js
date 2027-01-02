@@ -90,10 +90,18 @@ const Som=(()=>{
     racha:t=>[0,1,2].forEach(i=>nota(fx,150-i*30,t+i*.05,.07,'square',.06)),
     compra:t=>[0,5,9,12].forEach((q,i)=>nota(fx,hz(76+q),t+i*.06,.22,'triangle',.18)),
     tom:(t,n=0)=>{const q=[0,2,4,7,9,12,14,16][n];nota(fx,hz(69+q),t,.28,'triangle',.26);nota(fx,hz(81+q),t,.14,'sine',.1)},
+    erra:t=>{nota(fx,150,t,.09,'triangle',.12,95);chia(fx,t,.04,.07,700)},
     batida:t=>{nota(fx,150,t,.13,'sine',.34,48);chia(fx,t,.03,.08,6000,'highpass')},
     pronto:t=>{nota(fx,hz(79),t,.12,'triangle',.16);nota(fx,hz(86),t+.1,.25,'triangle',.16)}
   };
-  return{abre,
+  /* música gravada (jogo de dança): o relógio do áudio manda no andamento das notas */
+  const faixa=(()=>{let no,gn,buf,url,t0=0,p0=0;return{
+    async carrega(u){abre();if(!ac)return null;if(url==u&&buf)return true;try{const r=await fetch(u);if(!r.ok)return false;const b=await ac.decodeAudioData(await r.arrayBuffer());buf=b;url=u;return true}catch{return false}},
+    toca(t,som){this.para();if(!ac||!buf)return;gn=ac.createGain();gn.gain.value=som?.85:0;gn.connect(mst);no=ac.createBufferSource();no.buffer=buf;no.connect(gn);t0=ac.currentTime+.05;p0=t;no.start(t0+Math.max(0,-t),Math.max(0,t));this.som=som},
+    para(){if(no){try{no.stop()}catch{}no.disconnect();gn.disconnect();no=null}},
+    falha(v){if(no&&this.som)gn.gain.setTargetAtTime(v?.3:.85,ac.currentTime,v?.02:.05)},
+    agora(){return no&&ac.state=='running'?ac.currentTime-t0+p0-(ac.outputLatency||ac.baseLatency||0):null}}})();
+  return{abre,faixa,
     fx(n,a){if(ligS&&ac&&ac.state=='running')try{E[n](ac.currentTime+.002,a)}catch{}},
     clima(c){if(c!=clima){clima=c;passo-=passo%32}},
     toca(){abre();if(!toca){toca=true;tm=setInterval(agenda,60)}},

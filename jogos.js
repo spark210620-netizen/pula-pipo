@@ -6,7 +6,7 @@ const JOGOS={
 const J={};const ehMini=m=>Object.hasOwn(JOGOS,m);
 const perJ=(x,y)=>{J.per++;$('hp').textContent=J.per;Som.fx('perola',J.per%8);vibra(6);puff(x,y,6,'#fff')};
 function iniciaJ(id){
-  volta();G.antes=null;G.tutor=null;
+  volta();Som.faixa.para();delete J.sim;delete J.erro;delete J.fim;G.antes=null;G.tutor=null;
   Object.assign(G,{modo:id,t:0,fx:[],treme:0,mapa:EVENTO?4:0,cam:0,zoom:1});
   Object.assign(J,{id,rec0:S.jg[id]||0,pts:0,per:0,morto:0,ini:0,guardou:0});
   JOGOS[id].ini();Som.liga(S.mus&&!JOGOS[id].semMusica,S.som);
@@ -22,6 +22,7 @@ function fimJ(){
   const r=guardaJ(),j=JOGOS[J.id];G.modo='fim';Som.liga(S.mus,S.som);Som.abafa(1);
   $('jT').textContent=r&&J.pts?'Novo recorde!':j.n;$('jM').textContent=J.pts;$('jR').textContent=(J.pts==1?j.u:j.us)+'. Seu recorde é '+S.jg[J.id]+'.'+(j.extra?.()||'');
   $('jP').textContent='+'+J.per+(J.per==1?' pérola':' pérolas');telas('fimJ');if(r&&J.pts)Som.fx('recorde');
+  $('jS').hidden=$('jV').hidden=true;j.fecha?.(r);
 }
 function quadroJ(d){
   if(G.modo=='hub')return pintaHub(d);
@@ -158,7 +159,7 @@ function pintaVoa(){
 
 /* ---------- Central: uma prainha com o personagem e um lugar para cada jogo ---------- */
 function hub(){
-  volta();G.casa='hub';G.antes=null;Object.assign(G,{modo:'hub',fx:[],mapa:0,treme:0,noite:0,tutor:null});telas('hub');Som.liga(S.mus,S.som);Som.clima('mar');Som.abafa(0);
+  volta();Som.faixa.para();G.casa='hub';G.antes=null;Object.assign(G,{modo:'hub',fx:[],mapa:0,treme:0,noite:0,tutor:null});telas('hub');Som.liga(S.mus,S.som);Som.clima('mar');Som.abafa(0);
   $('hP').textContent=S.per;turma();
   {const e=EVENTO?{id:EVENTO.id}:agenda()[0],b=$('evH');b.classList.toggle('on',!!EVENTO);pintaPeca(b.querySelector('canvas'),e.id);b.querySelector('strong').textContent=EVENTOS[e.id].n;b.querySelector('small').textContent=EVENTO?(S.acs.includes(EVENTO.premio)?'Prêmio ganho!':Math.min(nEv(),META_EV)+' de '+META_EV):'Dia '+e.i.getDate()+'/'+(e.i.getMonth()+1)}
   const rec=(id,t)=>$(id).querySelector('small').textContent=t;
