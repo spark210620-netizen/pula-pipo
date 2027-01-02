@@ -278,6 +278,7 @@ const NADO={
   }
 };
 /* Leco, Lili e Joca de perfil: costas em cima, barriga embaixo, rabo para trás e patas remando */
+const PERFIL={};
 const perfil=q=>(g,k,t,o)=>{
   const p=Math.max(0,o.p),pe=(x,y,j,f)=>{const a=Math.PI/2+.32+Math.sin(t*6+j)*.3*(1-p)+p*.95,e=arm(g,x,y,a,f?.1:.14,4,f?4.3:5,5.6,k,0,f?.75:.5);q.pata(g,k,e[0],e[1]+1.5,a-.55+p*.5)};
   pe(12,5,0,1);pe(-17,5,2.2,1);
@@ -290,7 +291,7 @@ const perfil=q=>(g,k,t,o)=>{
 };
 const olhoP=(g,k,o,x,y,r)=>{disc(g,x,y,r*1.2,volume(g,x,y,r*1.25,r*1.25,k,k.l),k.d,.9);eye(g,x+.5,y-.3,r,k,o)};
 const pelePerfil=(g,k,x,y)=>{g.fillStyle=volume(g,x,y,26,20,k);g.fill();g.strokeStyle=k.d;g.lineWidth=1.1;g.stroke()};
-NADO.leco=perfil({rabo:11,rg:8.6,alt:12.5,pata:dedos(4,6,1.7),
+NADO.leco=perfil(PERFIL.leco={rabo:11,rg:8.6,alt:12.5,pata:dedos(4,6,1.7),
   costas(g,k,x,y,i){for(const d of[-3,2])espinho(g,x+d,y+3,-.28,i<4?9:7,k)},
   pele(g,k,x,y){for(const[a,b]of[[-2,-5],[2,-1]])espinho(g,x+a,y+b,-1.9,3.6,k)},
   ponta(g,k,e){espinho(g,e[0],e[1],e[3]+Math.PI/2,9,k)},
@@ -298,11 +299,11 @@ NADO.leco=perfil({rabo:11,rg:8.6,alt:12.5,pata:dedos(4,6,1.7),
     olhoP(g,k,o,35,-12,5.9);
     g.beginPath();g.moveTo(8,8);g.quadraticCurveTo(5,-12,19,-16);g.quadraticCurveTo(33,-18,43,-7);g.quadraticCurveTo(54,-3,52,2.5);g.quadraticCurveTo(47,10,32,12);g.quadraticCurveTo(17,15,8,8);pelePerfil(g,k,29,-3);
     for(let i=0;i<3;i++)espinho(g,10+i*4,9-i*.4,-2.2,5.5,k);g.beginPath();g.moveTo(50.5,3);g.quadraticCurveTo(38,8,26,2.5);g.strokeStyle=k.d;g.lineWidth=1.9;g.stroke();disc(g,48.5,-2.3,1,k.d);olhoP(g,k,o,22.5,-9,7.1)}});
-NADO.lili=perfil({rabo:9,rg:9,alt:12,pata:dedos(5,8,2.3),
+NADO.lili=perfil(PERFIL.lili={rabo:9,rg:9,alt:12,pata:dedos(5,8,2.3),
   cabeca(g,k,o){olhoP(g,k,o,36,-13,7);
     g.beginPath();g.moveTo(8,7);g.bezierCurveTo(4,-14,18,-18,29,-16);g.bezierCurveTo(44,-14,54,-7,53,1);g.bezierCurveTo(51,12,34,15,22,14);g.quadraticCurveTo(12,13,8,7);pelePerfil(g,k,30,-2);
     oval(g,30,5.6,3.6,2.2,'#ff8fae99');disc(g,49.5,-3,1,k.d);g.beginPath();g.moveTo(51,3);g.quadraticCurveTo(43,10,35,5);g.strokeStyle=k.d;g.lineWidth=1.9;g.stroke();olhoP(g,k,o,22.5,-10.5,8.2)}});
-NADO.joca=perfil({rabo:11,rg:9.4,alt:13.5,pata:dedos(3,5,2),
+NADO.joca=perfil(PERFIL.joca={rabo:11,rg:9.4,alt:13.5,pata:dedos(3,5,2),
   costas(g,k,x,y){for(const d of[-3.6,2])seg(g,x+d,y+1.6,3.8,0,cla(k.c,.1),k.m)},
   pele(g,k,x,y){seg(g,x+1,y-4,2.3,0,cla(k.c,.1),k.m);seg(g,x-2,y+1.5,1.8,0,cla(k.c,.1),k.m)},
   cabeca(g,k,o,t,p){const ab=o.morde?Math.abs(Math.sin(t*14))*.3:.05+p*.1;olhoP(g,k,o,32,-15,6.3);
