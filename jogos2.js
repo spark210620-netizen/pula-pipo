@@ -233,9 +233,9 @@ ritmo:{n:'Dança, Pipo!',r:'Escolha a música e toque',u:'ponto',us:'pontos',d:'
   dedo(id,x,y){if(J.erro)return menuDanca();this.aperta(id,clamp(fl((x/this.larg()+.5)*J.L),0,J.L-1))},
   tecla1:k=>{const l='asjkl'.slice(0,J.L).indexOf(k);return l>=0?l:J.L==3?['ArrowLeft','ArrowDown','ArrowRight'].indexOf(k):-1},
   parou(){for(const k in J.dedos)this.larga(k);Som.faixa.para();J.som=0},
-  voltou(){Som.liga(false,S.som);if(J.pronto&&J.tm>0)J.esp=1.5},
+  voltou(){Som.liga(false,S.som);if(J.pronto&&J.tm>0){J.esp=1.5;J.ate=performance.now()+1500}},
   passo(d){J.luz=J.luz.map(v=>Math.max(0,v-d));J.passoD=Math.max(0,J.passoD-d*3.2);J.falha=Math.max(0,J.falha-d);J.bum=Math.max(0,J.bum-d*3.5);if(!J.pronto)return;
-    if(J.esp>0){J.esp-=d;if(J.esp>0)return}
+    if(J.esp>0){J.esp=(J.ate-performance.now())/1e3;if(J.esp>0)return}
     if(!J.som){J.som=1;if(!J.sim)Som.faixa.toca(J.tm,S.mus)}
     J.tm+=d;const a=J.sim?null:Som.faixa.agora();if(a!=null){const e=a-S.dan.at/1e3-J.tm;J.tm+=Math.abs(e)>.06?e:e*.08}
     if(J.tm>.1)$('dica').style.opacity=0;
