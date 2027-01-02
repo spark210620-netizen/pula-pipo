@@ -145,8 +145,7 @@ ART.lili=reptil({rabo:8,rg:9,larg:13.5,pata:dedos(5,8,2.3),
   costas(){},
   cabeca(g,k,o){
     g.beginPath();g.moveTo(-19,-20);g.bezierCurveTo(-20,-35,-9,-49,0,-50);g.bezierCurveTo(9,-49,20,-35,19,-20);g.bezierCurveTo(14,-5,-14,-5,-19,-20);g.fillStyle=volume(g,0,-27,21,22,k);g.fill();g.strokeStyle=k.d;g.lineWidth=1.1;g.stroke();
-    for(const s of[-1,1]){oval(g,s*11,-27,8.6,10.2,k.l,k.d,s*.35,.8);eye(g,s*11,-27,7.8,k,o);disc(g,s*2.2,-46,.9,k.d);if(!o.ac)oval(g,s*12,-13.5,3.4,2.2,'#ff8fae99')}
-    if(!o.ac)sorriso(g,0,-18,6,k,1.8)}});
+    for(const s of[-1,1]){oval(g,s*11,-27,8.6,10.2,k.l,k.d,s*.35,.8);eye(g,s*11,-27,7.8,k,o);disc(g,s*2.2,-46,.9,k.d);if(!o.ac)oval(g,s*12,-13.5,3.4,2.2,'#ff8fae99')}}});
 ART.joca=reptil({rabo:10,rg:9,larg:15,pata:dedos(3,5,2),
   costas(g,k,y){for(const s of[-1,1]){seg(g,s*4,y,2.7,0,cla(k.c,.1),k.m);seg(g,s*9.5,y,2,0,cla(k.c,.1),k.m)}},
   cabeca(g,k,o,t){
