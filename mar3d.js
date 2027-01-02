@@ -30,7 +30,7 @@ const faixa=(x,y,b,c,w,cor,a0=-1.45,a1=1.45,cv=0)=>{const o=V(0,0,0)[2];for(cons
 /* mancha colada no lado: achata conforme vira */
 const mancha=(x,y,z,a,b,cor,bias=42)=>{const o=V(0,0,0);for(const s of[-1,1]){const n=V(.12,0,s)[2]-o[2];if(n<.05)continue;const q=V(x,y,s*z),u=V(1,0,0),k=Math.abs(u[0]-o[0]);poe(bias,()=>oval(g,q[0],q[1],Math.max(1,a*Math.max(.3,k)),b,cor,null,Math.atan2(u[1]-o[1],(u[0]-o[0])||.01)))}};
 const olhos=(x,y,z,r,fr=.55)=>{const o=V(0,0,0);for(const s of[-1,1]){const n=V(fr,0,s*(1-fr*.4));if(n[2]-o[2]<-.12)continue;const q=V(x,y,s*z),dx=clamp((n[0]-o[0])*.45,-.5,.5)*r,f=V(1,0,0)[0]-o[0]>=0?1:-1;
-  poe(50+q[2]*.1,()=>{disc(g,q[0],q[1],r,'#fff',E0,1.5);disc(g,q[0]+dx,q[1]+r*.05,r*.58,E0);disc(g,q[0]+dx+r*.18,q[1]-r*.24,r*.2,'#fff');if(mau){const c=(q[0]-o[0]>=0?1:-1)*(Math.abs(q[0]-o[0])>4?1:f*s*.9);g.strokeStyle=E0;g.lineWidth=Math.max(2.4,r*.45);g.beginPath();g.moveTo(q[0]-c*r*1.15,q[1]-r*1.55);g.lineTo(q[0]+c*r*1.15,q[1]-r*.75);g.stroke()}})}};
+  poe(50+q[2]*.1,()=>{disc(g,q[0],q[1],r,'#fff',E0,1.5);disc(g,q[0]+dx,q[1]+r*.05,r*.58,E0);disc(g,q[0]+dx+r*.18,q[1]-r*.24,r*.2,'#fff');if(mau){const c=V(x+22,y,0)[0]>=q[0]?1:-1;/* a ponta baixa fica do lado do focinho */g.strokeStyle=E0;g.lineWidth=Math.max(2.4,r*.45);g.beginPath();g.moveTo(q[0]-c*r*1.15,q[1]-r*1.55);g.lineTo(q[0]+c*r*1.15,q[1]-r*.75);g.stroke()}})}};
 /* boca: linha que dá a volta no focinho; brava, ganha dentes */
 const boca=(x,y,a,c,ab=1,n=3,sobe=3)=>{const o=V(0,0,0),P=[];for(let i=-6;i<=6;i++){const u=i/6*ab,p=V(x+a*Math.cos(u),y-Math.abs(i/6)**2*sobe*(mau?-.6:1),c*Math.sin(u)),d=V(Math.cos(u),0,Math.sin(u))[2]-o[2];P.push([...p,d])}
   poe(46,()=>{g.strokeStyle=E0;g.lineWidth=2.2;g.beginPath();let on=0;for(const p of P)if(p[3]>-.05){on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=1}else on=0;g.stroke();if(mau&&n)for(let i=1;i<P.length-1;i+=2){const p=P[i],q=P[i+1];if(p[3]>0&&q[3]>0)poli(g,[[p[0],p[1]],[q[0],q[1]],[(p[0]+q[0])/2,(p[1]+q[1])/2+n*1.9]],'#fff',E0,.8)}})};
@@ -47,8 +47,34 @@ const ES=[
  /* cirurgião */()=>{const c='#2f74f0';cauda(-36,18,20,'#ffd93b');nad([[28,-22,0],[6,-41,0],[-24,-32,0],[-34,-10,0],[0,-22,0]],esc(c,.15),-.5);nad([[24,22,0],[4,41,0],[-24,32,0],[-34,10,0],[0,22,0]],esc(c,.15),-.5);corpo([[-34,0,6,7,4],[-14,0,20,26,9],[10,0,24,30,12],[30,2,14,17,9]],c);mancha(-4,-7,11,26,9,'#10225c',30);mancha(-20,4,8,10,6,'#10225c',30);lateral(10,6,11,16,7,'#ffd93b');olhos(30,-7,8.5,6);boca(30,9,12,8,1,2)},
  /* água-viva */()=>{const k=Math.sin(t*3),c='#f3a8ff';for(let i=0;i<9;i++){const a=i/9*TAU,P=[];for(let j=0;j<8;j++)P.push([Math.cos(a)*(25-k*2)+Math.sin(t*3+j*.8+i)*j*.7,-2+j*7,Math.sin(a)*(25-k*2)]);tubo(P,4.4,2,i%2?'#ff9fe0':'#d98bff',-2)}for(let i=0;i<4;i++){const a=i/4*TAU+.5;tubo(Array.from({length:5},(_,j)=>[Math.cos(a)*9+Math.sin(t*3+j+i)*2,2+j*7,Math.sin(a)*9]),6,4,'#ffd0f4',-4)}
    el3(0,-16,0,38-k*2,31+k*2,38-k*2,c,30);el3(0,1,0,37-k*2,8,37-k*2,cla(c,.25),29);for(let i=0;i<12;i++){const a=i/12*TAU,q=V(Math.cos(a)*(36-k*2),3,Math.sin(a)*(36-k*2));if(q[2]>-4)poe(32,()=>disc(g,q[0],q[1],4.6,cla(c,.4),esc(c,.35),1))}for(const s of[-1,1])mancha(-14+s*9,-30,24,5,3.4,'#ffffffaa',33);olhos(27,-15,17,7.2);boca(6,-5,29,26,.35,2.4,-3)},
- /* tartaruga */()=>{const c='#8fcf6a',k=Math.sin(t*4);for(const s of[-1,1]){nad([[20,4,s*18],[22,8-k*10,s*36],[6,10-k*18,s*52],[2,8-k*6,s*32],[6,5,s*20]],c,0,0);nad([[-24,5,s*14],[-32,8+k*5,s*25],[-44,9+k*8,s*27],[-34,6,s*14]],c,0,0)}ponta(-34,4,0,-1,.1,0,12,4,c);tubo([[28,0,0],[34,-3,0]],9,9.5,c,1);el3(43,-7,0,12,10.5,10.5,c,2);el3(-3,4,0,36,9,29,'#e9d79a',1);el3(-3,-3,0,34,18,27,'#3f8f5a',2);
-   for(const[x,z]of[[-3,0],[15,0],[-21,0],[6,14],[6,-14],[-12,14],[-12,-14]]){const h=Math.sqrt(Math.max(0,1-(x+3)**2/1156-z*z/729));const q=V(x,-3-18*h,z);el3(x,-3-16.5*h,z,7.6,3+5*(1-h),7,'#6cc07a',6+(q[2]>-8?20:0))}olhos(47,-10,7.5,5);boca(41,-3,11,8,1,2)},
+ /* tartaruga: casco feito de placas coladas na curva, para girar com volume */()=>{const c='#86d67c',cs='#3f9a58',k=Math.sin(t*3.4),k2=Math.sin(t*3.4-.9),o=V(0,0,0);
+   const X0=-5,Y0=0,A=37,B=25,C=30,sup=(p,q)=>{const h=Math.sqrt(Math.max(0,1-p*p-q*q));return V(X0+A*p,Y0-B*h,C*q)};
+   const ve=(p,q)=>V(p/A*30,-Math.sqrt(Math.max(0,1-p*p-q*q))/B*30,q/C*30)[2]-o[2]>-.06;
+   /* nadadeiras compridas, com pintinhas de escama */
+   const pata=(P,n)=>{nad(P,c,0,0);const q=P.map(p=>V(...p)),d=q.reduce((s,p)=>s+p[2],0)/q.length+.1,m=P.length>>1,pt=(u,w)=>{const r=[0,1,2].map(e=>mix(mix(P[0][e],P[m][e],u),mix(P[1][e],P[P.length-1][e],u),w*(1-u*.75)));return V(...r)};poe(d,()=>{for(let z=0;z<n;z++){const e=pt(.2+z/n*.68,.5+(z%2?.22:-.2));oval(g,e[0],e[1],3.5-z*.3,2.5-z*.2,cs+'bb')}})};
+   for(const s of[-1,1]){pata([[24,3,s*18],[33,9-k*4,s*30],[29,22-k*10,s*41],[10,36-k*17,s*50],[2,35-k*16,s*47],[6,21-k*8,s*37],[5,6,s*22]],7);pata([[-22,4,s*16],[-27,12+k2*3,s*27],[-41,20+k2*6,s*33],[-49,18+k2*6,s*29],[-37,6,s*16]],4)}
+   ponta(-38,5,0,-1,.15,0,13,5,c,-1);
+   /* barriga clara e borda do casco */
+   el3(X0+1,5,0,34,9,26,'#ffe9b0',0);
+   const borda=(f,y)=>Array.from({length:40},(_,n)=>{const e=n/40*TAU;return V(X0+A*f*Math.cos(e),y,C*f*Math.sin(e))}),liso=(P,f,l,w)=>{g.beginPath();P.forEach((p,n)=>n?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();if(f){g.fillStyle=f;g.fill()}if(l){g.strokeStyle=l;g.lineWidth=w;g.stroke()}};
+   const meia=Q=>{const h=[];for(const p of Q){while(h.length>1&&(h[h.length-1][0]-h[h.length-2][0])*(p[1]-h[h.length-2][1])-(h[h.length-1][1]-h[h.length-2][1])*(p[0]-h[h.length-2][0])<=0)h.pop();h.push(p)}h.pop();return h},volta=P=>{P.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);return[...meia(P),...meia(P.slice().reverse())]};
+   poe(7,()=>liso(volta([...borda(1.08,1),...borda(1.05,8)]),'#f2b64e','#5a2c12',2.4));
+   /* placas da borda */
+   poe(7.2,()=>{for(let n=0;n<22;n++){const e=(n+.5)/22*TAU,a=V(X0+A*1.08*Math.cos(e),1,C*1.08*Math.sin(e)),b=V(X0+A*1.06*Math.cos(e),7.5,C*1.06*Math.sin(e));if(V(0,0,Math.sin(e))[2]+V(Math.cos(e),0,0)[2]-2*o[2]<0)continue;g.strokeStyle='#9a5420';g.lineWidth=1.5;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}});
+   /* cúpula: contorno de todos os pontos da metade de cima */
+   poe(8,()=>{const P=[];for(let r=0;r<=5;r++)for(let n=0;n<28;n++){const e=n/28*TAU,f=Math.sin(r/5*Math.PI/2);P.push(sup(f*Math.cos(e),f*Math.sin(e)))}const H=volta(P);liso(H,'#7a3f18','#5a2c12',2.4);
+     /* placas: cinco no meio e quatro de cada lado, cada uma com anel claro e risquinhos */
+     const placas=[];for(let n=0;n<5;n++){const p=-.76+n*.38,w=n==0||n==4?.2:.27;placas.push([[p-.19,-w*.62],[p-.19,w*.62],[p,w],[p+.19,w*.62],[p+.19,-w*.62],[p,-w]])}
+     for(const s of[-1,1])for(let n=0;n<4;n++){const p=-.57+n*.38,f=q=>Math.min(q,Math.sqrt(Math.max(0,.98-p*p)));const r=x=>{const m=Math.hypot(...x);return m>.992?x.map(v=>v*.992/m):x};placas.push([[p,s*.17],[p+.19,s*.27],r([p*1.02+.2,s*f(.94)]),r([p*1.02,s*(f(.94)+.06)]),r([p*1.02-.2,s*f(.94)]),[p-.19,s*.27]])}
+     for(const Q of placas){const m=[0,1].map(e=>Q.reduce((s,p)=>s+p[e],0)/Q.length);if(!ve(...m))continue;const z=f=>{const R=[];Q.forEach((p,n)=>{const q=Q[(n+1)%Q.length];for(let e=0;e<3;e++)R.push(sup(...[0,1].map(v=>mix(m[v],mix(p[v],q[v],e/3),f))))});return R},n=sup(...m),l=clamp(.55-(n[1]-o[1])/46,0,1),b=mixc('#b8621f','#f0a03c',l);
+       liso(z(.9),b);liso(z(.62),mixc(b,'#ffd27a',.5));liso(z(.3),mixc(b,'#fff0b8',.72));g.strokeStyle='#8a461a77';g.lineWidth=1;const r=z(.84);for(let e=1;e<r.length;e+=3){g.beginPath();g.moveTo(mix(n[0],r[e][0],.55),mix(n[1],r[e][1],.55));g.lineTo(r[e][0],r[e][1]);g.stroke()}}
+     const q=sup(.12,0),x=H.map(p=>p[0]),y=Math.min(...H.map(p=>p[1]));g.save();g.beginPath();H.forEach((p,n)=>n?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.clip();g.globalAlpha=.32;oval(g,mix(Math.min(...x),Math.max(...x),.5)+(q[0]-o[0])*.4,y+6.5,(Math.max(...x)-Math.min(...x))*.2,2.8,'#fff');g.restore();g.globalAlpha=1});
+   /* pescoço e cabeça grande */
+   const pr=V(1,0,0)[2]-o[2];/* quanto ela está de frente: a cabeça passa à frente do casco, mas fica atrás dos olhos */
+   tubo([[25,2,0],[30,0,0],[35,-3,0]],10,10.5,c,9-pr*16);el3(45,-10,0,16,14.5,14,c,14-pr*22);el3(54,-4.5,0,8.5,7,9,cla(c,.22),14.2-pr*30,null);
+   for(const[x,y,z,r]of[[42,-23.4,0,4.2],[49,-22.6,0,3.4],[36,-20.6,4,3.2],[36,-20.6,-4,3.2],[45,-21.6,6.5,3],[45,-21.6,-6.5,3]]){const q=V(x,y,z);if(V(0,-.9,z/14)[2]-o[2]>-.3)poe(36,()=>oval(g,q[0],q[1],r,r*.62,cs+'cc'))}
+   mancha(49,-3.5,12.6,3.6,2.4,'#ff9fb0cc',48);for(const s of[-1,1]){const q=V(61.5,-8,s*2.2);if(V(1,0,s*.5)[2]-o[2]>-.35)poe(47,()=>disc(g,q[0],q[1],.95,'#2f6a3a'))}
+   olhos(51,-13,10.4,6.8,.5);boca(46,-3,15.5,12.5,1,0,4)},
  /* arraia */()=>{const c='#7f8fd0',k=Math.sin(t*4)*13;tubo(Array.from({length:10},(_,i)=>[-26-i*4,Math.sin(t*3-i*.4)*i*.5,0]),4,1.6,esc(c,.2),-2);for(const s of[-1,1]){nad([[34,0,s*6],[14,-k*.5,s*32],[-10,-k,s*52],[-12,-k*.4,s*26],[-28,0,s*6]],c,s*.5);}corpo([[-24,0,8,4,6],[-4,0,24,8,15],[18,0,20,8,15],[32,0,9,5,10]],c,'#eef1ff',3);for(const[x,z]of[[-4,9],[8,-8],[-14,-5],[14,7]]){const q=V(x,-7,z);poe(20,()=>oval(g,q[0],q[1],3.2,2,'#dfe6ff'))}olhos(29,-6,10,5.2);boca(26,3,12,10,.8,2.4)},
  /* golfinho */()=>{const c='#6fb4e8';leque(-42,0,18,19,c);costas(-8,-17,22,20,c,.9);corpo([[-43,0,6,4,4],[-24,-1,16,11,9],[2,-3,24,19,15],[24,-3,15,15,13],[34,0,9,9,9]],c,'#e8f6ff');corpo([[36,3,8,5,5.5],[49,4,7,3.6,4]],cla(c,.1),0,12);lateral(8,9,13,20,15,c);olhos(28,-5,11.5,4.8,.3);boca(38,4,18,5,1.1,0,-1)},
  /* tubarão */()=>{const c='#8a9ab0';cauda(-42,20,25,c,9);costas(0,-17,30,28,c,.75);corpo([[-43,0,7,5,4],[-24,-1,18,12,10],[4,-2,26,20,17],[28,-2,17,15,14],[42,-3,11,9,10]],c,'#eef3f8');for(const x of[6,11,16])faixa(x,0,15,17.5,2,esc(c,.5),-.55,.35);lateral(10,8,14,26,16,c);olhos(36,-8,11.5,4.8,.35);const o=V(0,0,0);for(const s of[-1,1]){if(V(.35,0,s)[2]-o[2]<0)continue;const P=[V(50,5,s*3),V(38,7,s*11),V(25,4,s*14),V(36,13,s*9)];poe(44,()=>poli(g,P,'#7a1a2a',E0,1.4));for(let i=0;i<4;i++)ponta(46-i*5.5,5.6+(i==3?-.8:0),s*(6+i*2.2),0,1,0,6,2.6,'#ffffff',60)}},
@@ -61,7 +87,7 @@ const ES=[
 ];
 const EMPE={2:1,5:1};
 return{EMPE,
- pinta(n,X,Y,s,giro,incl,bravo,rola){mau=bravo;t=G.t;L=[];const cy=Math.cos(giro),sy=Math.sin(giro),cp=Math.cos(incl),sp=Math.sin(incl),a=(n==7?.85:.12)*cy,ca=Math.cos(a),sa=Math.sin(a);
+ pinta(n,X,Y,s,giro,incl,bravo,rola){mau=bravo;t=G.t;L=[];const cy=Math.cos(giro),sy=Math.sin(giro),cp=Math.cos(incl),sp=Math.sin(incl),a=(n==7?.85:n==6?.36:.12)*cy,ca=Math.cos(a),sa=Math.sin(a);
   /* rola um pouco para mostrar as costas */
   V=(x,y,z)=>{const y1=y*ca+z*sa,z1=-y*sa+z*ca,x2=x*cp-y1*sp,y2=x*sp+y1*cp;return[x2*cy-z1*sy,y2,x2*sy+z1*cy]};
   ES[n]();g.save();g.translate(X,Y);g.scale(s,s);g.lineCap=g.lineJoin='round';L.sort((p,q)=>p[0]-q[0]);for(const q of L)q[1]();g.restore()}};
