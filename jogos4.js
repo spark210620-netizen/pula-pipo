@@ -1,4 +1,4 @@
-/* Jogos novos, parte 2: gol, zigue, helice, mosca e nave. Mesmo formato dos outros (ver jogos2.js) */
+/* Jogos novos, parte 2: gol, zigue, helice e nave. Mesmo formato dos outros (ver jogos2.js) */
 (()=>{
 const{M_,topo,fl,sorteia,CORES,eu,premio,pintaPr,pegaPr,ceuJ,lados,caixa,fig,umBicho,vidas,eixo,arrasta}=KIT,{tx,esf,bloco,passa}=KIT2,E0='#07143c';
 
@@ -76,27 +76,6 @@ helice:{n:'Torre Giratória',r:'Gire e caia nos buracos',u:'andar',us:'andares',
       if(a.per){const t=(a.per.k+.5)/16*TAU+J.rot+a.g;if(Math.sin(t)>-.3)pintaPr(Math.cos(t)*RA*rc,y+Math.sin(t)*RA*rc*q-16,a.per)}}
     if(!feito)eu1();for(const c of J.ca){g.save();g.translate(E+c.x,this.tela(0)+c.y);g.rotate(c.a);g.globalAlpha=clamp(c.t*2,0,1);poli(g,[[-15,-7],[13,-10],[17,6],[-11,9]],c.c,esc(c.c,.5),1.5);g.restore()}g.globalAlpha=1;lados()},
   demo(){J.an=[[1,1,1,0,0,0,1,1,2,2,1,1,1,1,1,1],[1,1,2,2,1,1,1,1,1,0,0,0,1,1,1,1]].map((s,n)=>({n,s,g:0,mv:0}));J.y=-58;J.vy=10;J.rot=.05;J.cam=0}},
-
-/* ---------- dardos no alvo que gira ---------- */
-mosca:{n:'Na Mosca',r:'Acerte o alvo que gira',u:'dardo',us:'dardos',d:'Toque para lançar. Não acerte outro dardo!',df:'Clique ou aperte espaço para lançar. Não acerte outro dardo!',clima:'floresta',ch:['leco','laranja'],
-  ini(){Object.assign(J,{fase:0,an:0,v:1,voo:null,fal:null,tr:0,troca:0,bate:0,joga:0,pc:[]});this.monta()},
-  R(){return J.demo?74:PW*.25},Y(){return J.demo?106:topo()+this.R()+44},
-  monta(){J.fase++;const f=J.fase,chefe=f%5==0;J.chefe=chefe;J.falta=chefe?10:Math.min(10,5+fl(f/2));J.tot=J.falta;J.da=[];J.ad=[];const n=Math.min(5,fl((f-1)/2)),a0=R()*TAU;for(let i=0;i<n;i++)J.da.push(a0+i/n*TAU);for(let i=0;i<1+(R()<.5);i++)J.ad.push({a:a0+(i+.5)/Math.max(1,n)*TAU+.1,...premio()});J.mod=chefe?3:f<3?0:fl(R()*4);J.dir=R()<.5?-1:1;J.t=0},
-  desce(){if(J.voo||J.morto||J.falta<1||J.troca>0)return;J.voo={y:this.y0()};J.joga=1;Som.fx('vento');vibra(5)},tecla(k){if(k==' ')this.desce()},y0(){return J.demo?H-60:H-176},
-  passo(d){J.bate=Math.max(0,J.bate-d*6);J.joga=Math.max(0,J.joga-d*5);for(const p of J.pc){p.vy+=1000*d;p.x+=p.vx*d;p.y+=p.vy*d;p.a+=p.w*d;p.t-=d}J.pc=J.pc.filter(p=>p.t>0);if(J.fal){J.fal.vy+=1400*d;J.fal.x+=J.fal.vx*d;J.fal.y+=J.fal.vy*d;J.fal.a+=14*d}
-    J.t+=d;const q=Math.min(1,J.fase/14),b=mix(1.5,2.9,q),t=J.t;J.v=J.dir*[b,b*(1+.55*Math.sin(t*1.7)),b*(Math.sin(t*.9)>.2?1.25:.45),b*1.25*Math.sin(t*1.1+1)+.35][J.mod];if(!J.morto)J.an+=J.v*d;if(J.troca>0){J.troca-=d;if(J.troca<=0)this.monta();return}if(!J.ini||J.morto||!J.voo)return;
-    J.voo.y-=1750*d;const r=this.R(),Y=this.Y()+r;if(J.voo.y-26>Y)return;const a=mod(Math.PI/2-J.an,TAU),per=(x,l)=>Math.abs(Math.atan2(Math.sin(x-a),Math.cos(x-a)))<l;
-    if(J.da.some(x=>per(x,.155))){J.voo=null;J.fal={x:0,y:Y+26,vx:120,vy:-260,a:0};puff(0,Y+24,12,'#fff',220);return morreJ('quebra')}J.voo=null;J.da.push(a);J.falta--;J.bate=1;Som.fx('pisa');vibra(12);puff(0,Y,6,'#ffd9a0',130);pontoJ(J.pts+1);for(const p of J.ad)if(per(p.a,.2)){p.fim=1;pegaPr(0,Y+8,p)}J.ad=J.ad.filter(p=>!p.fim);
-    if(!J.falta){J.troca=.85;const c=J.chefe?'#ffd23e':'#c98a4a';for(let i=0;i<12;i++){const t=i/12*TAU;J.pc.push({x:Math.cos(t)*r*.5,y:this.Y()+Math.sin(t)*r*.5,vx:Math.cos(t)*240,vy:Math.sin(t)*200-160,a:t,w:(R()-.5)*12,t:1.1,c:i%2?c:cla(c,.3)})}Som.fx(J.chefe?'recorde':'vence');treme(.25);vibra([20,20,40]);aviso(J.chefe?'Chefão vencido!':'Alvo '+J.fase+' feito!');if(J.chefe)for(const s of[-50,0,50])pegaPr(s,this.Y(),premio())}},
-  dardo(x,y,a,c,z=1){g.save();g.translate(x,y);g.rotate(a);g.scale(z,z);poli(g,[[0,-26],[-2.6,-12],[2.6,-12]],'#dfe6f5','#5a6280',1);caixa(-3.6,-13,7.2,24,3,grad(-13,11,'#ffffff','#8d96b4'),'#39415c',1);for(let i=0;i<3;i++){g.fillStyle='#39415c55';g.fillRect(-3,-8+i*5,6,1.8)}poli(g,[[0,8],[-9,18],[-9,31],[0,25]],cla(c,.2),esc(c,.55),1.2);poli(g,[[0,8],[9,18],[9,31],[0,25]],esc(c,.15),esc(c,.55),1.2);g.restore()},
-  pinta(){ceuJ('#2f7f8f','#bfe8b0');const E=M_(),Y=this.Y(),r=this.R(),b=J.bate*5;for(let i=0;i<9;i++){const x=mod(i*97,W+60)-30;g.fillStyle=i%2?'#1f5f5a44':'#1f6f5a33';poli(g,[[x-50,H*.78],[x,H*(.34+i%3*.08)],[x+50,H*.78]],g.fillStyle)}g.fillStyle=NATAL?GRA[1]:'#5cb548';g.fillRect(0,H*.78,W,H);
-    const c=J.demo?0:J.fase-1;if(J.troca<=0){/* os dardos entram no alvo por trás da borda */for(const a of J.da){const t=a+J.an;this.dardo(E+Math.cos(t)*(r+14),Y-b+Math.sin(t)*(r+14),t-Math.PI/2,CORES[c%6],r/85)}for(const p of J.ad){const t=p.a+J.an;pintaPr(Math.cos(t)*(r+13),Y-b+Math.sin(t)*(r+13),p)}
-      const s=sprite('alvo'+(J.chefe?'c':c%4),240,240,k=>{const C=J.chefe?['#ffd23e','#a8741a','#fff3b0']:[['#c98a4a','#5a3418','#f0c98a'],['#ff5f6d','#7a1f33','#ffffff'],['#4fb8ff','#173a7a','#ffffff'],['#5cc062','#1f5f28','#ffe27a']][c%4];disc(k,120,126,112,'#0004');const f=k.createLinearGradient(20,10,220,230);f.addColorStop(0,cla(C[1],.35));f.addColorStop(1,esc(C[1],.3));disc(k,120,120,112,f,E0,3);for(let i=0;i<4;i++){const q=k.createRadialGradient(90,80,6,120,120,100);const z=i%2?C[2]:C[0];q.addColorStop(0,cla(z,.35));q.addColorStop(1,esc(z,.14));disc(k,120,120,98-i*25,q,esc(C[1],.1),2)}disc(k,120,120,10,'#ff3b4e',E0,2);for(let i=0;i<10;i++){const a=i/10*TAU;disc(k,120+Math.cos(a)*105,120+Math.sin(a)*105,3.4,cla(C[0],.5),esc(C[1],.3),1)}},1.5);g.save();g.translate(E,Y-b);g.rotate(J.an);g.drawImage(s,-r*240/224,-r*240/224,r*480/224,r*480/224);g.restore();if(J.chefe&&!J.demo){g.save();g.translate(E,Y-b);tx('CHEFE',0,-r*.0,24,'#fff',5);g.restore()}}
-    for(const p of J.pc){g.save();g.translate(E+p.x,p.y);g.rotate(p.a);g.globalAlpha=clamp(p.t*2,0,1);poli(g,[[-16,-9],[14,-12],[19,7],[-12,11]],p.c,esc(p.c,.5),2);g.restore()}g.globalAlpha=1;
-    if(J.voo)this.dardo(E,J.voo.y,0,CORES[c%6],1.1);else if(J.falta>0&&!J.fal&&J.troca<=0)this.dardo(E,this.y0(),0,CORES[c%6],1.1);if(J.fal)this.dardo(E+J.fal.x,J.fal.y,J.fal.a,CORES[c%6],1.1);
-    if(!J.demo){for(let i=0;i<J.tot;i++){const y=H-120-i*17;this.dardoI(E-PW/2+24,y,i<J.falta)}oval(g,E,H-38,46,9,'#0003');eu(0,H-84+J.joga*5,.78,{ly:-.9,p:J.joga>0?-.8:0,tonto:J.morto})}lados()},
-  dardoI(x,y,on){poli(g,[[x-9,y],[x+5,y-3],[x+12,y],[x+5,y+3]],on?'#fff':'#07143c44',on?E0:null,1.2)},
-  demo(){J.da=[.3,1.2,2.7,4.1,5.2];J.ad=[{a:3.5}];J.an=.2;J.voo={y:214};J.fase=2;J.chefe=0}},
 
 /* ---------- defesa no espaço ---------- */
 nave:{n:'Invasão Estelar',r:'Atire e desvie',u:'invasor',us:'invasores',d:'Arraste para voar. Os tiros saem sozinhos!',df:'Leve o mouse ou use as setas. Os tiros saem sozinhos!',clima:'espaco',ch:['pipo','brilho'],
