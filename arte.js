@@ -189,7 +189,7 @@ const VEST={
 };
 const NOSOLHOS={oculos:1,mergulho:1,astro:1};
 function veste(g,ch,ac,o){
-  const f=VEST[ac],e=o.topo&&ENCT[ch]||ENC[ch];if(!f)return;
+  const f=VEST[ac],e=o.topo&&ENCT[ch]||o.frente&&ENCF[ch]||ENC[ch];if(!f)return;
   g.save();if(!NOSOLHOS[ac]&&!(ac=='fone'&&e.f)){const q=e.t;g.translate(q[0],q[1]);if(e.i)g.rotate(Math.PI);g.scale(q[2],q[2])}else if(e.i&&(ac=='oculos'||ac=='mergulho')){g.translate(0,2*e.o[1]);g.scale(1,-1)}f(g,o,e);g.restore();
 }
 /* ---------- de costas, correndo para dentro da tela (Corre, Leco!) ----------
@@ -327,6 +327,29 @@ const TOPO={
     oval(g,0,-18,32,20,volume(g,0,-18,32,20,k),k.d);g.globalAlpha=.4;g.strokeStyle=k.d;g.lineWidth=1.4;g.beginPath();g.arc(0,-30,20,.5,Math.PI-.5);g.stroke();g.globalAlpha=1;for(const s of[-1,1])eye(g,s*11,-38,7.8,k,o)},
   zeca(g,k,t,o){oval(g,0,-22,25,19,volume(g,0,-20,25,20,k),k.d);g.beginPath();g.moveTo(-15,-38);g.quadraticCurveTo(0,-46,15,-38);g.strokeStyle=k.d;g.lineWidth=2;g.stroke();for(const s of[-1,1]){disc(g,s*14,-30,10,volume(g,s*14,-30,10,10,k,k.l),k.d,.9);eye(g,s*14,-31,8,k,o);disc(g,s*3,-38.5,.9,k.d)}}
 };
+/* ---------- de frente, em pé: barriga e rosto virados para a câmera, para quem tem focinho comprido (banda do show e rostos do Trio) ---------- */
+const ENCF={leco:{t:[0,-38,.86],o:[10.5,-31,7],c:[0,-24,30,27]},lili:{t:[0,-41,.9],o:[12.5,-31,8.2],c:[0,-25,31,29]},joca:{t:[0,-42,.84],o:[10.5,-36,7.2],c:[0,-26,30,30]}};
+const deFrente=q=>(g,k,t,o)=>{const cr=mixc(cla(k.c,.62),'#fff3cf',.45),b=o.canta||0;
+  const e=arm(g,7,27,.5+Math.sin(t*2)*.08,-.2,q.rabo,7.4,7.2,k,0,.35);q.ponta?.(g,k,e);
+  for(const s of[-1,1]){for(let i=0;i<3;i++)seg(g,s*(9+i*2.6),25+i*5.4,5.6-i*.3,0,k.em(.4+i*.15),k.m);q.pata(g,k,s*16,40,s>0?.55:Math.PI-.55);
+    if(!o.toca){const f=arm(g,s*13,-3,s>0?.8:Math.PI-.8,s*.16,5,4.6,5.4,k,0);q.pata(g,k,f[0]+s*2,f[1]+3,Math.PI/2)}}
+  for(let i=4;i>=0;i--){const y=-5+i*7.6,rx=q.larg-Math.abs(i-2.2)*.9;q.lado?.(g,k,0,y,rx);oval(g,0,y,rx,7,volume(g,0,y,rx,8,k,k.em(i/9)),k.d);oval(g,0,y+.6,rx*.64,5.4,cr,esc(cr,.22),0,.9)}
+  q.cabeca(g,k,o,t,b,cr)};
+/* boca na ponta do focinho; abre quando a estrela canta */
+const bocaF=(g,k,y,l,b)=>{if(b>.12){g.beginPath();g.moveTo(-l,y-1);g.quadraticCurveTo(0,y+3,l,y-1);g.quadraticCurveTo(l*.7,y+4+b*9,0,y+4+b*9);g.quadraticCurveTo(-l*.7,y+4+b*9,-l,y-1);g.fillStyle='#7a1830';g.fill();g.strokeStyle=k.d;g.lineWidth=1.5;g.stroke();oval(g,0,y+2.5+b*6,l*.42,1+b*2,'#ff7d96')}else{g.beginPath();g.moveTo(-l,y-1);g.quadraticCurveTo(0,y+6,l,y-1);g.strokeStyle=k.d;g.lineWidth=2;g.stroke()}};
+const FRENTE={
+  leco:deFrente({rabo:8,larg:14,pata:dedos(4,6,1.7),lado(g,k,x,y,rx){for(const s of[-1,1])espinho(g,x+s*(rx-1),y,s*1.35,6,k)},ponta(g,k,e){espinho(g,e[0],e[1],e[3]+Math.PI/2,9,k)},
+    cabeca(g,k,o,t,b,cr){for(let i=-4;i<5;i++){if(o.ac&&Math.abs(i)<3)continue;const a=i*.36;espinho(g,Math.sin(a)*20,-24-Math.cos(a)*15,a,10-Math.abs(i)*.6,k)}
+      oval(g,0,-23,21,17,volume(g,0,-24,21,18,k),k.d,0,1.1);oval(g,0,-15.5,14.5,9.6,volume(g,0,-17,15,11,k,k.l),k.d,0,.9);for(const s of[-1,1]){disc(g,s*3.2,-20.5,1.1,k.d);espinho(g,s*17,-17,s*2,5,k);disc(g,s*10.5,-31,8.2,k.l,k.d,.8);eye(g,s*10.5,-31,7,k,o)}bocaF(g,k,-13.5,8.5,b)}}),
+  lili:deFrente({rabo:8,larg:14,pata:dedos(5,8,2.3),
+    cabeca(g,k,o,t,b){g.beginPath();g.moveTo(-23,-21);g.bezierCurveTo(-23,-36,-12,-42,0,-42);g.bezierCurveTo(12,-42,23,-36,23,-21);g.bezierCurveTo(22,-8,10,-5,0,-5);g.bezierCurveTo(-10,-5,-22,-8,-23,-21);g.fillStyle=volume(g,0,-25,23,20,k);g.fill();g.strokeStyle=k.d;g.lineWidth=1.1;g.stroke();
+      for(const s of[-1,1]){disc(g,s*12.5,-31,9.8,k.l,k.d,.8);eye(g,s*12.5,-31,8.2,k,o);disc(g,s*2.6,-20.5,1,k.d);oval(g,s*16,-17,3.6,2.3,'#ff8fae99')}bocaF(g,k,-14,10.5,b)}}),
+  joca:deFrente({rabo:9,larg:15.5,pata:dedos(3,5,2),
+    cabeca(g,k,o,t,b){oval(g,0,-25,20,15,volume(g,0,-26,20,16,k),k.d,0,1.1);for(const s of[-1,1]){disc(g,s*10.5,-36,8.8,volume(g,s*10.5,-36,9,9,k,k.l),k.d,.8);eye(g,s*10.5,-36,7.2,k,o);seg(g,s*17.5,-27,2.6,0,k.l,k.m)}
+      /* queixo desce quando canta; os dentes ficam para fora, dos dois lados do focinho */
+      const q=b>.12?b*8:0;oval(g,0,-11+q,16,7.5,volume(g,0,-11+q,16,8,k,k.em(.35)),k.d,0,1.1);if(q){oval(g,0,-10.5+q*.45,14,4+q*.6,'#7a1830',k.d);oval(g,0,-8.5+q*.8,7,2+q*.15,'#ff7d96')}
+      oval(g,0,-18,18.5,10.5,volume(g,0,-20,19,12,k,k.l),k.d,0,1.1);for(const s of[-1,1]){for(const[x,y]of[[15,-12.4],[10,-9.6],[5,-8.2]])poli(g,[[s*x-2.3,y-.8],[s*x,y+4.6],[s*x+2.3,y-.8]],'#fff',k.d,.6);seg(g,s*5.4,-25.5,3.3,0,k.l,k.m);disc(g,s*5.4,-25.8,1.2,k.d)}}})
+};
 /* desenha um personagem completo */
 function boneco(g,ch,cor,x,y,s,t,o){
   const col=CHARS[ch].cores[cor],n=o.noite||0;
@@ -336,6 +359,7 @@ function boneco(g,ch,cor,x,y,s,t,o){
   g.scale(o.sx||1,o.sy||1);g.lineCap=g.lineJoin='round';
   const k=tons(col.brilha&&n?{...col,c:mixc(col.c,col.brilha,n*.7)}:col,o.quente??(.5+.5*Math.sin(t*1.5)));
   if(o.topo&&TOPO[ch]){TOPO[ch](g,k,t,o);if(o.ac)veste(g,ch,o.ac,o)}
+  else if(o.frente&&FRENTE[ch]){FRENTE[ch](g,k,t,o);if(o.ac)veste(g,ch,o.ac,o)}
   else if(o.nado&&NADO[ch]&&!(o.cima&&ENC[ch].i)){NADO[ch](g,k,t,o);if(o.ac)vesteNado(g,ch,o.ac,o)}
   else{if(o.nado){g.rotate(Math.PI/2);o={...o,lx:o.ly||0,ly:-(o.lx||0)}}if(o.costas)o={...o,costas:ch};ART[ch](g,k,t,o);if(o.ac){if(o.corre)g.translate(0,DESCE[ch]*o.corre.ag);(o.costas?vesteCostas:veste)(g,ch,o.ac,o)}}g.restore();
 }

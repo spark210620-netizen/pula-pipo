@@ -274,6 +274,9 @@ nav{grid-template-columns:repeat(5,1fr);gap:2px}
 #hub #lPula .ir{order:3;align-self:center;margin:0}#hub #l_ritmo{grid-column:1/-1}#hub #l_ritmo canvas{aspect-ratio:16/7}
 #hub #hubN{margin-top:26px}
 @media(max-width:350px){#hub #pulos button{font-size:12.5px}}
-@media(min-width:800px){#hub .vao{max-width:980px;height:230px}#hub .vao h1{font-size:30px}#pulos{max-width:520px}#hub .cena.sec3{grid-template-columns:repeat(3,1fr)}#hub #l_ritmo{grid-column:span 2}#hub #l_ritmo canvas{aspect-ratio:auto;height:0;flex:1 0 auto;min-height:150px}}
+@media(min-width:800px){#hub .vao{max-width:980px;height:230px}#hub .vao h1{font-size:30px}#pulos{max-width:520px}#hub .cena.sec3{grid-template-columns:repeat(3,1fr)}#hub #l_ritmo{grid-column:span 2}#hub #l_ritmo canvas{aspect-ratio:3.27}}
 @media(prefers-reduced-motion:no-preference){#hub{scroll-behavior:smooth}}
 #hub .cj{scroll-margin:20px 0 110px}
+/* quando sobra um cartão sozinho na linha, ele ocupa o espaço todo */
+@media(max-width:799px){#hub #cena1 .cj:last-child:nth-child(odd),#hub #cena2 .cj:last-child:nth-child(odd){grid-column:1/-1}#hub #cena1 .cj:last-child:nth-child(odd) canvas,#hub #cena2 .cj:last-child:nth-child(odd) canvas{aspect-ratio:16/7}}
+@media(min-width:800px){#hub #cena1,#hub #cena2{grid-template-columns:repeat(6,1fr)}#hub #cena1 .cj,#hub #cena2 .cj{grid-column:span 2}#hub #cena1 .cj:nth-child(3n+1):nth-last-child(2),#hub #cena2 .cj:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}#hub #cena1 .cj:nth-child(3n+1):last-child,#hub #cena2 .cj:nth-child(3n+1):last-child{grid-column:3/span 2}}

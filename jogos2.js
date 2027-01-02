@@ -376,8 +376,8 @@ addEventListener('keyup',e=>{if(G.modo=='ritmo')novos.ritmo.larga('k'+(e.key.len
 
 const ima3=(x,y,z)=>{g.save();g.translate(x,y);g.scale(z,z);g.lineCap='butt';for(const[w,c]of[[10,'#07143c'],[7,'#ff4f5d']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(-8,-10);g.lineTo(-8,1);g.arc(0,1,8,Math.PI,0,true);g.lineTo(8,-10);g.stroke()}g.fillStyle='#fff';g.fillRect(-11.5,-11,7,5);g.fillRect(4.5,-11,7,5);g.restore()};
 /* ---------- cartões: cada um mostra uma cena do próprio jogo ---------- */
-const cartao=id=>{const m=novos[id],b=el('button','cj'),c=el('canvas'),s=el('span'),i=el('i','ir');c.width=400;c.height=300;b.id='l_'+id;s.append(el('strong','',m.n),el('em','',m.r),el('small'));i.innerHTML=$('lTrav').querySelector('.ir').innerHTML;b.append(c,s,i);b.onclick=()=>id=='ritmo'?menuDanca():iniciaJ(id);$('cena').append(b);
-  const o=[g,W,H,PW,K,G.t,G.cam,S.ch,S.cor],j={...J};g=c.getContext('2d');W=PW=400;H=300;K=1;G.t=1.2;G.cam=0;[S.ch,S.cor]=m.ch;if(!CHARS[S.ch].cores[S.cor])S.cor=Object.keys(CHARS[S.ch].cores)[0];
+const cartao=id=>{const m=novos[id],b=el('button','cj'),c=el('canvas'),s=el('span'),i=el('i','ir');/* nítido também em tela grande; o do show é panorâmico, porque o cartão dele é largo */const L=id=='ritmo'?981:400,z=1.6;c.width=L*z;c.height=300*z;b.id='l_'+id;s.append(el('strong','',m.n),el('em','',m.r),el('small'));i.innerHTML=$('lTrav').querySelector('.ir').innerHTML;b.append(c,s,i);b.onclick=()=>id=='ritmo'?menuDanca():iniciaJ(id);$('cena').append(b);
+  const o=[g,W,H,PW,K,G.t,G.cam,S.ch,S.cor],j={...J};g=c.getContext('2d');g.scale(z,z);W=L;PW=400;H=300;K=1;G.t=1.2;G.cam=0;[S.ch,S.cor]=m.ch;if(!CHARS[S.ch].cores[S.cor])S.cor=Object.keys(CHARS[S.ch].cores)[0];
   try{J.demo=1;J.morto=J.ini=J.pts=0;m.ini();m.demo();m.pinta()}finally{[g,W,H,PW,K,G.t,G.cam,S.ch,S.cor]=o;for(const k in J)delete J[k];Object.assign(J,j);G.fx=[]}};
 for(const id in novos)cartao(id);
 /* peças que os jogos dos outros arquivos também usam */

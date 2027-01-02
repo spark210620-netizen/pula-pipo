@@ -1,37 +1,8 @@
-/* Jogos novos, parte 2: corta, gol, zigue, helice, mosca e nave. Mesmo formato dos outros (ver jogos2.js) */
+/* Jogos novos, parte 2: gol, zigue, helice, mosca e nave. Mesmo formato dos outros (ver jogos2.js) */
 (()=>{
 const{M_,topo,fl,sorteia,CORES,eu,premio,pintaPr,pegaPr,ceuJ,lados,caixa,fig,umBicho,vidas,eixo,arrasta}=KIT,{tx,esf,bloco,passa}=KIT2,E0='#07143c';
 
 KIT.regista({
-/* ---------- cortar frutas ---------- */
-corta:{n:'Salada Ninja',r:'Corte as frutas no ar',u:'fruta',us:'frutas',d:'Deslize o dedo para cortar as frutas. Cuidado com as bombas!',df:'Clique e arraste para cortar. Cuidado com as bombas!',clima:'pantano',ch:['zeca','verde'],
-  FR:[['#3f9a3a','#ff5b6a',34],['#ff9a2e','#ffc35a',26],['#e8323c','#fff1c9',26],['#c8dc3a','#eef7a0',23],['#8a5f36','#9fd34a',24],['#7a4a2c','#ffffff',29],['#9a4fd0','#e8b8ff',25]],
-  ini(){Object.assign(J,{fr:[],me:[],go:[],ra:[],vid:3,prox:.4,onda:0,cor:0,tc:0,px:null,pula:0})},
-  desce(x,y){J.px=[x,y];J.cor=0;J.ra=[{x,y,t:.16}]},solta(){this.combo();J.px=null},cancela(){J.px=null},
-  combo(){if(J.cor>2){const[x,y]=J.px||[0,H/2];voa(clamp(x,-PW/2+90,PW/2-90),y-30,J.cor+' de uma vez!','#ffe27a');pontoJ(J.pts+J.cor);Som.fx('vence');if(J.cor>3)pegaPr(x,y,premio())}J.cor=0},
-  move(x,y){if(!J.px)J.px=[x,y];const[a,b]=J.px,l=Math.hypot(x-a,y-b);if(l<5)return;J.px=[x,y];J.ra.push({x,y,t:.16});J.tc=.25;const an=Math.atan2(y-b,x-a);
-    for(const f of J.fr){if(f.fim)continue;const t=clamp(((f.x-a)*(x-a)+(f.y-b)*(y-b))/l/l,0,1);if(Math.hypot(f.x-a-(x-a)*t,f.y-b-(y-b)*t)>f.r+5)continue;f.fim=1;
-      if(f.k=='bomba'){puff(f.x,f.y,24,'#ffb52e',300);J.cor=0;Som.fx('quebra');this.perde(f,'Bomba!');if(J.morto)return;continue}if(f.k=='per'){pegaPr(f.x,f.y,f);continue}
-      const c=this.FR[f.k];J.cor++;J.pula=1;for(const s of[-1,1])J.me.push({x:f.x,y:f.y,vx:f.vx+Math.sin(an)*s*95,vy:f.vy*.4-Math.cos(an)*s*95-60,a:an,s,w:s*(2+R()*3),r:f.r,k:f.k});puff(f.x,f.y,12,c[1],230,500);J.go.push({x:f.x,y:f.y,r:f.r*(.8+R()*.6),c:c[1],t:1.6,g:R()*6});pontoJ(J.pts+1);Som.fx('splash');Som.fx('mosca',Math.min(10,J.cor*2));vibra(8)}},
-  perde(f,t){J.vid--;treme(.3);vibra(50);voa(clamp(f.x,-PW/2+60,PW/2-60),Math.min(f.y,H-70),t,'#ff9aa6');if(J.vid<=0)morreJ('dor');else Som.fx('nega')},
-  passo(d){J.pula=Math.max(0,J.pula-d*3);for(const r of J.ra)r.t-=d;J.ra=J.ra.filter(r=>r.t>0);for(const m of J.me){m.vy+=900*d;m.x+=m.vx*d;m.y+=m.vy*d;m.a+=m.w*d}J.me=J.me.filter(m=>m.y<H+60);for(const o of J.go)o.t-=d;J.go=J.go.filter(o=>o.t>0);if(J.tc>0&&(J.tc-=d)<=0)this.combo();if(!J.ini||J.morto)return;
-    const q=Math.min(1,J.pts/110);if((J.prox-=d)<0){J.onda++;const n=Math.min(6,1+fl(R()*(1.6+q*4)));J.prox=mix(1.9,1.15,q)+n*.1;const hh=H-topo();for(let i=0;i<n;i++){const u=R(),k=J.onda>2&&u<mix(.1,.25,q)?'bomba':u>.95?'per':fl(R()*7),x=(R()-.5)*(PW-90),al=hh*(.55+R()*.32),vy=-Math.sqrt(2*620*al);J.fr.push({x,y:H+40+i*34,vx:-x*.45+(R()-.5)*70,vy,k,a:R()*6,w:(R()-.5)*6,r:typeof k=='number'?this.FR[k][2]*Math.min(1.1,PW/340):24,...(k=='per'?premio():0)})}Som.fx('vento')}
-    for(const f of J.fr){f.vy+=620*d;f.x+=f.vx*d;f.y+=f.vy*d;f.a+=f.w*d;if(!f.fim&&f.vy>0&&f.y>H+46){f.fim=1;if(typeof f.k=='number')this.perde(f,'Escapou!');if(J.morto)return}}J.fr=J.fr.filter(f=>!f.fim)},
-  /* fruta inteira e a metade cortada, com a polpa aparecendo */
-  fruta(k,r){const c=this.FR[k][0];esf(0,0,r,c);if(k==0){g.save();g.beginPath();g.arc(0,0,r*.96,0,TAU);g.clip();g.strokeStyle='#1f5f28';g.lineWidth=r*.16;for(const a of[-.75,-.28,.28,.75]){g.beginPath();g.moveTo(a*r*.3,-r);g.quadraticCurveTo(a*r*1.7,0,a*r*.3,r);g.stroke()}g.restore();oval(g,-r*.34,-r*.48,r*.25,r*.12,'#ffffff88',null,-.6)}
-    else if(k==1||k==3){g.fillStyle=esc(c,.3);for(let i=0;i<7;i++)disc(g,Math.cos(i*2.4)*r*.55,Math.sin(i*2.4)*r*.55,r*.045,esc(c,.3));disc(g,0,-r*.9,r*.12,'#3f9a3a')}
-    else if(k==2||k==6){g.strokeStyle='#5a3418';g.lineWidth=3;g.beginPath();g.moveTo(0,-r*.8);g.quadraticCurveTo(2,-r*1.15,6,-r*1.3);g.stroke();oval(g,r*.38,-r*1.12,r*.3,r*.14,'#5cc062','#2a7a38',-.4,1.2)}
-    else if(k==5){for(const[x,y]of[[-.2,-.5],[.2,-.5],[0,-.25]])disc(g,x*r,y*r,r*.1,'#3a2012')}},
-  metade(m){const r=m.r,[c,p]=this.FR[m.k];g.save();g.translate(M_()+m.x,m.y);g.rotate(m.a);g.scale(1,m.s);g.beginPath();g.arc(0,0,r,0,Math.PI);g.closePath();g.save();g.clip();this.fruta(m.k,r);g.restore();
-    oval(g,0,0,r,r*.3,m.k==5?'#5a3a20':cla(c,.3),esc(c,.5),0,1.5);oval(g,0,0,r*.87,r*.24,p);if(m.k==0||m.k==4)for(let i=0;i<7;i++){const a=i/7*TAU;oval(g,Math.cos(a)*r*.48,Math.sin(a)*r*.13,2.4,1.3,'#2a1508')}else if(m.k==5)oval(g,0,0,r*.55,r*.13,'#dfe9f5');else if(m.k!=2)for(let i=0;i<8;i++){const a=i/8*TAU;g.strokeStyle='#ffffff99';g.lineWidth=1.3;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*r*.8,Math.sin(a)*r*.21);g.stroke()}g.restore()},
-  pinta(){const E=M_();{g.fillStyle=grad(0,H,'#8a5630','#5a3418');g.fillRect(0,0,W,H);for(let x=0;x<W;x+=58){g.fillStyle=x/58%2?'#ffffff0a':'#0000000f';g.fillRect(x,0,58,H);g.fillStyle='#2a150855';g.fillRect(x,0,2.5,H)}for(let i=0;i<12;i++){g.strokeStyle='#3a200f44';g.lineWidth=2;const x=mod(i*139,W),y=mod(i*223,H);g.beginPath();g.ellipse(x,y,7,18,0,0,TAU);g.stroke()}}KIT.enfeita(.3);
-    for(const o of J.go){g.globalAlpha=Math.min(1,o.t)*.5;for(let i=0;i<6;i++){const a=o.g+i*1.1;disc(g,E+o.x+Math.cos(a)*o.r*.6,o.y+Math.sin(a)*o.r*.6,o.r*(.28+i%3*.14),o.c)}g.globalAlpha=1}
-    if(!J.demo)eu(0,H-50,.66,{ly:-.8,lx:J.px?clamp(J.px[0]/120,-1,1):0,p:J.pula>0?-.7:0,tonto:J.morto});
-    for(const f of J.fr){if(f.k=='per'){pintaPr(f.x,f.y,f);continue}g.save();g.translate(E+f.x,f.y);if(f.k=='bomba'){disc(g,0,0,f.r*1.35,'#ff2b4d33');g.rotate(f.a);esf(0,0,f.r,'#39405c');caixa(-6,-f.r-7,12,10,3,'#8d96b4',E0,1.5);g.strokeStyle='#e0b47a';g.lineWidth=3;g.beginPath();g.moveTo(0,-f.r-6);g.quadraticCurveTo(8,-f.r-18,16,-f.r-14);g.stroke();disc(g,17,-f.r-14,5+Math.sin(G.t*30)*2,'#ffb52e');disc(g,17,-f.r-14,2.5,'#fff6b0');tx('!',0,1,25,'#ff5f6d',0)}else{g.rotate(f.a);this.fruta(f.k,f.r)}g.restore()}
-    for(const m of J.me)this.metade(m);
-    /* rastro da lâmina */const P=J.ra;if(P.length>1)for(let i=1;i<P.length;i++){const w=P[i].t/.16*(i/P.length);for(const[c,k]of[['#7fe3ff88',13],['#ffffff',6]]){g.strokeStyle=c;g.lineWidth=k*w;g.lineCap='round';g.beginPath();g.moveTo(E+P[i-1].x,P[i-1].y);g.lineTo(E+P[i].x,P[i].y);g.stroke()}}if(!J.demo)vidas(J.vid);lados()},
-  demo(){Object.assign(J,{fr:[{x:-118,y:90,k:1,a:.3,r:34},{x:120,y:78,k:2,a:-.2,r:34},{x:-96,y:226,k:3,a:0,r:28},{x:128,y:214,k:'bomba',a:.1,r:28}],me:[{x:-16,y:176,a:-.5,s:1,r:58,k:0},{x:14,y:112,a:-.5,s:-1,r:58,k:0}],go:[{x:0,y:146,r:60,c:'#ff5b6a',t:1,g:0}],ra:[{x:-150,y:226,t:.16},{x:-60,y:176,t:.16},{x:40,y:120,t:.16},{x:140,y:52,t:.16}]})}},
-
 /* ---------- pênaltis ---------- */
 gol:{n:'Gol de Placa',r:'Chute e vença o goleiro',u:'gol',us:'gols',d:'Deslize da bola para o gol. Quanto maior o deslize, mais alto o chute!',df:'Arraste da bola para o gol, ou mire com as setas e chute com espaço',clima:'ceu',ch:['joca','verde-neon'],
   ini(){Object.assign(J,{vid:3,st:'mira',t:0,bx:0,by:0,bh:0,bz:0,tx:0,th:0,kx:0,kv:0,kd:0,gk:this.goleiro(),s0:null,mx:0,rede:0,sq:0,alvo:null,res:'',fest:0});this.novo()},
