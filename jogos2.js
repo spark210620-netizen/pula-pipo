@@ -137,7 +137,7 @@ come:{n:'Bocão do Mar',r:'Coma os menores',u:'bocada',us:'bocadas',d:'Arraste p
   pinta(){OCEANO.fundo();
     const l=J.os.slice().sort((a,b)=>a.r-b.r);for(const o of l){const x=(o.x-J.px)*J.zo,y=H/2+(o.y-J.py)*J.zo,r=o.r*J.zo;if(Math.abs(x)>W/2+r*1.3||y<-r*1.3||y>H+r*1.3)continue;if(o.per)pintaPr(x,y,o);else{OCEANO.bicho(o.i,M_()+x+(o.mira>0?Math.sin(G.t*60)*2.5:0),y,r,o.a,o.i>J.nv,o);if(o.mira>0){disc(g,M_()+x,y,r*1.06+4,'#ff2b4d33','#ff2b4d',4);g.font='400 32px "Lilita One",sans-serif';g.textAlign='center';g.lineWidth=6;g.strokeStyle='#fff';const ey=Math.max(topo()+90,y-r-12);g.strokeText('!',M_()+x,ey);g.fillStyle='#ff2b4d';g.fillText('!',M_()+x,ey);g.textAlign='left'}}}
     if(J.aro>0){const q=1-J.aro/.7;g.globalAlpha=1-q;disc(g,M_(),H/2,J.r*J.zo*(1+q*1.6),null,'#ffe27a',6*(1-q)+1);g.globalAlpha=1}
-    if(!J.sumiu){boneco3(g,S.ch,S.cor,M_(),H/2,J.r*J.zo/40*(1+J.nhac*.34),G.t,{giro:J.giro,incl:J.incl,ac:J.demo?null:S.ac,p:S.ch=='pipo'&&J.nhac>0?.8*J.nhac/.42:0,boca:S.ch=='caco'?J.nhac*1.4:J.boca,garra:S.ch=='caco'&&!J.demo?J.boca:null})}
+    if(!J.sumiu){boneco3(g,S.ch,S.cor,M_(),H/2-(S.ch=='pipo'?J.r*J.zo*.2:0),J.r*J.zo/40*(1+J.nhac*.34),G.t,{giro:J.giro,incl:J.incl,ac:J.demo?null:S.ac,p:S.ch=='pipo'&&J.nhac>0?.8*J.nhac/.42:0,boca:S.ch=='caco'?J.nhac*1.4:J.boca,garra:S.ch=='caco'&&!J.demo?J.boca:null})}
     for(const m of J.migas||[]){g.globalAlpha=clamp(m.l*2,0,1);disc(g,M_()+m.x,m.y,m.r,m.c,'#07143c55',1)}g.globalAlpha=1;
     if(!J.demo)OCEANO.barra(J.r*2,topo()+4)},
   demo(){Object.assign(J,{px:0,py:0,r:46,zo:1,nv:5,era:1,ev:1,et:-9,giro:.42,incl:.12,lado:1,nhac:0,aro:0,sumiu:0,os:[{x:-136,y:-66,i:1,r:24,a:0,c:1},{x:108,y:80,i:4,r:25,a:.2,c:3},{x:-112,y:86,i:3,r:25,a:.2,c:5},{x:128,y:-62,i:9,r:58,a:3.1,c:0}]})}},
