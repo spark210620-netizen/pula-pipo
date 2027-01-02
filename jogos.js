@@ -154,7 +154,7 @@ function pilar(x,y0,y1,c,cima){
 }
 function pintaVoa(){
   fundo();if(EVENTO){g.fillStyle='#1b8fdc3d';g.fillRect(0,0,W,H-44);for(let i=0;i<12;i++)disc(g,mod(i*97-G.t*14,W+20)-10,mod(i*131-G.t*(26+i%4*9),H-50),2+i%3*1.6,'#ffffff33','#ffffff88',1)}for(const c of J.cs){const x=W/2+c.x;pilar(x,-20,c.m-c.a/2,c.c,1);pilar(x,c.m+c.a/2,H-40,c.c,0);if(c.per){if(c.ev)pecaD(x,c.m);else g.drawImage(perolaS(0),x-14,c.m-14,28,28)}}
-  boneco(g,S.ch,S.cor,W/2+VX(),J.y,.6,G.t,{nado:1,ac:S.ac,p:clamp(-J.vy/500,-1,1),lx:.7,ly:clamp(J.vy/500,-1,1),tonto:J.morto,rot:J.morto?J.gira:clamp(J.vy/1100,-.3,.45),noite:0});
+  const fino3=['leco','lili','joca'].includes(S.ch);boneco(g,S.ch,S.cor,W/2+VX()-(fino3?5:0),J.y,fino3?.7:.6,G.t,{nado:S.ch!='pipo',ac:S.ac,p:clamp(-J.vy/500,-1,1),lx:.7,ly:clamp(J.vy/500,-1,1),tonto:J.morto,rot:J.morto?J.gira:clamp(J.vy/1100,-.3,.45),noite:0});
 }
 
 /* ---------- Central: uma prainha com o personagem e um lugar para cada jogo ---------- */
