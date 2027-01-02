@@ -1,7 +1,7 @@
 /* Central de jogos e os joguinhos extras. Todos dividem personagem, acessório e pérolas com o Pula, Pipo! */
 const JOGOS={
-  trav:{n:'Atravessa, Zeca!',u:'travessia',us:'travessias',d:'Toque para avançar. Deslize para os lados ou para trás.',df:'Use as setas para andar',clima:'floresta',ini:()=>iniciaTrav(),passo:d=>passoTrav(d),pinta:()=>pintaTrav()},
-  voa:{n:'Nada, Caco!',u:'coral',us:'corais',d:'Toque para nadar para cima',df:'Aperte espaço para nadar para cima',clima:'mar',ini:()=>iniciaVoa(),passo:d=>passoVoa(d),pinta:()=>pintaVoa()}
+  trav:{n:'Travessia Maluca',u:'travessia',us:'travessias',d:'Toque para avançar. Deslize para os lados ou para trás.',df:'Use as setas para andar',clima:'floresta',ini:()=>iniciaTrav(),passo:d=>passoTrav(d),pinta:()=>pintaTrav()},
+  voa:{n:'Aperto no Recife',u:'coral',us:'corais',d:'Toque para nadar para cima',df:'Aperte espaço para nadar para cima',clima:'mar',ini:()=>iniciaVoa(),passo:d=>passoVoa(d),pinta:()=>pintaVoa()}
 };
 const J={};const ehMini=m=>Object.hasOwn(JOGOS,m);
 const perJ=(x,y)=>{J.per++;$('hp').textContent=J.per;Som.fx('perola',J.per%8);vibra(6);puff(x,y,6,'#fff')};
@@ -130,7 +130,7 @@ const VX=()=>-PW*.2;
 function iniciaVoa(){G.cam=-(H-46);Object.assign(J,{y:H*.42,vy:0,cs:[],dist:0,meio:H*.42,gira:0});
   /* os primeiros corais já estão na tela antes do primeiro toque */
   const fim=Math.max(W,PW)/2+50;let x=PW*.3;for(let i=0;x<fim;i++,x+=235)J.cs.push(novoCoral(x,i?205:235,i));J.prox=x-fim}
-const novoCoral=(x,a,anda=1)=>{if(anda)J.meio=clamp(J.meio+(R()*2-1)*190,a/2+70,H-46-a/2-50);return{x,m:J.meio,a,c:Math.floor(R()*5),per:R()<.45,ev:EVENTO&&R()<.5}};
+const novoCoral=(x,a,anda=1)=>{if(anda){/* nunca dois buracos na mesma altura: cada um sobe ou desce bastante, e mais ainda depois do começo */const n=J.cs.length+J.pts,lo=a/2+44,hi=H-46-a/2-26,p=mix(70,mix(130,215,Math.min(1,n/14)),R());let s=R()<.5?-1:1;if(J.meio+s*p<lo||J.meio+s*p>hi)s=-s;J.meio=clamp(J.meio+s*p,lo,hi)};return{x,m:J.meio,a,c:Math.floor(R()*5),per:R()<.45,ev:EVENTO&&R()<.5}};
 function nada(){if(G.modo!='voa'||J.morto)return;comecaJ();J.vy=-345;Som.fx('pulo',S.ch);vibra(6);puff(VX(),G.cam+J.y+20,3,'#e8fbff',50)}
 function passoVoa(d){
   if(!J.ini){J.y=H*.42+Math.sin(G.t*3)*8;return}

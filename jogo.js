@@ -572,14 +572,14 @@ function foto(){
   const gl=x.createRadialGradient(w/2,720,40,w/2,720,520);gl.addColorStop(0,'#ffffff66');gl.addColorStop(1,'#ffffff00');x.fillStyle=gl;x.fillRect(0,0,w,h);
   boneco(x,S.ch,S.cor,w/2,760,S.ch=='pipo'||S.ch=='caco'||S.ch=='zeca'?5.8:5,1,{ac:S.ac,p:0,wave:S.ch!='caco'&&S.ch!='zeca',lx:0,ly:0,noite:a>520?1:0});
   x.textAlign='center';x.lineJoin='round';const tx=(s,y,t,cr='#fff')=>{x.font=`400 ${t}px "Lilita One",sans-serif`;x.lineWidth=t*.16;x.strokeStyle='#07265c';x.strokeText(s,w/2,y);x.fillStyle=cr;x.fillText(s,w/2,y)};
-  tx('Subi '+a+' m!',210,150);tx('com '+CHARS[S.ch].art+' '+CHARS[S.ch].nome,300,64,'#ffe27a');tx('Pula, Pipo!',1235,92);
+  tx('Subi '+a+' m!',210,150);tx('com '+CHARS[S.ch].art+' '+CHARS[S.ch].nome,300,64,'#ffe27a');tx('Pulo Estelar',1235,92);
   x.font='800 34px Nunito,sans-serif';x.lineWidth=8;x.strokeStyle='#07265c';x.strokeText(LINK.replace('https://','').replace(/\/$/,''),w/2,1300);x.fillStyle='#fff';x.fillText(LINK.replace('https://','').replace(/\/$/,''),w/2,1300);
   if(logo.complete&&logo.naturalWidth){x.save();x.beginPath();x.roundRect(40,1120,210,140,26);x.clip();x.drawImage(logo,40,1120,210,140);x.restore()}
   fotoB=null;try{c.toBlob(b=>{fotoB=b;const f=b&&new File([b],'pula-pipo.png',{type:'image/png'});let ok=false;try{ok=!!(f&&navigator.canShare?.({files:[f]}))}catch{}$('fS').hidden=!ok;$('fH').textContent=ok?'Mande para os amigos tentarem passar você.':'Segure o dedo na imagem para salvar.';$('fI').src=c.toDataURL('image/png')},'image/png')}catch{}
   $('foto').hidden=false;
 }
-$('fS').onclick=()=>{navigator.share({files:[new File([fotoB],'pula-pipo.png',{type:'image/png'})],text:'Subi '+$('fimM').textContent+' no Pula, Pipo! Consegue passar? '+LINK}).catch(()=>{})};
-$('desa').onclick=async()=>{const a=$('fimM').textContent.replace(/\D/g,''),url=LINK+'#meta-'+a+'-'+G.fimCh,text='Subi '+a+' m no Pula, Pipo! Consegue passar? ',b=$('desa');
+$('fS').onclick=()=>{navigator.share({files:[new File([fotoB],'pula-pipo.png',{type:'image/png'})],text:'Subi '+$('fimM').textContent+' no Pulo Estelar! Consegue passar? '+LINK}).catch(()=>{})};
+$('desa').onclick=async()=>{const a=$('fimM').textContent.replace(/\D/g,''),url=LINK+'#meta-'+a+'-'+G.fimCh,text='Subi '+a+' m no Pulo Estelar! Consegue passar? ',b=$('desa');
   if(navigator.share)try{await navigator.share({text,url});return}catch(e){if(e.name=='AbortError')return}
   let ok=0;try{await navigator.clipboard.writeText(text+url);ok=1}catch{}b.textContent=ok?'Link copiado':'Não deu';setTimeout(()=>b.textContent='Desafiar',2200)};
 $('fX').onclick=()=>$('foto').hidden=true;$('share').onclick=foto;

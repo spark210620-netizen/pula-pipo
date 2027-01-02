@@ -56,7 +56,11 @@ const fundo=()=>{
       g.save();g.globalAlpha=al;g.translate(x,y);g.scale(w/100,w/100);g.lineJoin=g.lineCap='round';p('M-66 8Q-60-10-34-6Q0-14 36-5Q62-8 68 8Q40 34 4 30Q-40 32-66 8Z',B[2],esc(B[2],.35),2.4);f();g.restore()}}
   for(let i=0;i<30;i++){const k=.4+i%3*.25;disc(g,mod(i*97-J.px*J.zo*k,W+20)-10,mod(i*151-J.py*J.zo*k-G.t*12,H+20)-10,2+i%4,'#ffffff20','#ffffff50',1)}
 };
-const bicho=(i,x,y,r,a,mau)=>{const E=esp(i),L=Math.cos(a)<0;g.save();g.translate(x,y);if(mau)disc(g,0,0,r*1.2,'#ff2b4d26','#ff4f6dee',2.5);g.scale((L?-1:1)*r/50,r/50);if(!E.v)g.rotate(clamp(Math.atan2(Math.sin(a),Math.abs(Math.cos(a))),-.9,.9));g.lineJoin=g.lineCap='round';if(i>14)g.filter='hue-rotate(150deg)';E.f(mau);g.restore()};
+/* o = o próprio bicho: guarda o giro, para virar passando de frente para nós */
+const bicho=(i,x,y,r,a,mau,o)=>{const n=i<15?i:9+(i-15)%6,L=Math.cos(a)<0,alvo=L?Math.PI-.42:.42;let gi=alvo;
+  if(o){if(o.gi==null)o.gi=alvo;const d=clamp(G.t-(o.gt??G.t),0,.1),e=(Math.abs(Math.cos(a))<.12?o.ga??alvo:o.ga=alvo)-o.gi;o.gt=G.t;o.gi+=Math.sign(e)*Math.min(Math.abs(e)*(1-Math.exp(-9*d)),6.5*d);gi=o.gi}
+  if(mau)disc(g,x,y,r*1.2,'#ff2b4d26','#ff4f6dee',2.5);const c=i>14;if(c){g.save();g.filter='hue-rotate(150deg)'}
+  MAR3.pinta(n,x,y,r/50,gi,MAR3.EMPE[n]?0:clamp(Math.atan2(Math.sin(a),Math.abs(Math.cos(a))),-.9,.9),mau);if(c)g.restore()};
 /* barra: o tamanho dele agora e o próximo bicho que vai dar para comer */
 const barra=(T,y)=>{const n=nivel(T)+1,a=Math.max(tam(n-1),12),q=clamp(Math.log(T/a)/Math.log(tam(n)/a),0,1),w=Math.min(PW-32,360),x=W/2-w/2;
   J.qb=mix(J.qb||0,q,.15);g.save();g.beginPath();g.roundRect(x,y,w,50,16);g.fillStyle='#07143ccc';g.fill();

@@ -72,6 +72,13 @@ const Som=(()=>{
     rabo:t=>{for(let i=0;i<4;i++)nota(fx,240+i*120,t+i*.06,.14,'triangle',.2,480+i*180)},
     gruda:t=>{nota(fx,700,t,.2,'sine',.2,350);nota(fx,350,t+.15,.3,'sine',.2,900)},
     morde:t=>{for(const a of[0,.11]){chia(fx,t+a,.05,.5,1500);nota(fx,190,t+a,.07,'square',.12,90)}},
+    /* comendo: cada personagem tem a sua mordida */
+    come:(t,c)=>{const n=.9+Math.random()*.2,croc=(a,f,v=.42)=>{chia(fx,a,.045,v,f*n,'bandpass',f*.5);nota(fx,f*.14*n,a,.06,'triangle',.2,f*.06)};
+      if(c=='caco'){for(const a of[0,.1]){chia(fx,t+a,.022,.5,4200,'highpass');nota(fx,1900*n,t+a,.03,'square',.07,900)}croc(t+.2,2100,.3)}
+      else if(c=='pipo'){nota(fx,260*n,t,.11,'sine',.3,900);chia(fx,t,.1,.14,800,'bandpass',2600);nota(fx,190,t+.13,.09,'sine',.26,90)}
+      else if(c=='zeca'){nota(fx,900*n,t,.07,'sine',.2,260);nota(fx,150*n,t+.09,.13,'sine',.34,70);nota(fx,420,t+.22,.05,'sine',.16,760)}
+      else if(c=='joca'){nota(fx,120*n,t,.1,'sawtooth',.16,55);croc(t,900,.6);croc(t+.13,1200);croc(t+.25,1000,.34)}
+      else{const f=c=='lili'?2300:1600;croc(t,f);croc(t+.1,f*1.15,.34);croc(t+.19,f*.95,.26)}},
     lingua:t=>{nota(fx,200,t,.17,'sine',.28,1300);nota(fx,1300,t+.17,.16,'sine',.18,300)},
     item:t=>[0,4,7,12].forEach((q,i)=>nota(fx,hz(72+q),t+i*.055,.18,'triangle',.18)),
     voo:t=>{chia(fx,t,1.6,.3,400,'bandpass',3200);[0,7,12,16].forEach((q,i)=>nota(fx,hz(64+q),t+i*.09,.3,'triangle',.15))},

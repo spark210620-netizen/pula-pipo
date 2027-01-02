@@ -67,7 +67,7 @@ const ART={
       if(o.wave&&s<0&&j==3)return arm(g,-15,2,Math.PI+.25,.3+Math.sin(t*5)*.05,9,7,6,k,-1);
       arm(g,s*[5,10,14,16][j],[8,6,3,0][j],Math.PI/2-s*th,-s*(.13-.13*p)+w,[8,8,8,7][j],[7.6,7.4,6.8,6][j],5.8,k,s);
     };
-    T(-1,3);T(1,3);T(-1,2);T(1,2);
+    /* o.toca: os braços de cima são desenhados por quem toca o instrumento */if(!o.toca){T(-1,3);T(1,3)}T(-1,2);T(1,2);
     if(o.costas){for(const j of[0,1])for(const s of[-1,1])T(s,j);return COSTAS.pipo(g,k,dy)}
     g.save();g.translate(0,dy);oval(g,0,-25,24,21,volume(g,0,-25,24,21,k),k.d);
     g.globalAlpha=.3;oval(g,-15,-30,2,4,k.h,0,.5);oval(g,16,-27,2,4,k.h,0,-.4);oval(g,9,-40,3,1.8,k.h,0,.4);g.globalAlpha=.1;
@@ -104,7 +104,7 @@ const ART={
         const w=Math.sin(c0.f+(s>0?0:Math.PI))*(1-A),a=s*(29-A*12),b=mix(c0.ar?-14:12-w*13,35,A);perna(g,k,s*15,-1+A*13,a,b,s*6,2,5,4.6);pezinho(g,k,a,b,A>.5||w<0?Math.PI/2-s*.3:-Math.PI/2+s*.7);continue}
       const a=p>0?Math.PI/2-s*.35:Math.PI/2-s*(.95+.25*-p),c=p>0?s*.03:s*.34;
       const e=arm(g,s*13,10,a,c,5,6.6-.6,6,k,0);pe(e[0],e[1]+3,Math.PI/2-s*(p>0?.1:.5));
-      const b=p<-.1?-.5-.2*Math.sin(t*8):.75-p*.2,f=arm(g,s*15,-1,s>0?b:Math.PI-b,s*(p<-.1?-.1:.22),5,4.6,5.6,k,0);pe(f[0],f[1],p<-.1?(s>0?-.6:Math.PI+.6):Math.PI/2-s*.5);
+      if(o.toca)continue;const b=p<-.1?-.5-.2*Math.sin(t*8):.75-p*.2,f=arm(g,s*15,-1,s>0?b:Math.PI-b,s*(p<-.1?-.1:.22),5,4.6,5.6,k,0);pe(f[0],f[1],p<-.1?(s>0?-.6:Math.PI+.6):Math.PI/2-s*.5);
     }
     if(o.costas){g.save();g.translate(0,A*13);COSTAS.zeca(g,k,A);g.restore();return}
     g.save();g.translate(0,A*13);oval(g,0,4,18,15,volume(g,0,4,18,16,k,k.em(.5)),k.d);
@@ -125,7 +125,7 @@ const reptil=q=>(g,k,t,o)=>{
   if(c)for(const s of[-1,1]){
     const u=passada(c,s>0?Math.PI:0),X=s*(12+A*12-u),Y=34-u*14;perna(g,k,s*8,17+A*9,X,Y,s*(5+A*12+u*6),-2-A*8,5,5.4,.55);q.pata(g,k,X,Y,Math.PI/2-s*.35);
     const w=Math.sin(c.f+(s>0?0:Math.PI))*(1-A),a=s*(25-A*5),b=mix(c.ar?-20:7-w*13,34,A);perna(g,k,s*10,-4+A*18,a,b,s*(4+A*6),3-A*4,4,4.8,.6);q.pata(g,k,a,b,A>.5||w<0?Math.PI/2-s*.4:-Math.PI/2+s*.8);
-  }else for(const s of[-1,1])for(const y of[-5,15]){
+  }else for(const s of[-1,1])for(const y of o.toca?[15]:[-5,15]){
     const a=(y<0?-.5:.5)-p*.35+Math.sin(t*6+y)*.05,e=arm(g,s*10,y,s>0?a:Math.PI-a,s*(y<0?-.22:.22),4,4.8,5.6,k,0,.6);
     q.pata(g,k,e[0]+s*3,e[1],s>0?(y<0?-.5:.5):Math.PI-(y<0?-.5:.5));
   }

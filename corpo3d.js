@@ -23,25 +23,27 @@ function boneco3(g,ch,cor,X0,Y0,s,t,o){
   const membro=(x,y,z,n,r,ps,dir,f0=.25)=>{for(let i=0;i<n;i++){gomo(x,y,z,r,f0+(1-f0)*i/n);const[u,v,w]=dir(i),m=ps/Math.hypot(u,v,w);x+=u*m;y+=v*m;z+=w*m;r*=.94}return[x,y,z]};
   const dedos3=(P,u,v,a,n,l,r,ab=2.6)=>{const c=V(...P);gomo(...P,3.8,.9,.5);for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*(ab/n),x=l*Math.cos(b),y=l*Math.sin(b),q=[P[0]+u[0]*x+v[0]*y,P[1]+u[1]*x+v[1]*y,P[2]+u[2]*x+v[2]*y],e=V(...q);poe(Math.min(c[2],e[2])-.1,()=>{g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(e[0],e[1]);g.strokeStyle=esc(k.em(1),.1);g.lineWidth=r*1.6;g.stroke()});gomo(...q,r)}};
   const olhos=(x,y,z,r,base=1.2)=>{const E=[-1,1].map(s=>{const q=V(x,y,s*z),n=V(.75,0,s*.3),m=Math.hypot(n[0],n[1],n[2]+.8);return{X:q[0],Y:q[1],D:q[2],lx:n[0]/m*1.15,ly:n[1]/m*1.15}});for(const e of E)poe(e.D+r*1.15,()=>{disc(g,e.X,e.Y,r*base,volume(g,e.X,e.Y,r*1.25,r*1.25,k,k.l),k.d,.9);eye(g,e.X,e.Y,r,k,{lx:e.lx,ly:e.ly,blink:o.blink})});return{E,r}};
+  /* boca aberta: buraco escuro com a língua, na frente do rosto. o.boca vai de 0 a 1 */
+  const B=clamp(o.boca||0,0,1),bocao=(x,y,a,b,c,bias)=>{if(B<.06)return;elip(x,y+b*B*.35,0,a,1.5+b*B,c,'#5c1026',bias,k.d);elip(x+a*.12,y+b*B*.95,0,a*.72,1+b*B*.38,c*.66,'#ff7d96',bias+.2,null)};
   let H,O; /* H = cabeça [x,y,rx,ry,rz], chapéu [x,y,escala] */
   if(ch=='pipo'){
     for(let j=0;j<8;j++){const a=(j+.5)/8*TAU,ca=Math.cos(a),sa=Math.sin(a);let r=7.3;for(let i=0;i<9;i++){const R=11+i*(2.7-2.3*p)+Math.sin(t*7+j*1.3-i*.5)*i*.28,x=-4-i*6,y=-1+R*ca*.9,z=R*sa;gomo(x,y,z,r,.25+.75*i/9);if(i)ponto(x-1,y-ca*r*.85,z-sa*r*.85,r*.42,k.v,.4);r*=.93}}
     elip(15,-3,0,25,22,23);for(const[a,b]of[[.5,-.95],[-.5,-.75],[2.3,-.6],[-2.2,-.9],[1.5,-.5]])ponto(15+25*Math.cos(a)*Math.cos(b)*.97,-3+22*Math.sin(b)*.97,23*Math.sin(a)*Math.cos(b)*.97,2.2,k.h+'66',3,.8);
     O=olhos(30,-7,10.5,8.2);H={c:[15,-3,25,22,23],t:[9,-22,.9]};
-    linha(Array.from({length:9},(_,i)=>{const a=(i-4)*.13;return[15+24.5*Math.cos(a)*.94,6.5-Math.abs(i-4)**2*.22,23*Math.sin(a)*.94,Math.cos(a),Math.sin(a)]}),1.9,6);
+    bocao(31.5,6,8,10,9.5,7);if(B<.3)linha(Array.from({length:9},(_,i)=>{const a=(i-4)*.13;return[15+24.5*Math.cos(a)*.94,6.5-Math.abs(i-4)**2*.22,23*Math.sin(a)*.94,Math.cos(a),Math.sin(a)]}),1.9,6);
   }else if(ch=='caco'){
     for(const s of[-1,1]){for(let j=0;j<4;j++)membro(-15+j*7,5,s*19,6,4.4,5.3,i=>[(j-1.5)*.16+Math.sin(t*9+j*1.3+s)*.28,-.15+i*.3,s*(1-i*.1)],0);
-      const e=membro(15,4,s*24,4,5,6,i=>[1,-.1-p*.25,s*(.95-i*.3)],0),q=V(...e),v=V(1,-.5,0),ab=.14+.16*Math.max(0,Math.sin(t*4+s))+p*.25;poe(q[2]+4,()=>garra(g,k,q[0],q[1]-2,Math.atan2(v[0],-v[1]),ab,.95))}
+      const e=membro(15,4,s*24,4,5,6,i=>[1,-.1-p*.25,s*(.95-i*.3)],0),q=V(...e),v=V(1,-.5,0),/* garras: abrem perto da comida e fecham de uma vez */ab=o.garra!=null?o.garra*.95-.06:.14+.16*Math.max(0,Math.sin(t*4+s))+p*.25;poe(q[2]+4,()=>garra(g,k,q[0],q[1]-2,Math.atan2(v[0],-v[1]),ab,o.garra!=null?1.18:.95))}
     elip(0,-2,0,25,17,28);for(const s of[-1,1]){gomo(16,-16,s*9.5,4.4,0,2);for(let i=0;i<3;i++)ponto(-4+i*6,-13+i*1.2,s*(20-i*2),1.1,k.h+'88',6)}
     O=olhos(18,-24,10,7.8,1);H={c:[2,-8,34,30,34],t:[-3,-18,.85]};
-    linha(Array.from({length:9},(_,i)=>{const a=(i-4)*.13;return[25*Math.cos(a)*.98,2-Math.abs(i-4)**2*.2,28*Math.sin(a)*.98,Math.cos(a),Math.sin(a)]}),2,8);
+    bocao(20,2,6.5,6,9,9);if(B<.3)linha(Array.from({length:9},(_,i)=>{const a=(i-4)*.13;return[25*Math.cos(a)*.98,2-Math.abs(i-4)**2*.2,28*Math.sin(a)*.98,Math.cos(a),Math.sin(a)]}),2,8);
   }else if(ch=='zeca'){
     const q=p>0?p:.18+.18*Math.sin(t*5);
     for(const s of[-1,1]){let a=.95-.8*q;const e=membro(-22,4,s*9,6,6.4,6,()=>{a-=.17*(1-q);return[-Math.cos(a),.1,s*Math.sin(a)]},.25);dedos3(e,[-1,0,0],[0,.5,s*.85],.1,4,9,2.7,2);
       const f=membro(6,8,s*13,5,4.8,5.6,i=>{const b=.75+1.7*q+i*.12;return[Math.cos(b),Math.sin(b),s*.45]},.25);dedos3(f,[.5,.85,0],[.8,-.4,s*.4],0,4,8,2.5,2)}
     elip(-8,2,0,24,15.5,18,k.em(.5));elip(-6,7,0,19,11.5,14.5,cla(k.c,.35),.6,null);elip(17,-3,0,22,15.5,21.5,k.c,2);
     O=olhos(19,-16,12,7.7,1.25);H={c:[17,-7,30,26,28],t:[3,-16,.85]};
-    linha(Array.from({length:17},(_,i)=>{const a=(i-8)*.17;return[17+22*Math.cos(a)*.99,4.5-Math.abs(i-8)**1.7*.24,21.5*Math.sin(a)*.99,Math.cos(a),Math.sin(a)]}),2,9);
+    bocao(26.5,2.5,13,10,17.5,10);if(B<.25)linha(Array.from({length:17},(_,i)=>{const a=(i-8)*.17;return[17+22*Math.cos(a)*.99,4.5-Math.abs(i-8)**1.7*.24,21.5*Math.sin(a)*.99,Math.cos(a),Math.sin(a)]}),2,9);
     for(const s of[-1,1]){ponto(37.5,-7,s*3,.95,k.d,3);ponto(26,2.5,s*18.5,2.8,'#ff8fae88',4,.7)}
   }else{
     const Q={leco:{n:11,r:8.6,h:12.5,d:[4,6,1.8],c:[22,-3,15,13.5,15],f:[46,1.5,5.5,5.5,6.5],o:[25,-10.5,11,6.9]},lili:{n:9,r:9,h:12,d:[5,8,2.3],c:[24,-3,18,15.5,17],f:[45,1,8,8.5,10.5],o:[24,-11,12.5,8]},joca:{n:11,r:9.4,h:13.5,d:[3,5,2],c:[20,-4,14,13,14.5],f:[57,-2.5,6,6.3,9],o:[21,-13,9.5,7.4]}}[ch];
@@ -52,7 +54,9 @@ function boneco3(g,ch,cor,X0,Y0,s,t,o){
       if(ch=='leco')for(const d of[-3,2])espeto(x+d,y-h+2,z,-.3,-1,0,i<4?8:6,1);
       if(ch=='joca')for(const s of[-1,1]){for(const d of[-3,2]){gomo(x+d,y-h+1.4,z+s*3.6,2.9,0,2,cla(k.c,.1))}gomo(x,y-h*.55,z+s*h*.88,2.2,0,2,cla(k.c,.1))}
       if(ch=='leco')for(const s of[-1,1])espeto(x,y-3,z+s*h*.95,-.5,-.2,s,4.5,1,2)}
-    if(ch=='joca'){const ab=.05+p*.42,J=corrente([19,5,9,6,11],[54,5.5,6,3.6,8.2],9,1.6).map(e=>{const d=e[0]-19;return[19+d*Math.cos(ab),e[1]+d*Math.sin(ab),...e.slice(2)]});bloco(J,0,k.em(.3));
+    if(ch!='joca'&&B>.05){/* queixo que desce, com o céu da boca escuro */const ab=B*.62,x0=Q.c[0]-4,l=Q.f[0]-x0-1,gi=(x,y,z)=>V(x0+(x-x0)*Math.cos(ab)-y*Math.sin(ab)*0,4+(x-x0)*Math.sin(ab)+y,z);const w=Q.f[4];for(const s of[-1,1]){const P=[V(x0+4,2,s*w*.8),V(Q.f[0]+2,3,s*w*.55),gi(x0+l,0,s*w*.55)];poe(P[0][2]-3,()=>poli(g,P,'#5c1026',k.d,1))}
+      bloco(corrente([x0,4,8,5.5,10],[x0+l*Math.cos(ab),4.5+l*Math.sin(ab),Q.f[2]*.95,3.6,w*.92],9,1.5),-1,k.em(.3));const e=V(x0+l*.72*Math.cos(ab),1+l*.72*Math.sin(ab),0);poe(e[2]+2,()=>oval(g,e[0],e[1],l*.26*Math.max(.45,Math.abs(cy)),2.6,'#ff7d96','#b8405c',Math.atan2(Math.sin(ab)*Math.sign(cy||1),1)))}
+    if(ch=='joca'){const ab=.05+Math.max(p*.42,B*.62),J=corrente([19,5,9,6,11],[54,5.5,6,3.6,8.2],9,1.6).map(e=>{const d=e[0]-19;return[19+d*Math.cos(ab),e[1]+d*Math.sin(ab),...e.slice(2)]});bloco(J,0,k.em(.3));
       for(const s of[-1,1])for(let i=0;i<4;i++){const d=17+i*6;espeto(19+d*Math.cos(ab),3+d*Math.sin(ab),s*7.4,0,-1,0,4.6,7,2,'#fff')}}
     const C=corrente(Q.c,Q.f,ch=='joca'?14:10,ch=='joca'?2.3:1);bloco(C,2);O=olhos(...Q.o);H={c:[Q.c[0]+(ch=='joca'?8:4),-4,ch=='joca'?37:32,27,27],t:[Q.c[0]-10,-15.5,.76]};
     const f=Q.f;if(ch=='joca'){for(const s of[-1,1]){gomo(f[0]+1,f[1]-6,s*4.2,3,0,6,k.l);ponto(f[0]+2,f[1]-6.8,s*4.4,1,k.d,7.5);for(let i=0;i<5;i++)espeto(33+i*5.6,1.6,s*(9.2-i*.15),0,1,0,5,6,2.3,'#fff');for(let i=0;i<3;i++)gomo(38+i*5,f[1]-6,s*4,1.6,0,4,k.l)}}
