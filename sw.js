@@ -7,5 +7,5 @@ self.addEventListener('fetch',e=>{
   const meu=new URL(e.request.url).origin==location.origin;
   /* as músicas não mudam: baixa uma vez e guarda à parte, mesmo quando o jogo atualiza */
   if(meu&&e.request.url.endsWith('.mp3'))return e.respondWith(caches.open('spark-musicas-1').then(async c=>{const g=await c.match(e.request);if(g)return g;const r=await fetch(e.request);if(r.status==200)e.waitUntil(c.put(e.request,r.clone()));return r}));
-  e.respondWith(fetch(e.request,meu?{cache:'no-cache'}:undefined).then(r=>{if(r.ok||r.type=='opaque'){const c=r.clone();e.waitUntil(caches.open(C).then(x=>x.put(e.request,c)))}return r}).catch(async()=>(await caches.match(e.request,{ignoreSearch:true}))||(e.request.mode=='navigate'?caches.match('./'):Response.error())));
+  e.respondWith(fetch(e.request,meu?{cache:'no-cache'}:undefined).then(r=>{if(r.ok||r.type=='opaque'){const c=r.clone();e.waitUntil(caches.open(C).then(x=>x.put(e.request,c)))}return r}).catch(async()=>(await caches.match(e.request))||(await caches.match(e.request,{ignoreSearch:true}))||(e.request.mode=='navigate'?caches.match('./'):Response.error())));
 });
